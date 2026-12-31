@@ -3,7 +3,7 @@ activity_type: flight
 methodology_id: defra
 name: UK DESNZ/DEFRA GHG Conversion Factors - Business travel, air
 release: '2026'
-status: draft
+status: review
 publisher: UK Department for Energy Security and Net Zero (DESNZ) and DEFRA
 publication_date: '2026-06-11'
 effective_from: null
@@ -32,8 +32,8 @@ factors:
     value: 0.13552
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: domestic
       cabin_class: average
@@ -49,8 +49,8 @@ factors:
     value: 0.07559
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: short_haul
       cabin_class: average
@@ -66,8 +66,8 @@ factors:
     value: 0.07435
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: short_haul
       cabin_class: economy
@@ -83,8 +83,8 @@ factors:
     value: 0.11152
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: short_haul
       cabin_class: business
@@ -100,8 +100,8 @@ factors:
     value: 0.09043
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: long_haul
       cabin_class: average
@@ -117,8 +117,8 @@ factors:
     value: 0.06926
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: long_haul
       cabin_class: economy
@@ -134,8 +134,8 @@ factors:
     value: 0.11081
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: long_haul
       cabin_class: premium_economy
@@ -151,8 +151,8 @@ factors:
     value: 0.20083
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: long_haul
       cabin_class: business
@@ -168,8 +168,8 @@ factors:
     value: 0.27701
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: long_haul
       cabin_class: first
@@ -185,8 +185,8 @@ factors:
     value: 0.0842
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: international
       cabin_class: average
@@ -202,8 +202,8 @@ factors:
     value: 0.06449
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: international
       cabin_class: economy
@@ -219,8 +219,8 @@ factors:
     value: 0.10318
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: international
       cabin_class: premium_economy
@@ -236,8 +236,8 @@ factors:
     value: 0.18701
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: international
       cabin_class: business
@@ -253,8 +253,8 @@ factors:
     value: 0.25794
     unit: kgCO2e/passenger.km
     meaning:
-      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
-      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded; includes DEFRA
+      8% distance uplift; tank-to-wheel (WTT is a separate sheet)
     conditions:
       haul: international
       cabin_class: first
@@ -503,16 +503,14 @@ rules:
         - GGY
         - IMN
         - JEY
-      interpretation_needs_review: true
     evidence:
       - source_id: defra-2026-full-set
         sheet: Business travel- air
         row: 41
         excerpt:
-          Territories around the world and their haul length relative to the UK are shown on the Haul
-          Definition sheet. Broadly speaking the definition of domestic flights, are those within the UK,
-          short-haul are those within Europe, long-haul are outside of Europe and international flights are
-          those between non-UK destinations.
+          Territories around the world and their haul length relative to the UK are shown on the Haul Definition
+          sheet. Broadly speaking the definition of domestic flights, are those within the UK, short-haul are those
+          within Europe, long-haul are outside of Europe and international flights are those between non-UK destinations.
       - source_id: defra-2026-full-set
         sheet: Business travel- air
         row: 36
@@ -521,6 +519,16 @@ rules:
         sheet: Business travel- air
         row: 32
         excerpt: Factor headings are "to/from UK" for domestic, short-haul, long-haul
+      - source_id: defra-2026-methodology
+        page: 93
+        section: Allocating flights into short- and long-haul
+        excerpt: all flights between the UK and Europe ... and between the UK and North Africa ... are short-haul
+      - source_id: defra-2026-methodology
+        page: 94
+        excerpt:
+          Flights between the UK and other destinations (North and South America, Asia, most of Africa, Australasia,
+          Moldova and Ukraine) should be counted as long-haul. Aviation factors are also included for international
+          flights between non-UK destinations.
   - id: distance-uplift
     kind: distance
     parameters:
@@ -531,8 +539,8 @@ rules:
         sheet: Business travel- air
         row: 49
         excerpt:
-          All the factors include the distance uplift of 8% to compensate for planes not flying using
-          the most direct route
+          All the factors include the distance uplift of 8% to compensate for planes not flying using the most
+          direct route
   - id: class-unknown-fallback
     kind: fallback
     parameters:
@@ -543,8 +551,8 @@ rules:
         sheet: Business travel- air
         row: 18
         excerpt:
-          Where the 'haul' of the journey is known, but the class is unknown, the company uses the
-          'average passenger' factor.
+          Where the 'haul' of the journey is known, but the class is unknown, the company uses the 'average passenger'
+          factor.
   - id: direct-flights-only
     kind: scope
     parameters:
@@ -563,8 +571,35 @@ rules:
         sheet: Business travel- air
         row: 18
         excerpt:
-          The company then multiplies the distance (km) travelled in each class for each category of
-          journey by the appropriate conversion factor.
+          The company then multiplies the distance (km) travelled in each class for each category of journey
+          by the appropriate conversion factor.
+  - id: unpublished-class
+    kind: reject
+    parameters:
+      when: requested cabin_class has no published factor for the haul
+      error: UNSUPPORTED_INPUT
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 23-36
+        excerpt: Only the listed haul x class combinations are published
+      - source_id: defra-2026-methodology
+        page: 97
+        excerpt: It was therefore deemed unnecessary to provide further breakdown by seating class.
+  - id: country-code-mapping
+    kind: lookup
+    parameters:
+      airport_country_code: ISO 3166-1 alpha-2 from airport data
+      haul_table_key: ISO3
+      mapping_source: country-codes
+      overrides:
+        XK: XKX
+      unmapped: reject
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Haul definition
+        row: Kosovo
+        excerpt: Kosovo, XKX, Short Haul
 sources:
   - source_id: defra-2026-full-set
     document_checksum: sha256:b5c4f2f86cdc74707337b2fb013b44ded189a1b528f5e29ea99856ba65ae0205
@@ -575,12 +610,11 @@ sources:
   - source_id: defra-2026-methodology
     document_checksum: sha256:e15e575e3d54c75a723e32b7aebcbd4e294abe39267d585d6daa231fc5cbd7d7
 limitations:
-  - Only the "Without RF" (direct effects) factor set is included, by user decision 2026-12-31. With-RF
-    factors are excluded.
-  - Domestic has only an average-passenger factor; short-haul has average, economy and business only. Other
-    requested classes are not published and must be rejected, not guessed.
-  - Territories missing from the DEFRA haul table (for example AD, MC, LI, SM, VA) have no haul and must
-    be rejected.
+  - Only the "Without RF" (direct effects) factor set is included, by user decision 2026-12-31. With-RF factors are
+    excluded.
+  - Domestic has only an average-passenger factor; short-haul has average, economy and business only. Other requested
+    classes are not published and must be rejected, not guessed.
+  - Territories missing from the DEFRA haul table (for example AD, MC, LI, SM, VA) have no haul and must be rejected.
   - Well-to-tank emissions are in a separate DEFRA sheet and are not included.
   - 'effective_from is unknown: the sheet gives year 2026 only.'
-  - The haul-assignment rule is a reading of the DEFRA sheet headings and FAQ, pending human review.
+  - Haul assignment confirmed against the methodology paper pages 93-94.

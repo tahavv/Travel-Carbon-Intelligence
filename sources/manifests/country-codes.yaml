@@ -9,4 +9,4 @@ object_key: source-documents/datahub/country-codes.csv
 license:
   identifier: null
   url: https://raw.githubusercontent.com/datasets/country-codes/main/README.md
-  review_status: pending
+  review_status: restricted

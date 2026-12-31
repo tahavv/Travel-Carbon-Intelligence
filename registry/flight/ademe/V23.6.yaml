@@ -3,7 +3,7 @@ activity_type: flight
 methodology_id: ademe
 name: ADEME Base Carbone - Avion passagers (per aircraft capacity)
 release: V23.6
-status: draft
+status: review
 publisher: ADEME
 publication_date: '2025-07-03'
 effective_from: null
@@ -408,6 +408,33 @@ rules:
         table: Base_Carbone_V23.6.csv
         row: '43741'
         excerpt: 'AVEC trainées rows: "Ne pas utiliser dans le cadre de l''info GES des transports."'
+  - id: seat-band-required
+    kind: reject
+    parameters:
+      when: seat_band input missing or not one of 20-50, 51-100, 101-220, over-220
+      error: INVALID_INPUT
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        excerpt: No average factor exists; every valid row names a seat band
+  - id: band-boundary
+    kind: engineering-convention
+    parameters:
+      interval: '[distance_km_min, distance_km_max)'
+      note: source does not state inclusivity; half-open chosen by maintainers 2026-12-31, applied in trace
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        excerpt: Adjacent bands share edge values (500-1000 and 1000-2000)
+  - id: missing-combination
+    kind: reject
+    parameters:
+      when: no factor row for the seat band, distance band and propulsion
+      error: UNSUPPORTED_INPUT
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        excerpt: Only 17 SANS trainées rows exist
 sources:
   - source_id: ademe-base-carbone-v23-6
     document_checksum: sha256:01472bc24743c0265b649407508dfce896f15a5c11c0f612f6b47a5625b02653
@@ -422,9 +449,8 @@ limitations:
     factor, so requests without seat_band must be rejected.
   - Below 500 km the source splits jet and turboprop (20-50 and 51-100 seats only for turboprop); 101-220 and over-220
     have a single factor.
-  - 'Band boundaries (500, 1000, 2000, 5000 km) are shared by adjacent bands: inclusivity is not stated in the data
-    and must be confirmed.'
   - 'Whether distances include a routing uplift is unknown: no ADEME methodology document was found.'
   - No published worked example found.
   - Value is the Elément-level total; its post breakdown (combustion + upstream + manufacturing) was cross-checked
     within rounding.
+  - Band boundaries use the half-open convention [min,max), which is a maintainer convention, not stated by ADEME.
