@@ -1,4 +1,5 @@
 import {
+  AirportSchema,
   CalculationRequestEnvelopeSchema,
   CalculationResponseSchema,
   ErrorSchema,
@@ -111,6 +112,28 @@ export function buildOpenApi() {
           },
         },
       },
+      '/v1/airports/search': {
+        get: {
+          operationId: 'searchAirports',
+          parameters: [
+            {
+              name: 'q',
+              in: 'query',
+              required: true,
+              schema: { type: 'string', minLength: 2 },
+            },
+            {
+              name: 'limit',
+              in: 'query',
+              schema: { type: 'integer', minimum: 1, maximum: 50, default: 10 },
+            },
+          ],
+          responses: {
+            '200': { description: 'Matches and the reference release used' },
+            '400': { description: 'Invalid query', ...json('Error') },
+          },
+        },
+      },
       '/v1/calculations': {
         post: {
           operationId: 'createCalculation',
@@ -135,6 +158,7 @@ export function buildOpenApi() {
     components: {
       schemas: {
         Error: output(ErrorSchema),
+        Airport: output(AirportSchema),
         CalculationRequest: input(CalculationRequestEnvelopeSchema),
         FlightItem: input(FlightItemSchema),
         ItemResult: output(ItemResultSchema),

@@ -6,6 +6,8 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { configureApp } from '../src/app.js';
 import { AppModule } from '../src/app.module.js';
+import { AirportResolver } from '../src/reference-data/airport-resolver.js';
+import { AIRPORTS } from '../src/reference-data/airports.controller.js';
 import { REGISTRY } from '../src/methodologies/methodologies.controller.js';
 import { Registry } from '../src/methodologies/registry-loader.js';
 import { READINESS_CHECKS } from '../src/health/ready.controller.js';
@@ -22,6 +24,8 @@ async function makeApp(checks: unknown[] = []): Promise<INestApplication> {
   const mod = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(READINESS_CHECKS)
     .useValue(checks)
+    .overrideProvider(AIRPORTS)
+    .useValue(new AirportResolver([]))
     .overrideProvider(REGISTRY)
     .useValue(new Registry([]))
     .compile();

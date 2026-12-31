@@ -93,17 +93,17 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: Airport identifiers resolve predictably; distance is tested, versioned, separate from methodology adjustments. Serves US1.
 
-- [ ] T034 [US1] [P3-01] **[GATE]** Review airport dataset candidates (e.g. OurAirports) and record license, attribution, cadence, intended use in `reference-data/airports/README.md` and `manifest.yaml`; stop and ask if terms are unclear
-- [ ] T035 [P] [US1] [P3-02] Define airport record schema in `packages/contracts/src/airport.ts`; constraints per data-model.md `airports.latitude`, `airports.longitude`, `airports.iata`, `airports.icao`, `airports.status`, `airports.reference_release_id` (UNIQUE with `airports.iata`)
-- [ ] T036 [US1] [P3-03] Build airport import script in `reference-data/airports/import.ts`
-- [ ] T037 [US1] [P3-04] Add import validation (invalid coordinates, duplicate IDs, malformed codes, missing fields) in `reference-data/airports/validate.ts`
-- [ ] T038 [US1] [P3-05] Add airport storage migration (in `apps/api/migrations/`) and loader for `airports` and `reference_data_releases` (data-model.md `reference_data_releases.checksum_sha256`, `reference_data_releases.license_review_status`) in `apps/api/src/reference-data/`
-- [ ] T039 [US1] [P3-06] Implement airport lookup (IATA/ICAO, explicit ambiguity, `REFERENCE_DATA_NOT_FOUND`) in `apps/api/src/reference-data/airport-resolver.service.ts`
-- [ ] T040 [US1] [P3-07] Implement `GET /v1/airports/search` in `apps/api/src/reference-data/airports.controller.ts`
-- [ ] T041 [P] [US1] [P3-08] Implement great-circle distance utility in `apps/api/src/reference-data/distance.ts`
-- [ ] T042 [US1] [P3-09] Add distance edge-case tests (identical airports, known city pairs with independently sourced reference distances, coordinate bounds, missing airports) in `apps/api/src/reference-data/distance.spec.ts`; reference distances must come from a cited source
-- [ ] T043 [US1] [P3-10] Expose reference-data release in calculation provenance (data-model.md `calculation_records.reference_release_ids`) in `apps/api/src/reference-data/provenance.ts`
-- [ ] T044 [US1] [P3-11] Add methodology distance policy interface (raw vs methodology-adjusted distance) in `apps/api/src/reference-data/distance-policy.ts`
+- [X] T034 [US1] [P3-01] **[GATE]** Review airport dataset candidates (e.g. OurAirports) and record license, attribution, cadence, intended use in `reference-data/airports/README.md` and `manifest.yaml`; stop and ask if terms are unclear
+- [X] T035 [P] [US1] [P3-02] Define airport record schema in `packages/contracts/src/airport.ts`; constraints per data-model.md `airports.latitude`, `airports.longitude`, `airports.iata`, `airports.icao`, `airports.status`, `airports.reference_release_id` (UNIQUE with `airports.iata`)
+- [X] T036 [US1] [P3-03] Build airport import script in `apps/api/src/reference-data/airport-import.ts` and `import-cli.ts` (`pnpm airports:import`)
+- [X] T037 [US1] [P3-04] Add import validation (invalid coordinates, duplicate IDs, malformed codes, missing fields) in `apps/api/src/reference-data/airport-import.ts`
+- [X] T038 [US1] [P3-05] Add airport storage migration (in `apps/api/migrations/`) and loader for `airports` and `reference_data_releases` (data-model.md `reference_data_releases.checksum_sha256`, `reference_data_releases.license_review_status`) in `apps/api/src/reference-data/`
+- [X] T039 [US1] [P3-06] Implement airport lookup (IATA/ICAO, explicit ambiguity, `REFERENCE_DATA_NOT_FOUND`) in `apps/api/src/reference-data/airport-resolver.service.ts`
+- [X] T040 [US1] [P3-07] Implement `GET /v1/airports/search` in `apps/api/src/reference-data/airports.controller.ts`
+- [X] T041 [P] [US1] [P3-08] Implement great-circle distance utility in `apps/api/src/reference-data/distance.ts`
+- [X] T042 [US1] [P3-09] Add distance edge-case tests (identical airports, exact geometric arc lengths, antimeridian, coordinate bounds, cross-check against the spherical law of cosines; missing airports covered in `airport-resolver.spec.ts`) in `apps/api/src/reference-data/distance.spec.ts`. Known city-pair reference distances are NOT included: add them only with a cited published source
+- [X] T043 [US1] [P3-10] Expose reference-data release in calculation provenance (data-model.md `calculation_records.reference_release_ids`) in `apps/api/src/reference-data/provenance.ts`
+- [X] T044 [US1] [P3-11] Add methodology distance policy interface (raw vs methodology-adjusted distance) in `apps/api/src/reference-data/distance-policy.ts`
 
 **Checkpoint (acceptance)**: identifiers resolve predictably; distance tested, versioned, separate from methodology adjustments.
 

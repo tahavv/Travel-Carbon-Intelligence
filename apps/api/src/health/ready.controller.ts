@@ -7,8 +7,7 @@ export interface ReadinessCheck {
 }
 export const READINESS_CHECKS = Symbol('READINESS_CHECKS');
 
-// No endpoint depends on PostgreSQL yet, so no check is registered. Add the database check
-// when the first database-backed endpoint lands (T038).
+// Each dependency the API cannot serve without registers a check (see health.module.ts).
 @Controller('ready')
 export class ReadyController {
   constructor(

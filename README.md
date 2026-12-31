@@ -19,7 +19,15 @@ Governing documents: [constitution](.specify/memory/constitution.md), [PRD](docs
 pnpm install
 cp .env.example .env      # local placeholders only; never commit .env
 pnpm db:up                # PostgreSQL + S3-compatible object storage (waits until healthy)
-pnpm db:migrate           # applies SQL migrations (none exist yet)
+pnpm db:migrate           # applies SQL migrations
+```
+
+The API needs an airport reference release to report ready. Download and import OurAirports once
+(public domain; see [reference-data/airports/README.md](reference-data/airports/README.md)):
+
+```bash
+curl -L https://davidmegginson.github.io/ourairports-data/airports.csv -o reference-data/airports/data/airports.csv
+pnpm airports:import reference-data/airports/data/airports.csv
 ```
 
 PostgreSQL is published on host port **5433** (not 5432) so it does not collide with a local
@@ -46,7 +54,8 @@ packages appear. CI (`.github/workflows/ci.yml`) runs the same checks.
 pnpm dev                  # API on http://localhost:3000 (PORT to change)
 ```
 
-- `GET /health`, `GET /ready`
+- `GET /health`, `GET /ready` (ready needs the database and a loaded airport release)
+- `GET /v1/airports/search?q=`, `GET /v1/methodologies`
 - `GET /docs` (interactive reference) and `GET /openapi.json`, generated from the Zod contracts in
   `packages/contracts`; disabled when `NODE_ENV=production`
 - `POST /v1/calculations` validates the request envelope and then returns `501 NOT_IMPLEMENTED`.

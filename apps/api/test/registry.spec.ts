@@ -11,6 +11,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { configureApp } from '../src/app.js';
 import { AppModule } from '../src/app.module.js';
 import { ApiError } from '../src/common/errors.js';
+import { AirportResolver } from '../src/reference-data/airport-resolver.js';
+import { AIRPORTS } from '../src/reference-data/airports.controller.js';
 import { REGISTRY } from '../src/methodologies/methodologies.controller.js';
 import {
   loadRegistry,
@@ -100,6 +102,8 @@ describe('methodology endpoints', () => {
   let app: INestApplication;
   beforeAll(async () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] })
+      .overrideProvider(AIRPORTS)
+      .useValue(new AirportResolver([]))
       .overrideProvider(REGISTRY)
       .useValue(loadRegistry(registryCopy()))
       .compile();

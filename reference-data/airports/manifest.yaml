@@ -1,0 +1,10 @@
+dataset: airports
+source: OurAirports
+source_url: https://davidmegginson.github.io/ourairports-data/airports.csv
+license:
+  identifier: Public Domain
+  url: https://ourairports.com/data/
+  review_status: approved
+  reviewed_on: 2026-12-31
+  notes: No warranty of accuracy or fitness for use. Attribution appreciated, not required.
+update_cadence: nightly

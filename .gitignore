@@ -31,3 +31,4 @@ Thumbs.db
 # local tool state
 .claude/settings.local.json
 dontTouch.md
+reference-data/airports/data/

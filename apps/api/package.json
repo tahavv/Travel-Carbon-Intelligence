@@ -9,7 +9,8 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "db:migrate": "node-pg-migrate up -m migrations --envPath ../../.env"
+    "db:migrate": "node-pg-migrate up -m migrations --envPath ../../.env",
+    "airports:import": "tsx src/reference-data/import-cli.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.8.0",
@@ -20,6 +21,7 @@
     "@travel-emissions/methodology-sdk": "workspace:*",
     "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
+    "csv-parse": "^7.0.3",
     "dotenv": "^18.0.10",
     "node-pg-migrate": "^9.0.1",
     "pg": "^8.23.1",
