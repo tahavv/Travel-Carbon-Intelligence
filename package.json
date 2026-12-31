@@ -1,0 +1,26 @@
+{
+  "name": "travel-emissions-api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Methodology-driven travel emissions API (monorepo root)",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "pnpm -r --if-present run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "build": "pnpm -r --if-present run build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @travel-emissions/api run db:migrate"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  }
+}

@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# build output
+dist/
+build/
+coverage/
+*.egg-info/
+
+# secrets and local config (never commit)
+.env
+.env.*
+!.env.example
+
+# source documents are stored in object storage, not git, unless licence permits
+sources/files/
+
+# logs and OS/editor noise
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# local tool state
+.claude/settings.local.json

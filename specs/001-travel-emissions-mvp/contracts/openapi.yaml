@@ -1,0 +1,456 @@
+openapi: 3.1.0
+info:
+  title: Travel Emissions Intelligence API
+  version: 0.1.0
+  description: >
+    Methodology-driven travel emissions calculations. Numeric results come only from approved
+    deterministic implementations; no methodology is ever substituted silently.
+    Example numeric values in this document are illustrative placeholders and MUST NOT be used
+    as real outputs.
+servers:
+  - url: /
+security:
+  - apiKey: []
+paths:
+  /v1/calculations:
+    post:
+      operationId: createCalculation
+      summary: Calculate one or more travel items
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CalculationRequest' }
+      responses:
+        '200':
+          description: Request processed; inspect item-level statuses.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CalculationResponse' }
+        '400': { $ref: '#/components/responses/EnvelopeError' }
+        '401': { $ref: '#/components/responses/EnvelopeError' }
+        '429': { $ref: '#/components/responses/EnvelopeError' }
+  /v1/calculations/{calculationId}:
+    get:
+      operationId: getCalculation
+      summary: Retrieve the stored immutable result and its provenance
+      parameters:
+        - { name: calculationId, in: path, required: true, schema: { type: string } }
+        - { name: include_audit, in: query, schema: { type: boolean, default: false } }
+      responses:
+        '200':
+          description: Stored item result
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ItemResult' }
+        '404': { $ref: '#/components/responses/EnvelopeError' }
+  /v1/methodologies:
+    get:
+      operationId: listMethodologies
+      parameters:
+        - { name: activity_type, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Methodologies with approved releases
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [methodologies]
+                properties:
+                  methodologies:
+                    type: array
+                    items: { $ref: '#/components/schemas/MethodologySummary' }
+  /v1/methodologies/{id}:
+    get:
+      operationId: getMethodology
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Methodology detail and supported inputs
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MethodologySummary' }
+        '404': { $ref: '#/components/responses/EnvelopeError' }
+  /v1/methodologies/{id}/releases:
+    get:
+      operationId: listMethodologyReleases
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Releases
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [releases]
+                properties:
+                  releases:
+                    type: array
+                    items: { $ref: '#/components/schemas/ReleaseSummary' }
+  /v1/methodologies/{id}/releases/{version}:
+    get:
+      operationId: getMethodologyRelease
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: version, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Release metadata, boundaries, limitations
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReleaseSummary' }
+        '404': { $ref: '#/components/responses/EnvelopeError' }
+  /v1/airports/search:
+    get:
+      operationId: searchAirports
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 2 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 10 } }
+      responses:
+        '200':
+          description: Matches
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [airports, reference_release]
+                properties:
+                  reference_release: { type: string }
+                  airports:
+                    type: array
+                    items: { $ref: '#/components/schemas/Airport' }
+  /health:
+    get:
+      operationId: health
+      security: []
+      responses:
+        '200': { description: Alive }
+  /ready:
+    get:
+      operationId: ready
+      security: []
+      responses:
+        '200': { description: Required dependencies available }
+        '503': { description: Not ready }
+  /internal/sources:
+    post:
+      operationId: registerSource
+      summary: Register a source document (private; internal credentials only)
+      security: [{ internalKey: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, publisher, title]
+              properties:
+                file: { type: string, format: binary }
+                publisher: { type: string }
+                title: { type: string }
+                publication_year: { type: integer }
+                source_url: { type: string, format: uri }
+                license_identifier: { type: string }
+                license_url: { type: string, format: uri }
+      responses:
+        '201':
+          description: Registered with checksum
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SourceDocument' }
+        '400': { $ref: '#/components/responses/EnvelopeError' }
+  /internal/extractions:
+    post:
+      operationId: startExtraction
+      security: [{ internalKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [source_document_id, activity_type]
+              properties:
+                source_document_id: { type: string, format: uuid }
+                activity_type: { type: string }
+      responses:
+        '202':
+          description: Queued
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExtractionRun' }
+  /internal/extractions/{id}:
+    get:
+      operationId: getExtraction
+      security: [{ internalKey: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Status, validation flags, links to draft and review report
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExtractionRun' }
+  /internal/releases/{id}/submit-review:
+    post:
+      operationId: submitReleaseForReview
+      security: [{ internalKey: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Status moved to review }
+        '409': { $ref: '#/components/responses/EnvelopeError' }
+  /internal/releases/{id}/approve:
+    post:
+      operationId: approveRelease
+      summary: Record reviewer approval; does not publish
+      security: [{ internalKey: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reviewer]
+              properties:
+                reviewer: { type: string }
+                notes: { type: string }
+      responses:
+        '200': { description: Approval recorded }
+        '409': { $ref: '#/components/responses/EnvelopeError' }
+  /internal/releases/{id}/publish:
+    post:
+      operationId: publishRelease
+      summary: Mark published only when approval and CI gates are satisfied
+      security: [{ internalKey: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Published }
+        '409': { $ref: '#/components/responses/EnvelopeError' }
+components:
+  securitySchemes:
+    apiKey: { type: apiKey, in: header, name: X-API-Key }
+    internalKey: { type: apiKey, in: header, name: X-Internal-Key }
+  responses:
+    EnvelopeError:
+      description: Request-level error
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum:
+            - INVALID_INPUT
+            - UNKNOWN_ACTIVITY_TYPE
+            - UNKNOWN_METHODOLOGY
+            - METHODOLOGY_VERSION_NOT_FOUND
+            - METHODOLOGY_NOT_APPROVED
+            - UNSUPPORTED_INPUT_COMBINATION
+            - REFERENCE_DATA_NOT_FOUND
+            - PROVIDER_UNAVAILABLE
+            - CALCULATION_FAILED
+            - INCOMPATIBLE_AGGREGATION
+            - UNAUTHORIZED
+            - RATE_LIMITED
+            - NOT_FOUND
+            - STATE_CONFLICT
+        message: { type: string }
+        details: { type: array, items: { type: object } }
+    MethodologyRef:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+        version:
+          type: string
+          description: Optional pin. If absent, the latest approved release effective for the travel date is used and reported.
+    CalculationRequest:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: { $ref: '#/components/schemas/CalculationItem' }
+        options:
+          type: object
+          properties:
+            carbon_unit: { type: string, enum: [g, kg, t], default: kg }
+            include_audit: { type: boolean, default: false }
+    CalculationItem:
+      description: Discriminated by `type`. Methodology-specific inputs are validated per methodology.
+      oneOf:
+        - { $ref: '#/components/schemas/FlightItem' }
+      discriminator:
+        propertyName: type
+        mapping:
+          flight: '#/components/schemas/FlightItem'
+    FlightItem:
+      type: object
+      required: [id, type, methodology, legs, passengers]
+      properties:
+        id: { type: string, maxLength: 64 }
+        type: { const: flight }
+        methodology: { $ref: '#/components/schemas/MethodologyRef' }
+        travel_date: { type: string, format: date }
+        legs:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [origin, destination]
+            properties:
+              origin: { type: string, description: IATA or ICAO code }
+              destination: { type: string }
+        passengers: { type: integer, minimum: 1 }
+        cabin_class: { type: string }
+        method_options:
+          type: object
+          additionalProperties: true
+          description: Methodology-specific inputs, validated against the selected release's input contract.
+    CalculationResponse:
+      type: object
+      required: [calculation_id, items, total]
+      properties:
+        calculation_id: { type: string }
+        status: { type: string, enum: [success, partial, failed] }
+        total: { $ref: '#/components/schemas/Total' }
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/ItemResult' }
+    Total:
+      type: object
+      required: [aggregation_status]
+      properties:
+        aggregation_status: { type: string, enum: [compatible, partial, incompatible] }
+        value: { type: number }
+        unit: { type: string, enum: [g, kg, t] }
+        gas_basis: { type: string }
+        lifecycle_scope: { type: string }
+        included_item_ids: { type: array, items: { type: string } }
+        excluded_items:
+          type: array
+          items:
+            type: object
+            required: [id, reason]
+            properties:
+              id: { type: string }
+              reason: { type: string }
+    ItemResult:
+      type: object
+      required: [id, type, status, warnings, assumptions]
+      properties:
+        id: { type: string }
+        calculation_id: { type: string }
+        type: { type: string }
+        status: { type: string, enum: [success, unsupported, unavailable, failed] }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+        methodology:
+          type: object
+          properties:
+            id: { type: string }
+            version: { type: string }
+            implementation_version: { type: string }
+            provider: { type: string, description: Present only for external provider results }
+            provider_version: { type: string }
+        emissions:
+          type: object
+          required: [value, unit, gas_basis, lifecycle_scope, non_co2_included]
+          properties:
+            value: { type: number }
+            unit: { type: string, enum: [g, kg, t] }
+            gas_basis: { type: string, enum: [CO2, CO2e, unknown] }
+            lifecycle_scope: { type: string, enum: [TTW, WTW, other, unknown] }
+            non_co2_included:
+              oneOf:
+                - { type: boolean }
+                - { const: unknown }
+        distance:
+          type: object
+          properties:
+            value: { type: number }
+            unit: { const: km }
+        warnings: { type: array, items: { type: string } }
+        assumptions: { type: array, items: { type: string } }
+        reference_data: { type: array, items: { type: string } }
+        audit:
+          type: object
+          properties:
+            factor_references: { type: array, items: { type: object } }
+            source_references: { type: array, items: { type: object } }
+            calculation_steps: { type: array, items: { type: object } }
+            unit_conversions: { type: array, items: { type: object } }
+            raw_distance: { type: object }
+            adjusted_distance: { type: object }
+    MethodologySummary:
+      type: object
+      required: [id, name, activity_type, kind]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        activity_type: { type: string }
+        kind: { type: string, enum: [internal, external_provider] }
+        publisher: { type: string }
+        releases:
+          type: array
+          items: { $ref: '#/components/schemas/ReleaseSummary' }
+    ReleaseSummary:
+      type: object
+      required: [version, status]
+      properties:
+        version: { type: string }
+        status: { type: string, enum: [approved, deprecated, withdrawn] }
+        effective_from: { type: [string, 'null'], format: date }
+        effective_to: { type: [string, 'null'], format: date }
+        inputs:
+          type: object
+          properties:
+            required: { type: array, items: { type: string } }
+            optional: { type: array, items: { type: string } }
+        boundaries: { type: object }
+        limitations: { type: array, items: { type: string } }
+    Airport:
+      type: object
+      required: [name, latitude, longitude]
+      properties:
+        iata: { type: [string, 'null'] }
+        icao: { type: [string, 'null'] }
+        name: { type: string }
+        latitude: { type: number }
+        longitude: { type: number }
+        country: { type: [string, 'null'] }
+        status: { type: string }
+    SourceDocument:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        checksum_sha256: { type: string }
+        license_review_status: { type: string }
+    ExtractionRun:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        status: { type: string, enum: [queued, running, failed, review, approved, rejected] }
+        validation_flags: { type: array, items: { type: object } }
+        draft_url: { type: [string, 'null'] }
+        report_url: { type: [string, 'null'] }

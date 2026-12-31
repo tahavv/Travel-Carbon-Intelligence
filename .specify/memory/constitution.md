@@ -1,0 +1,119 @@
+<!--
+SYNC IMPACT REPORT (temporary; remove before commit)
+Version change: template (unversioned) -> 1.0.0
+Modified principles: none renamed (all template placeholders replaced)
+Added sections: Core Principles I-VII, Technology & Data Constraints, Development Workflow & Quality Gates, Governance
+Removed sections: none
+Deferred TODOs: none. Open product decisions (ADEME/DEFRA releases, TIM terms, auth/tenant model,
+  hosting) are tracked in docs/PRD.md section 11 and are deliberately NOT decided here.
+-->
+# Travel Carbon Intelligence Constitution
+
+Source documents: `docs/PRD.md` and `docs/ARCHITECTURE.md`. This constitution distills their
+non-negotiable rules. If those documents conflict with this constitution, this constitution wins
+until amended.
+
+## Core Principles
+
+### I. Split Stack: TypeScript/NestJS API, Python Document Worker (NON-NEGOTIABLE)
+
+The public API, application orchestration, calculation dispatch, and MCP adapter MUST be written
+in TypeScript on NestJS. AI extraction, document parsing, OCR, and extraction validation MUST be
+written in Python. Neither runtime may take over the other's role: no emissions calculation in the
+Python worker, no document/LLM extraction in the NestJS API. Architecture stays a modular monolith
+plus one separately deployable worker; further splitting requires documented operational evidence.
+
+Rationale: keeps API contracts strongly typed while using Python's document-processing ecosystem.
+
+### II. Deterministic Calculations Only (NON-NEGOTIABLE)
+
+Emissions numbers MUST come from reviewed, deterministic code applied to approved registry data.
+The same inputs, implementation version, and registry release MUST yield the same result. The
+calculation path MUST NOT call an LLM, MUST NOT depend on LLM availability or latency, and MUST NOT
+use an unrestricted formula evaluator or code generated from LLM output. Each methodology
+implementation owns its formula; no universal "distance x factor" assumption.
+
+### III. AI-Assisted, Human-Approved Methodologies (NON-NEGOTIABLE)
+
+AI MAY propose methodology data (factors, rules, inputs, conditions) only as drafts with evidence.
+Every extracted value MUST carry a source reference (document checksum plus page/table/sheet/row/
+section). Unknown or absent information MUST be represented as unknown/null, never guessed. A
+human reviewer MUST approve before any value enters an approved registry release; a second model
+is a discrepancy detector, not an authority. Published releases are immutable; corrections create
+a new release. CI (schema checks and golden tests) MUST pass before publication. The worker MUST
+NOT publish directly.
+
+### IV. No Invented Data: Stop and Ask (NON-NEGOTIABLE)
+
+Agents and developers MUST NEVER invent, estimate, or "placeholder" emission factors, units,
+boundaries, or methodology rules to make a task, build, or test pass. This includes test fixtures
+and golden tests: expected values MUST come from a cited published source. If source evidence or a
+factor is missing, work MUST stop and the missing evidence MUST be requested from the user.
+Placeholders in schemas or examples (e.g. `TO_BE_CONFIRMED`, zero values) MUST NOT reach a
+calculation path or approved release. No silent methodology substitution and no generic fallback;
+a fallback is allowed only if the selected methodology explicitly defines it. Unsupported inputs
+return an explicit unsupported/unavailable status.
+
+### V. Provenance, Versioning, and Reproducibility
+
+Every result MUST record: methodology and release, implementation version, reference-data
+release(s), external provider/version where applicable, normalized inputs, emissions basis and
+boundary (gas basis, TTW/WTW, non-CO2 treatment), warnings, assumptions, and source/factor
+references. Implementation code version is separate from methodology data release. Only approved
+releases may be used for calculation. Totals MUST be computed only from compatible items; partial
+failures and excluded items MUST be visible. Unknown boundary metadata is stated as `unknown`.
+
+### VI. Travel First, Extensible for Logistics
+
+Scope is travel, with flights first. Logistics, freight, shipping, and supply-chain calculations
+MUST NOT be implemented in the travel MVP. Data models (activity type, methodology, release,
+registry schema, calculation records) MUST remain activity-agnostic so new activity types and
+methodologies can be added without modifying unrelated implementations. Extensibility is achieved
+through modeling, not speculative code: no unused abstractions for logistics.
+
+### VII. Test-Gated, Reuse-Aware Delivery
+
+Published worked examples MUST be encoded as golden tests and gate every methodology release.
+Features require validation and error-path tests; tests live per runtime (Vitest/Jest, pytest) and
+use property tests only for invariants justified by the methodology. External providers (e.g. TIM)
+MUST have timeouts, bounded retries, explicit failure states, and mocked integration tests. Existing
+libraries and services SHOULD be reused over reimplementation, but code and data licenses MUST be
+reviewed separately and recorded before any dataset is redistributed.
+
+## Technology & Data Constraints
+
+- Stack: NestJS/TypeScript API, Python worker, PostgreSQL (metadata, calculation records, review
+  state), Git-versioned YAML/JSON registry (initial source of truth), S3-compatible object storage
+  for source documents, Docker Compose locally, GitHub Actions CI, OpenAPI documentation.
+- REST and MCP MUST share one application calculation service; MCP MUST NOT calculate or reinterpret
+  emissions independently.
+- Registry: stable identifiers, units on every numeric factor, separate effective and publication
+  dates, license review status recorded, `null`/missing/default never used interchangeably.
+- Security: no secrets in source control or logs; API keys stored as hashes; internal extraction and
+  approval endpoints private and authenticated; uploads validated by type, size, and content.
+- Source documents MUST NOT be committed unless license and repository visibility permit.
+
+## Development Workflow & Quality Gates
+
+- A methodology is production-ready only when: source and license review recorded; inputs and
+  boundaries documented; every factor/rule has provenance; published examples encoded as tests;
+  results cross-checked; limitations documented; a reviewer approves.
+- Initial review workflow is Git pull request with generated diff/report; PRs MUST state which
+  principles they touch and confirm no invented data.
+- A feature is done only when behavior is documented, validation and error paths are tested, tests
+  pass, provenance/version info is preserved, no hidden methodology substitution exists, and
+  generated OpenAPI/registry documentation is updated.
+- When a task requires missing source evidence, the implementer MUST stop and ask instead of
+  proceeding with assumptions.
+
+## Governance
+
+This constitution supersedes other practices. Amendments require a written proposal, reviewer
+approval, a migration/impact note for affected specs, plans, and tasks, and a version bump:
+MAJOR for removed or redefined principles, MINOR for new or materially expanded principles or
+sections, PATCH for clarifications. Principles marked NON-NEGOTIABLE may be amended only with
+explicit product-owner approval recorded in the amendment. Every PR and spec/plan review MUST
+verify compliance; any deviation MUST be justified in writing in the plan's complexity/exception
+section. `docs/PRD.md` and `docs/ARCHITECTURE.md` provide supporting guidance and open decisions.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
