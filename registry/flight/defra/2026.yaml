@@ -3,7 +3,7 @@ activity_type: flight
 methodology_id: defra
 name: UK DESNZ/DEFRA GHG Conversion Factors - Business travel, air
 release: '2026'
-status: review
+status: approved
 publisher: UK Department for Energy Security and Net Zero (DESNZ) and DEFRA
 publication_date: '2026-06-11'
 effective_from: null

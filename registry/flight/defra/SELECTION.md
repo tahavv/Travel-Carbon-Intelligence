@@ -1,6 +1,6 @@
 # DEFRA flight methodology: selection record (T045)
 
-Status: **user selected 2026-12-31. Release is `review`; see ../DECISIONS.md. Awaiting final approval.**
+Status: **user selected 2026-12-31. Release is `approved` 2026-12-31; see ../DECISIONS.md.**
 
 - Methodology: UK Government GHG Conversion Factors for Company Reporting, sheet `Business travel- air`.
 - Release: **2026** (published 2026-06-11; flat file revised 2026-07-31; next publication June 2027). Rule from user: always use the latest release found.

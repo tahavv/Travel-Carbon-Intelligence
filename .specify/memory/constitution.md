@@ -1,6 +1,6 @@
 <!--
 SYNC IMPACT REPORT (temporary; remove before commit)
-Version change: template (unversioned) -> 1.0.0
+Version change: 1.0.0 -> 2.0.0 (Principle III redefined: AI may approve under owner delegation, 2026-12-31)
 Modified principles: none renamed (all template placeholders replaced)
 Added sections: Core Principles I-VII, Technology & Data Constraints, Development Workflow & Quality Gates, Governance
 Removed sections: none
@@ -33,13 +33,16 @@ calculation path MUST NOT call an LLM, MUST NOT depend on LLM availability or la
 use an unrestricted formula evaluator or code generated from LLM output. Each methodology
 implementation owns its formula; no universal "distance x factor" assumption.
 
-### III. AI-Assisted, Human-Approved Methodologies (NON-NEGOTIABLE)
+### III. AI-Assisted, Recorded-Approval Methodologies (NON-NEGOTIABLE)
 
 AI MAY propose methodology data (factors, rules, inputs, conditions) only as drafts with evidence.
 Every extracted value MUST carry a source reference (document checksum plus page/table/sheet/row/
 section). Unknown or absent information MUST be represented as unknown/null, never guessed. A
-human reviewer MUST approve before any value enters an approved registry release; a second model
-is a discrepancy detector, not an authority. Published releases are immutable; corrections create
+recorded approval MUST exist before any value enters an approved registry release. The approver
+may be a human or an AI agent acting under the product owner's delegation (granted 2026-12-31);
+the approval record MUST name the approver, state whether it is human or AI, and list what was
+checked. The approver MUST be a separate step from the extraction that produced the draft. The
+product owner may override or revoke any approval by publishing a new release. Published releases are immutable; corrections create
 a new release. CI (schema checks and golden tests) MUST pass before publication. The worker MUST
 NOT publish directly.
 
@@ -97,7 +100,7 @@ reviewed separately and recorded before any dataset is redistributed.
 
 - A methodology is production-ready only when: source and license review recorded; inputs and
   boundaries documented; every factor/rule has provenance; published examples encoded as tests;
-  results cross-checked; limitations documented; a reviewer approves.
+  results cross-checked; limitations documented; a recorded approval exists (human or delegated AI).
 - Initial review workflow is Git pull request with generated diff/report; PRs MUST state which
   principles they touch and confirm no invented data.
 - A feature is done only when behavior is documented, validation and error paths are tested, tests
@@ -116,4 +119,4 @@ explicit product-owner approval recorded in the amendment. Every PR and spec/pla
 verify compliance; any deviation MUST be justified in writing in the plan's complexity/exception
 section. `docs/PRD.md` and `docs/ARCHITECTURE.md` provide supporting guidance and open decisions.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 2.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31

@@ -108,7 +108,7 @@ An administrator registers a source document, starts an extraction, and AI propo
 1. **Given** a source document, **When** it is registered, **Then** the original is stored with a checksum, publisher, license-review status, and metadata.
 2. **Given** an extraction run, **When** it completes, **Then** every proposed factor or rule has an evidence reference (document, page/table/sheet/row/section), and absent information is recorded as unknown, never guessed.
 3. **Given** a draft with missing evidence, invalid structure, or suspicious values, **When** validated, **Then** it is flagged before review and cannot be approved until resolved.
-4. **Given** a draft, **When** no human has approved it, **Then** it cannot be used for any calculation.
+4. **Given** a draft, **When** no recorded approval (human or delegated AI) exists, **Then** it cannot be used for any calculation.
 5. **Given** an approved release whose published-example tests fail, **When** publication is attempted, **Then** publication is blocked.
 6. **Given** a published release, **When** a correction is needed, **Then** a new release is created and the earlier one is unchanged.
 7. **Given** extraction needs a factor not present in the source, **When** the process reaches it, **Then** it stops and requests the missing evidence rather than supplying a value.
@@ -200,7 +200,7 @@ An AI agent discovers calculation capabilities, submits structured inputs with a
 - **FR-028**: AI extraction MUST produce drafts only, MUST attach evidence to every proposed factor or rule, MUST record unknown information as unknown, and MUST flag inferred interpretations for reviewer attention.
 - **FR-029**: The system MUST validate drafts for structure, units, plausible ranges, missing evidence, and conflicts before review, and MAY run an independent cross-check whose disagreements become review flags.
 - **FR-030**: A human reviewer MUST be able to inspect evidence, edit or reject values, and see a diff before approving.
-- **FR-031**: A release MUST NOT be published without human approval and passing automated checks, including published-example tests.
+- **FR-031**: A release MUST NOT be published without a recorded approval (human or delegated AI, per constitution v2.0.0) and passing automated checks, including published-example tests.
 - **FR-032**: The system MUST record the model/provider, prompt and schema versions, and run metadata for each extraction.
 - **FR-033**: Extraction runs MUST be separate from the calculation request path.
 - **FR-034**: When a factor, formula, unit, or evidence needed by a task or test is absent, the process MUST stop and request it rather than invent it; test expectations MUST derive from cited published sources.
@@ -260,7 +260,7 @@ The MVP will not:
 - **SC-006**: Replaying any recorded calculation returns an identical result and the same recorded versions in 100% of test cases.
 - **SC-007**: 100% of audit outputs for the first methodology link each factor to a cited source location.
 - **SC-008**: A second methodology or provider adapter is added without changing the request or result structure seen by existing clients.
-- **SC-009**: Publication is blocked in 100% of cases where schema checks or published-example tests fail, or where no human approval is recorded.
+- **SC-009**: Publication is blocked in 100% of cases where schema checks or published-example tests fail, or where no approval is recorded.
 - **SC-010**: An AI-extracted draft can be reviewed and promoted to an approved release without any change to live calculations before approval.
 - **SC-011**: Calculation results are returned without dependence on any AI service availability.
 - **SC-012**: A reviewer can verify a proposed factor against its source evidence without opening any other tool than the review report and the source document.

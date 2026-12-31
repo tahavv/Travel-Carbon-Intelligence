@@ -1,6 +1,6 @@
 # ADEME flight methodology: selection record (T045)
 
-Status: **user selected 2026-12-31 ("start with what is available"). Release is `review`; see ../DECISIONS.md. Awaiting final approval.**
+Status: **user selected 2026-12-31 ("start with what is available"). Release is `approved` 2026-12-31; see ../DECISIONS.md.**
 
 - Methodology: ADEME Base Carbone, factors "Avion passagers" under `Transport de personnes > Aérien > Par capacité d'avion`.
 - Release: **V23.6** (latest found; dataset data updated 2025-07-03, factor rows dated 2025-04-24). Rule from user: always use the latest release found.

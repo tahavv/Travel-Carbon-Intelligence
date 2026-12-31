@@ -115,10 +115,10 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 > **BLOCKED until T045-T048 gate is cleared by the user.** ADEME is a candidate, not an approved choice.
 
-- [ ] T045 [US1] [P4-01] **[GATE]** Select first methodology release; record exact official source, version, license review, scope in `registry/flight/<methodology>/SELECTION.md`. Ask the user for the source files, release, license terms, and published worked examples
-- [ ] T046 [US1] [P4-02] **[GATE]** Collect source files, preserve originals in object storage, compute checksums, create manifest in `sources/manifests/<source>.yaml`
-- [ ] T047 [US1] [P4-03] **[GATE]** Manually document formula, factor dimensions, bands, conditions, and fallbacks directly from source evidence in `registry/flight/<methodology>/RULES.md`; unknown stays unknown
-- [ ] T048 [US1] [P4-04] **[GATE]** Create reviewed registry release with only verified values and source references in `registry/flight/<methodology>/<release>.yaml`
+- [X] T045 [US1] [P4-01] **[GATE]** Select first methodology release; record exact official source, version, license review, scope in `registry/flight/<methodology>/SELECTION.md`. Ask the user for the source files, release, license terms, and published worked examples
+- [X] T046 [US1] [P4-02] **[GATE]** Collect source files, preserve originals in object storage, compute checksums, create manifest in `sources/manifests/<source>.yaml`
+- [X] T047 [US1] [P4-03] **[GATE]** Manually document formula, factor dimensions, bands, conditions, and fallbacks directly from source evidence in `registry/flight/<methodology>/RULES.md`; unknown stays unknown
+- [X] T048 [US1] [P4-04] **[GATE]** Create reviewed registry release with only verified values and source references in `registry/flight/<methodology>/<release>.yaml`
 - [ ] T049 [US1] [P4-05] Create methodology-specific input schema in `apps/api/src/methodologies/implementations/flight/<methodology>/input.schema.ts`
 - [ ] T050 [US1] [P4-06] Define calculator interface (`ActivityCalculator`, no formula interpreter) in `apps/api/src/methodologies/calculator.interface.ts`
 - [ ] T051 [US1] [P4-07] Implement first flight calculator in `apps/api/src/methodologies/implementations/flight/<methodology>/calculator.ts`
