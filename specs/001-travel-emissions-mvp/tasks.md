@@ -187,17 +187,17 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: Worker parses supported PDF and spreadsheet files into source-located content without invoking an LLM. Serves US6.
 
-- [ ] T086 [US6] [P7-01] Create Python worker project with isolated dependencies and pytest config in `workers/methodology-extractor/pyproject.toml`
-- [ ] T087 [US6] [P7-02] Align Python output models with `contracts/extraction-draft.schema.json` in `workers/methodology-extractor/src/extraction/schema.py`
-- [ ] T088 [P] [US6] [P7-03] Add source file metadata model (checksum, publisher, title, URL, license state, storage key; data-model.md `source_documents.checksum_sha256`, `source_documents.license_review_status`, `source_documents.object_key`) in `workers/methodology-extractor/src/ingestion/source.py`
-- [ ] T089 [US6] [P7-04] Implement Docling PDF parsing preserving page references in `workers/methodology-extractor/src/parsers/pdf_docling.py`
-- [ ] T090 [P] [US6] [P7-05] Add pdfplumber targeted text/table utility in `workers/methodology-extractor/src/parsers/pdf_plumber.py`
-- [ ] T091 [P] [US6] [P7-06] Implement XLSX/CSV parsing preserving workbook, sheet, row, column refs in `workers/methodology-extractor/src/parsers/spreadsheet.py`
-- [ ] T092 [US6] [P7-07] Detect scanned/image-based pages and route only those to OCR in `workers/methodology-extractor/src/parsers/page_classifier.py`
-- [ ] T093 [US6] [P7-08] Add replaceable OCR interface with one initial backend in `workers/methodology-extractor/src/parsers/ocr.py`
-- [ ] T094 [US6] [P7-09] Normalize parsed content into an intermediate representation with source coordinates in `workers/methodology-extractor/src/evidence/normalize.py`
-- [ ] T095 [US6] [P7-10] Add checksum and deduplication of identical sources in `workers/methodology-extractor/src/ingestion/dedupe.py`
-- [ ] T096 [US6] [P7-11] Add parser unit tests with small legally usable fixtures verifying page/sheet references in `workers/methodology-extractor/tests/test_parsers.py`
+- [X] T086[US6] [P7-01] Create Python worker project with isolated dependencies and pytest config in `workers/methodology-extractor/pyproject.toml`
+- [X] T087[US6] [P7-02] Align Python output models with `contracts/extraction-draft.schema.json` in `workers/methodology-extractor/src/extraction/schema.py`
+- [X] T088[P] [US6] [P7-03] Add source file metadata model (checksum, publisher, title, URL, license state, storage key; data-model.md `source_documents.checksum_sha256`, `source_documents.license_review_status`, `source_documents.object_key`) in `workers/methodology-extractor/src/ingestion/source.py`
+- [X] T089[US6] [P7-04] Implement Docling PDF parsing preserving page references in `workers/methodology-extractor/src/parsers/pdf_docling.py`
+- [X] T090[P] [US6] [P7-05] Add pdfplumber targeted text/table utility in `workers/methodology-extractor/src/parsers/pdf_plumber.py`
+- [X] T091[P] [US6] [P7-06] Implement XLSX/CSV parsing preserving workbook, sheet, row, column refs in `workers/methodology-extractor/src/parsers/spreadsheet.py`
+- [X] T092[US6] [P7-07] Detect scanned/image-based pages and route only those to OCR in `workers/methodology-extractor/src/parsers/page_classifier.py`
+- [X] T093[US6] [P7-08] Add replaceable OCR interface with one initial backend in `workers/methodology-extractor/src/parsers/ocr.py`
+- [X] T094[US6] [P7-09] Normalize parsed content into an intermediate representation with source coordinates in `workers/methodology-extractor/src/evidence/normalize.py`
+- [X] T095[US6] [P7-10] Add checksum and deduplication of identical sources in `workers/methodology-extractor/src/ingestion/dedupe.py`
+- [X] T096[US6] [P7-11] Add parser unit tests with small legally usable fixtures verifying page/sheet references in `workers/methodology-extractor/tests/test_parsers.py`
 
 **Checkpoint (acceptance)**: supported PDF/spreadsheet files parse into structured, source-located content with no LLM.
 
