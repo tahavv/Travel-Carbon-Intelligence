@@ -15,11 +15,12 @@
     "typecheck": "pnpm -r --if-present run typecheck",
     "test": "pnpm -r --if-present run test",
     "build": "pnpm -r --if-present run build",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "check": "pnpm format:check && pnpm lint && pnpm lint:registry && pnpm typecheck && pnpm test && pnpm build",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
     "db:migrate": "pnpm --filter @travel-emissions/api run db:migrate",
-    "dev": "pnpm --filter @travel-emissions/api start:dev"
+    "dev": "pnpm --filter @travel-emissions/api start:dev",
+    "lint:registry": "pnpm --filter @travel-emissions/methodology-sdk run lint:registry"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

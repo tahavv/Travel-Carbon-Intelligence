@@ -4,6 +4,8 @@ import {
   ErrorSchema,
   FlightItemSchema,
   ItemResultSchema,
+  MethodologySummarySchema,
+  ReleaseSummarySchema,
 } from '@travel-emissions/contracts';
 import { z } from 'zod';
 
@@ -36,6 +38,79 @@ export function buildOpenApi() {
           },
         },
       },
+      '/v1/methodologies': {
+        get: {
+          operationId: 'listMethodologies',
+          parameters: [
+            { name: 'activity_type', in: 'query', schema: { type: 'string' } },
+          ],
+          responses: {
+            '200': { description: 'Methodologies with an approved release' },
+          },
+        },
+      },
+      '/v1/methodologies/{id}': {
+        get: {
+          operationId: 'getMethodology',
+          parameters: [
+            {
+              name: 'id',
+              in: 'path',
+              required: true,
+              schema: { type: 'string' },
+            },
+          ],
+          responses: {
+            '200': {
+              description: 'Methodology',
+              ...json('MethodologySummary'),
+            },
+            '404': { description: 'Not found', ...json('Error') },
+          },
+        },
+      },
+      '/v1/methodologies/{id}/releases': {
+        get: {
+          operationId: 'listMethodologyReleases',
+          parameters: [
+            {
+              name: 'id',
+              in: 'path',
+              required: true,
+              schema: { type: 'string' },
+            },
+          ],
+          responses: {
+            '200': {
+              description: 'Releases (approved, deprecated, withdrawn)',
+            },
+            '404': { description: 'Not found', ...json('Error') },
+          },
+        },
+      },
+      '/v1/methodologies/{id}/releases/{version}': {
+        get: {
+          operationId: 'getMethodologyRelease',
+          parameters: [
+            {
+              name: 'id',
+              in: 'path',
+              required: true,
+              schema: { type: 'string' },
+            },
+            {
+              name: 'version',
+              in: 'path',
+              required: true,
+              schema: { type: 'string' },
+            },
+          ],
+          responses: {
+            '200': { description: 'Release', ...json('ReleaseSummary') },
+            '404': { description: 'Not found', ...json('Error') },
+          },
+        },
+      },
       '/v1/calculations': {
         post: {
           operationId: 'createCalculation',
@@ -64,6 +139,8 @@ export function buildOpenApi() {
         FlightItem: input(FlightItemSchema),
         ItemResult: output(ItemResultSchema),
         CalculationResponse: output(CalculationResponseSchema),
+        MethodologySummary: output(MethodologySummarySchema),
+        ReleaseSummary: output(ReleaseSummarySchema),
       },
     },
   };

@@ -1,0 +1,30 @@
+# NON-PRODUCTION STRUCTURAL FIXTURE. Contains no emission factors or rules and no real source data.
+schema_version: '1.0'
+activity_type: flight
+methodology_id: sample-nonprod
+name: Sample (non-production)
+release: '1.0'
+status: approved
+publisher: Test Fixture
+license:
+  identifier: null
+  url: null
+  redistribution_allowed: false
+  review_status: restricted
+implementation:
+  key: flight.sample-nonprod
+  version: 0.0.0
+inputs:
+  required: [origin, destination, passengers]
+  optional: [cabin_class]
+boundaries:
+  gas_basis: unknown
+  lifecycle_scope: unknown
+  non_co2_included: unknown
+factors: []
+rules: []
+sources:
+  - source_id: fixture-source
+    document_checksum: sha256:0000000000000000000000000000000000000000000000000000000000000000
+limitations:
+  - Structural test fixture only.

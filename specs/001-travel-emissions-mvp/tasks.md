@@ -72,18 +72,18 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: A valid approved release loads deterministically; an unapproved one cannot be used. Serves US4 (and US6 groundwork).
 
-- [ ] T023 [P] [US4] [P2-01] Finalize registry JSON Schema in `registry/schema/registry-release.schema.json` from `contracts/registry-release.schema.json`
-- [ ] T024 [US4] [P2-02] Add registry validation command (`pnpm lint:registry`) in `packages/methodology-sdk/src/validate.ts`; also rejects placeholder tokens (`TO_BE_CONFIRMED`, `TO_BE_VERIFIED`) in `approved` releases
-- [ ] T025 [P] [US4] [P2-03] Define source manifest schema (publisher, title, year, URL, license, checksum, file type, storage reference) in `sources/manifests/manifest.schema.json`, aligned with data-model.md `source_documents.checksum_sha256`, `source_documents.media_type`, `source_documents.license_review_status`
-- [ ] T026 [US4] [P2-04] Add clearly marked **non-production** structural fixture with `factors: []` and `rules: []` (no numeric emission values of any kind) in `packages/test-fixtures/registry/sample-nonprod.yaml`
-- [ ] T026a [US4] [P2-04] Add migration for the registry and review tables per data-model.md: `methodologies.key`, `methodologies.kind`, `methodologies.activity_type`, `methodology_releases.release` (UNIQUE with methodology), `methodology_releases.status` (CHECK), `methodology_releases.license_review_status`, `methodology_releases.effective_from`, `methodology_releases.effective_to`, `methodology_releases.approved_at`, `methodology_releases.approved_by`, `source_documents.checksum_sha256`, `source_documents.media_type`, `source_documents.license_review_status`, `review_decisions.decision`, in `apps/api/migrations/` (depends on T008b)
-- [ ] T027 [US4] [P2-05] Implement registry loader by methodology ID and version, verifying package hash (data-model.md `methodology_releases.package_hash`) in `apps/api/src/methodologies/registry-loader.ts`
-- [ ] T028 [US4] [P2-06] Enforce approved-only selection per data-model.md `methodology_releases.status` (state transitions as defined there). Task-specific narrowing: `deprecated` and `withdrawn` releases are never selected for calculation either; error `METHODOLOGY_NOT_APPROVED` (constitution Principle V) in `apps/api/src/methodologies/release-guard.ts`
-- [ ] T029 [US4] [P2-07] Add immutable-release validation (changed content of a published release fails CI) in `packages/methodology-sdk/src/immutability.ts` and `.github/workflows/registry.yml`
-- [ ] T030 [US4] [P2-08] Implement `GET /v1/methodologies` in `apps/api/src/methodologies/methodologies.controller.ts`
-- [ ] T031 [US4] [P2-09] Implement `GET /v1/methodologies/:id` in `apps/api/src/methodologies/methodologies.controller.ts`
-- [ ] T032 [US4] [P2-10] Implement release list/detail endpoints exposing approved release metadata and limitations in `apps/api/src/methodologies/releases.controller.ts`
-- [ ] T033 [US4] [P2-11] Add registry tests (missing, draft, malformed, approved-load) in `tests/integration/registry.spec.ts`
+- [X] T023 [P] [US4] [P2-01] Finalize registry JSON Schema in `registry/schema/registry-release.schema.json` from `contracts/registry-release.schema.json`
+- [X] T024 [US4] [P2-02] Add registry validation command (`pnpm lint:registry`) in `packages/methodology-sdk/src/validate.ts`; also rejects placeholder tokens (`TO_BE_CONFIRMED`, `TO_BE_VERIFIED`) in `approved` releases
+- [X] T025 [P] [US4] [P2-03] Define source manifest schema (publisher, title, year, URL, license, checksum, file type, storage reference) in `sources/manifests/manifest.schema.json`, aligned with data-model.md `source_documents.checksum_sha256`, `source_documents.media_type`, `source_documents.license_review_status`
+- [X] T026 [US4] [P2-04] Add clearly marked **non-production** structural fixture with `factors: []` and `rules: []` (no numeric emission values of any kind) in `packages/test-fixtures/registry/flight/sample-nonprod/` (`1.0.yaml` approved, `2.0-draft.yaml` draft)
+- [X] T026a [US4] [P2-04] Add migration for the registry and review tables per data-model.md: `methodologies.key`, `methodologies.kind`, `methodologies.activity_type`, `methodology_releases.release` (UNIQUE with methodology), `methodology_releases.status` (CHECK), `methodology_releases.license_review_status`, `methodology_releases.effective_from`, `methodology_releases.effective_to`, `methodology_releases.approved_at`, `methodology_releases.approved_by`, `source_documents.checksum_sha256`, `source_documents.media_type`, `source_documents.license_review_status`, `review_decisions.decision`, in `apps/api/migrations/` (depends on T008b)
+- [X] T027 [US4] [P2-05] Implement registry loader by methodology ID and version, verifying package hash (data-model.md `methodology_releases.package_hash`) in `apps/api/src/methodologies/registry-loader.ts`
+- [X] T028 [US4] [P2-06] Enforce approved-only selection per data-model.md `methodology_releases.status` (state transitions as defined there). Task-specific narrowing: `deprecated` and `withdrawn` releases are never selected for calculation either; error `METHODOLOGY_NOT_APPROVED` (constitution Principle V) in `apps/api/src/methodologies/release-guard.ts`
+- [X] T029 [US4] [P2-07] Add immutable-release validation (changed content of a published release fails CI) in `packages/methodology-sdk/src/immutability.ts` and `.github/workflows/registry.yml`
+- [X] T030 [US4] [P2-08] Implement `GET /v1/methodologies` in `apps/api/src/methodologies/methodologies.controller.ts`
+- [X] T031 [US4] [P2-09] Implement `GET /v1/methodologies/:id` in `apps/api/src/methodologies/methodologies.controller.ts`
+- [X] T032 [US4] [P2-10] Implement release list/detail endpoints exposing approved release metadata and limitations in `apps/api/src/methodologies/releases.controller.ts`
+- [X] T033 [US4] [P2-11] Add registry tests (missing, draft, malformed, approved-load) in `tests/integration/registry.spec.ts`
 
 **Checkpoint (acceptance)**: approved release loads deterministically; draft/unapproved cannot be selected.
 

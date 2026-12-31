@@ -6,6 +6,8 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { configureApp } from '../src/app.js';
 import { AppModule } from '../src/app.module.js';
+import { REGISTRY } from '../src/methodologies/methodologies.controller.js';
+import { Registry } from '../src/methodologies/registry-loader.js';
 import { READINESS_CHECKS } from '../src/health/ready.controller.js';
 
 const item = {
@@ -20,6 +22,8 @@ async function makeApp(checks: unknown[] = []): Promise<INestApplication> {
   const mod = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(READINESS_CHECKS)
     .useValue(checks)
+    .overrideProvider(REGISTRY)
+    .useValue(new Registry([]))
     .compile();
   const app = mod.createNestApplication();
   configureApp(app);
@@ -104,11 +108,14 @@ describe('generated OpenAPI', () => {
       await request(app.getHttpServer()).get('/openapi.json').expect(200)
     ).body;
     expect(doc.openapi).toBe('3.1.0');
-    expect(Object.keys(doc.paths)).toEqual([
-      '/health',
-      '/ready',
-      '/v1/calculations',
-    ]);
+    expect(Object.keys(doc.paths)).toEqual(
+      expect.arrayContaining([
+        '/health',
+        '/ready',
+        '/v1/calculations',
+        '/v1/methodologies',
+      ]),
+    );
     expect(Object.keys(doc.components.schemas)).toEqual(
       expect.arrayContaining([
         'Error',

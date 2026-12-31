@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source-manifest.schema.json",
+  "title": "Source Document Manifest",
+  "description": "Metadata for an original source document. The file itself lives in object storage, not in git.",
+  "type": "object",
+  "required": [
+    "source_id",
+    "publisher",
+    "title",
+    "checksum_sha256",
+    "media_type",
+    "object_key",
+    "license"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source_id": { "type": "string", "minLength": 1 },
+    "publisher": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "publication_year": { "type": ["integer", "null"] },
+    "source_url": { "type": ["string", "null"] },
+    "checksum_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "media_type": { "enum": ["pdf", "xlsx", "csv", "html"] },
+    "object_key": { "type": "string", "minLength": 1 },
+    "license": {
+      "type": "object",
+      "required": ["review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "identifier": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] },
+        "review_status": {
+          "enum": ["pending", "approved", "restricted", "rejected"]
+        }
+      }
+    }
+  }
+}

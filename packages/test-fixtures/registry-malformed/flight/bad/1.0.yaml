@@ -1,0 +1,6 @@
+# Malformed on purpose: missing required fields.
+schema_version: '1.0'
+activity_type: flight
+methodology_id: bad
+release: '1.0'
+status: approved
