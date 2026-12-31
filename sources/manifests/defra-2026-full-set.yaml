@@ -1,0 +1,12 @@
+source_id: defra-2026-full-set
+publisher: DESNZ / DEFRA
+title: "UK Government GHG Conversion Factors 2026 - full set"
+publication_year: 2026
+source_url: https://assets.publishing.service.gov.uk/media/6a29392bade52dc0882218a8/ghg-conversion-factors-2026-full-set.xlsx
+checksum_sha256: b5c4f2f86cdc74707337b2fb013b44ded189a1b528f5e29ea99856ba65ae0205
+media_type: xlsx
+object_key: source-documents/defra/2026/ghg-conversion-factors-2026-full-set.xlsx
+license:
+  identifier: OGL-UK-3.0
+  url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+  review_status: approved

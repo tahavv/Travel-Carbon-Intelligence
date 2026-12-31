@@ -33,26 +33,30 @@ Current ("Valide générique", 2023 factors) flight rows are "Avion passagers":
 aircraft seat band (20-50, 51-100, 101-220, >220) × distance band
 (<500, 500-1000, 1000-2000, 2000-5000, >5000 km) × **AVEC / SANS trainées** (with / without contrails).
 
-### Problems found — must be resolved before any ADEME release
+### Corrected findings (supersedes earlier draft)
 
-1. **Unit mismatch.** The valid rows are published in `kgCO2e/t.km`, not per passenger.km.
-   Converting needs a mass-per-passenger assumption. I found no source for it. I will not guess it.
-2. **Per-passenger.km valid rows look broken.** Values like `0.000361` are identical with and without contrails,
-   and one row (id 43754) is `0`. Real flight factors are roughly 0.1–0.3 kgCO2e/pkm. Treat as unreliable until ADEME confirms.
-3. Older passenger.km rows ("Avion (voyageurs)", 2018 and earlier) are **Archivé**, so they are not usable.
-4. Row comment: AVEC trainées data is "not to be used for the transport GES information" (regulatory disclosure). The usage context matters.
-5. Not yet found: official ADEME methodology doc and worked examples.
+1. The earlier "broken values" concern was **my error**: the data.ademe.fr API returned a wrong total for per-passenger rows.
+   The raw CSV (`Base_Carbone_V23.6.csv`, md5 `39583fac…f693f25c793`) is correct, e.g. id 43741
+   (101-220 seats, 1000-2000 km, AVEC trainées) = 0.185 kgCO2e/passager.km (combustion 0.083 + upstream 0.0183 + contrails 0.083 + manufacturing 0.000361).
+2. Two families exist. Use only category `Transport de personnes > Aérien > Par capacité d'avion` (unit kgCO2e/passager.km).
+   Ignore `Transport de marchandises` rows (kgCO2e/t.km). No passenger-mass assumption is needed.
+3. Factors split by post: Combustion, Amont (upstream fuel), Fabrication (aircraft manufacturing), and for AVEC trainées an extra contrails post.
+4. Row comment on AVEC rows: not for the regulatory transport GHG information. The "without contrails" (SANS trainées) rows are the comparable set to DEFRA "without RF".
+5. Geography: "France continentale". No cabin-class dimension was seen. Applicability to non-French routes is a methodology scope question.
+6. Still unknown: ADEME methodology document and published worked examples.
 
-## 3. Decisions only the user can make
+## 3. Decisions (answered 2026-12-31 by user)
 
-1. **DEFRA factor set:** with RF or without RF? (Default proposal: report both, calculate "without RF" as primary, since RF is the contested part. Needs your call.)
-2. **ADEME unit problem:** do you have an ADEME-published passenger mass (kg per passenger for t.km → pkm), or should ADEME wait? Or do you want to email `base-empreinte@ademe.fr` for the correct pkm values?
-3. **Release:** DEFRA 2026 and ADEME V23.6 as above?
-4. **Worked examples:** DEFRA publishes no numeric example. OK to use tests derived as "cited factor × distance", marked as derived (not published) examples?
-5. **Attribution:** OGL v3.0 and Licence Ouverte both require attribution. Confirm we show it in API results.
+1. DEFRA: **without RF**. ADEME: matching "SANS trainées".
+2. ADEME: start with what is available (the raw CSV above).
+3. Always use the latest release found (DEFRA 2026, ADEME V23.6).
+4. Derived "factor × distance" tests allowed, labelled derived.
+5. Attribution shown in API results.
 
-## 4. Gaps in this research (not checked)
+Source files are uploaded to local object storage (bucket `source-documents`), manifests in `sources/manifests/`.
 
-- DEFRA methodology PDF numeric examples; the flat file was not parsed.
-- ADEME release notes, boundary definition document, contrail guidance.
-- Alpha-2 → ISO3 country mapping for DEFRA haul.
+## 4. Gaps (not checked)
+
+- DEFRA methodology PDF numeric examples; the DEFRA flat file was not parsed.
+- ADEME methodology/boundary docs.
+- Airport country alpha-2 to ISO3 mapping for DEFRA haul: OurAirports `countries.csv` has no ISO3 column. Needs another cited source.

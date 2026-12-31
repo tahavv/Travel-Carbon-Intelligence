@@ -1,0 +1,12 @@
+source_id: ademe-base-carbone-v23-6-changelog
+publisher: ADEME
+title: "Base Carbone change log v23.5 to v23.6"
+publication_year: 2025
+source_url: https://data.ademe.fr/data-fair/api/v1/datasets/base-carboner/metadata-attachments/Tableau-de-suivi-v23-5-a-v23-6.xlsx
+checksum_sha256: 3536de6eb5e8fb679b809626ae679026ed6d52579b2a162c27e4d8a72bb4e04a
+media_type: xlsx
+object_key: source-documents/ademe/v23.6/Tableau-de-suivi-v23-5-a-v23-6.xlsx
+license:
+  identifier: etalab-lo
+  url: https://www.etalab.gouv.fr/licence-ouverte-open-licence
+  review_status: approved

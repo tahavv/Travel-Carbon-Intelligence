@@ -1,0 +1,12 @@
+source_id: defra-2026-methodology
+publisher: DESNZ / DEFRA
+title: "UK Government GHG Conversion Factors 2026 - methodology report"
+publication_year: 2026
+source_url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+checksum_sha256: e15e575e3d54c75a723e32b7aebcbd4e294abe39267d585d6daa231fc5cbd7d7
+media_type: pdf
+object_key: source-documents/defra/2026/2026-GHG-conversion-factors-methodology-report.pdf
+license:
+  identifier: OGL-UK-3.0
+  url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+  review_status: approved

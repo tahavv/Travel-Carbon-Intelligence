@@ -1,0 +1,12 @@
+source_id: ourairports-countries
+publisher: OurAirports
+title: "OurAirports countries.csv"
+publication_year: 2026
+source_url: https://davidmegginson.github.io/ourairports-data/countries.csv
+checksum_sha256: 2a9dbee691125b0cdb8ceb5fe227c48c903f99c488963b8e53e2ab366521c639
+media_type: csv
+object_key: source-documents/ourairports/countries.csv
+license:
+  identifier: public-domain
+  url: https://ourairports.com/data/
+  review_status: approved
