@@ -7,9 +7,9 @@ appears in the source blocks it cites, so a model cannot introduce a number that
 Nothing extracted is production data without the review procedure.
 
 ## Evaluation
-`workers/methodology-extractor/tests/eval/run_eval.py anthropic:<model>` scores numeric recall, unit accuracy,
+`LLM_PROVIDER=... LLM_API_KEY=... LLM_MODEL=... python workers/methodology-extractor/tests/eval/run_eval.py` scores numeric recall, unit accuracy,
 citation accuracy, invented values and blockers against the gold set in `tests/gold/` (DEFRA air rows, values verified
 when the release was approved). The harness itself is tested with scripted clients. **No live model has been run** (no API key available),
 so no model is chosen. Accuracy, cost and reviewer-effort numbers must be recorded here after the first live run.
 
-Default until then: `claude-sonnet-5-5` for extraction, a different model for the optional cross-check.
+Providers are chosen at runtime (`LLM_PROVIDER`: anthropic, openai incl. OpenAI-compatible servers, gemini). Anthropic defaults to `claude-sonnet-5-5`; others need `LLM_MODEL`.

@@ -1,5 +1,5 @@
 """Scores an extraction client against the manually verified gold set.
-Live use: python tests/eval/run_eval.py anthropic:<model>   (needs ANTHROPIC_API_KEY)"""
+Live use: LLM_PROVIDER=... LLM_API_KEY=... LLM_MODEL=... python tests/eval/run_eval.py"""
 from __future__ import annotations
 
 import json
@@ -32,11 +32,10 @@ def evaluate(client, gold_path: Path, source: SourceFile) -> dict:
 
 
 if __name__ == "__main__":  # pragma: no cover - needs a live model
-    from extraction.llm_client import AnthropicClient
+    from extraction.llm_client import client_from_env
 
-    provider, _, model = (sys.argv[1] if len(sys.argv) > 1 else "").partition(":")
-    if provider != "anthropic" or not model:
-        sys.exit("usage: run_eval.py anthropic:<model>")
     src = SourceFile(source_id="defra-2026-full-set", publisher="DESNZ", title="gold", path=Path("."),
                      media_type="xlsx", checksum_sha256="0" * 64)
-    print(json.dumps(evaluate(AnthropicClient(model), GOLD / "defra-air.json", src), indent=2))
+    client = client_from_env()  # LLM_PROVIDER / LLM_API_KEY / LLM_MODEL
+    print(client.provider, client.model)
+    print(json.dumps(evaluate(client, GOLD / "defra-air.json", src), indent=2))
