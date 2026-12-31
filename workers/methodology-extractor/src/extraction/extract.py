@@ -12,8 +12,8 @@ from extraction.schema import Candidate, DraftSource, ExtractionDraft, Run, Vali
 from ingestion.source import SourceFile
 
 PARSER_VERSION = "0.1.0"
-PROMPT_VERSION = "v1"
-PROMPT = (Path(__file__).parent / "prompts" / "v1.md").read_text(encoding="utf-8")
+PROMPT_VERSION = "v2"
+PROMPT = (Path(__file__).parent / "prompts" / "v2.md").read_text(encoding="utf-8")
 
 # What the model must return. Evidence is block ids only.
 MODEL_SCHEMA: dict[str, Any] = {

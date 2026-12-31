@@ -60,3 +60,12 @@ def normalize_spreadsheet(path: Path) -> list[Block]:
         Block("cell", str(c.value), {"sheet": c.sheet, "row": c.row, "column": c.column})
         for c in spreadsheet.read_cells(path)
     ]
+
+
+def normalize_spreadsheet_rows(path: Path) -> list[Block]:
+    """One block per non-empty row: "A: Flights | D: passenger.km | E: 0.22928". Keeps sheet and row;
+    columns stay readable in the text. Far smaller than one block per cell for table-shaped sources."""
+    rows: dict[tuple[str, int], list[str]] = {}
+    for c in spreadsheet.read_cells(path):
+        rows.setdefault((c.sheet, c.row), []).append(f"{c.column}: {c.value}")
+    return [Block("table_row", " | ".join(cells), {"sheet": sh, "row": r}) for (sh, r), cells in rows.items()]

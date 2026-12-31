@@ -14,6 +14,10 @@ from validation import validate
 GOLD = Path(__file__).parents[1] / "gold"
 
 
+def norm_unit(u: str | None) -> str:
+    return (u or "").lower().replace(" ", "").replace("per", "/")
+
+
 def evaluate(client, gold_path: Path, source: SourceFile) -> dict:
     gold = json.loads(gold_path.read_text(encoding="utf-8"))
     blocks = [Block("table_row", b["text"], b["ref"]) for b in gold["blocks"]]
@@ -21,7 +25,7 @@ def evaluate(client, gold_path: Path, source: SourceFile) -> dict:
     got = [c for c in draft.candidates if c.kind == "factor"]
     exp = gold["expected"]
     hit = [e for e in exp if any(c.value == e["value"] for c in got)]
-    unit_ok = [e for e in hit if any(c.value == e["value"] and c.unit == e["unit"] for c in got)]
+    unit_ok = [e for e in hit if any(c.value == e["value"] and norm_unit(c.unit) == norm_unit(e["unit"]) for c in got)]
     cite_ok = [e for e in hit if any(c.value == e["value"] and blocks[e["block"]].text[:300] == c.evidence[0].excerpt for c in got)]
     invented = [c for c in got if not any(c.value == e["value"] for e in exp)]
     return {

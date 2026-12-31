@@ -137,3 +137,20 @@ def test_docling_missing_is_a_clear_error(tmp_path):
     except ImportError:
         with pytest.raises(RuntimeError, match="Docling is not installed"):
             parse_pdf_docling(tmp_path / "x.pdf")
+
+
+def test_row_blocks_keep_sheet_row_and_column_letters(tmp_path):
+    from evidence.normalize import normalize_spreadsheet_rows
+
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Air"
+    ws["A2"], ws["D2"], ws["E2"] = "Flights", "passenger.km", 0.22928
+    ws["A1"] = "hdr"
+    p = tmp_path / "r.xlsx"
+    wb.save(p)
+    b = normalize_spreadsheet_rows(p)
+    assert [(x.ref, x.text) for x in b] == [
+        ({"sheet": "Air", "row": 1}, "A: hdr"),
+        ({"sheet": "Air", "row": 2}, "A: Flights | D: passenger.km | E: 0.22928"),
+    ]

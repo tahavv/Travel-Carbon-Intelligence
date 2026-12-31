@@ -150,8 +150,8 @@ def test_eval_scores_a_perfect_and_an_inventing_model():
 
     gold = Path(__file__).parent / "gold" / "defra-air.json"
     unit = "kgCO2e/passenger.km"
-    perfect = Fake([cand(value=0.07559, unit=unit, evidence_block_ids=[0], conditions={'c': 'avg'}), cand(value=0.07435, unit=unit, evidence_block_ids=[1], conditions={'c': 'eco'}),
-                    cand(value=0.11152, unit=unit, evidence_block_ids=[2], conditions={'c': 'bus'})])
+    vals = [(0.12786, 0), (0.07559, 0), (0.12576, 1), (0.07435, 1), (0.18863, 2), (0.11152, 2)]
+    perfect = Fake([cand(value=v, unit="kg CO2e per passenger.km", evidence_block_ids=[b], conditions={"i": i}) for i, (v, b) in enumerate(vals)])
     r = evaluate(_GoldClient(perfect), gold, SRC)
     assert r == {"numeric_recall": 1.0, "unit_accuracy": 1.0, "citation_accuracy": 1.0, "invented_values": 0, "blockers": 0}
     bad = evaluate(_GoldClient(Fake([cand(value=0.5, unit=unit, evidence_block_ids=[0])])), gold, SRC)

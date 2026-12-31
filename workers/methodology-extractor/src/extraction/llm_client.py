@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 from typing import Any, Callable, Protocol
@@ -29,16 +30,27 @@ class LlmClient(Protocol):
     def complete_json(self, system: str, user: str, schema: dict[str, Any]) -> dict[str, Any]: ...
 
 
-def _http_post(url: str, headers: dict[str, str], body: dict[str, Any], timeout: float = 120) -> dict[str, Any]:
+def _http_post(url: str, headers: dict[str, str], body: dict[str, Any], timeout: float | None = None,
+               retries: int | None = None) -> dict[str, Any]:
+    """One POST with bounded retry on timeouts, network errors, 429 and 5xx. Other 4xx fail at once."""
+    timeout = timeout or float(os.environ.get("LLM_TIMEOUT", "180"))
+    retries = int(os.environ.get("LLM_RETRIES", "4")) if retries is None else retries
     req = urllib.request.Request(url, json.dumps(body).encode(), {"content-type": "application/json", **headers})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 - fixed https endpoints or an operator-set base URL
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        # Body may echo request details but never the key (sent in a header); keep it short.
-        raise LlmError(f"LLM HTTP {e.code}: {e.read()[:300].decode('utf-8', 'replace')}") from None
-    except (urllib.error.URLError, TimeoutError) as e:
-        raise LlmError(f"LLM request failed: {e}") from None
+    last = ""
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 - fixed https endpoints or an operator-set base URL
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            # Body may echo request details but never the key (sent in a header); keep it short.
+            last = f"LLM HTTP {e.code}: {e.read()[:300].decode('utf-8', 'replace')}"
+            if e.code != 429 and e.code < 500:
+                raise LlmError(last) from None
+        except (urllib.error.URLError, TimeoutError) as e:
+            last = f"LLM request failed: {e}"
+        if attempt < retries:
+            time.sleep(3 * 2**attempt)
+    raise LlmError(f"{last} (after {retries + 1} attempts)")
 
 
 def _parse_json(text: str) -> dict[str, Any]:

@@ -152,3 +152,39 @@ def test_queue_to_review_through_postgres(tmp_path):
         conn.execute("DELETE FROM extraction_runs WHERE id=%s", (rid,))
         conn.execute("DELETE FROM source_documents WHERE id=%s AND title='llmflow-test'", (sid,))
         conn.close()
+
+
+def test_http_post_retries_transient_errors_but_not_client_errors(monkeypatch):
+    import io
+    import urllib.error
+
+    import extraction.llm_client as m
+
+    monkeypatch.setattr(m.time, "sleep", lambda _s: None)
+    calls = []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            pass
+
+    def flaky(req, timeout):
+        calls.append(timeout)
+        if len(calls) < 3:
+            raise urllib.error.URLError("timed out")
+        return Resp(b'{"ok": 1}')
+
+    monkeypatch.setattr(m.urllib.request, "urlopen", flaky)
+    assert m._http_post("http://x", {}, {}, timeout=5) == {"ok": 1} and len(calls) == 3
+
+    def bad_request(req, timeout):
+        calls.append(0)
+        raise urllib.error.HTTPError("http://x", 400, "bad", {}, io.BytesIO(b"nope"))
+
+    calls.clear()
+    monkeypatch.setattr(m.urllib.request, "urlopen", bad_request)
+    with pytest.raises(LlmError, match="HTTP 400"):
+        m._http_post("http://x", {}, {}, timeout=5)
+    assert len(calls) == 1

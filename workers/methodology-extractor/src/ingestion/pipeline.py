@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Callable
 
 from drafts.draft_package import build_package
-from evidence.normalize import Block, normalize_pdf, normalize_spreadsheet
+from evidence.normalize import Block, normalize_pdf, normalize_spreadsheet_rows
 from extraction.extract import extract
 from extraction.llm_client import LlmClient
 from extraction.schema import ExtractionDraft
@@ -35,7 +35,7 @@ def parse(path: Path) -> list[Block]:
         if unread:
             raise RuntimeError(f"Pages {unread} are scanned and no OCR backend is configured")
         return blocks
-    return normalize_spreadsheet(path)
+    return normalize_spreadsheet_rows(path)
 
 
 def run_on_file(path: Path, source: SourceFile, client: LlmClient, second: LlmClient | None = None,

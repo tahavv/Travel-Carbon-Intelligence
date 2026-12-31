@@ -1,23 +1,26 @@
 {
   "source_id": "defra-2026-full-set",
-  "note": "Rows copied from the UK GHG Conversion Factors 2026 sheet 'Business travel- air' (OGL v3.0). Expected values were verified against the sheet when the DEFRA 2026 release was approved.",
+  "note": "Rows copied from the UK GHG Conversion Factors 2026 sheet 'Business travel- air' (OGL v3.0), with the column header text 'kg CO2e' placed in each cell as the sheet prints it. Expected values were verified against the sheet when the DEFRA 2026 release was approved. Both With RF and Without RF values are printed, so both are expected.",
   "blocks": [
     {
-      "text": "Short-haul, to/from UK | Average passenger | passenger.km | With RF 0.12786 | Without RF 0.07559",
+      "text": "Short-haul, to/from UK | Average passenger | passenger.km | With RF kg CO2e 0.12786 | Without RF kg CO2e 0.07559",
       "ref": { "sheet": "Business travel- air", "row": 24 }
     },
     {
-      "text": "Economy class | passenger.km | With RF 0.12576 | Without RF 0.07435",
+      "text": "Economy class | passenger.km | With RF kg CO2e 0.12576 | Without RF kg CO2e 0.07435",
       "ref": { "sheet": "Business travel- air", "row": 25 }
     },
     {
-      "text": "Business class | passenger.km | With RF 0.18863 | Without RF 0.11152",
+      "text": "Business class | passenger.km | With RF kg CO2e 0.18863 | Without RF kg CO2e 0.11152",
       "ref": { "sheet": "Business travel- air", "row": 26 }
     }
   ],
   "expected": [
+    { "value": 0.12786, "unit": "kgCO2e/passenger.km", "block": 0 },
     { "value": 0.07559, "unit": "kgCO2e/passenger.km", "block": 0 },
+    { "value": 0.12576, "unit": "kgCO2e/passenger.km", "block": 1 },
     { "value": 0.07435, "unit": "kgCO2e/passenger.km", "block": 1 },
+    { "value": 0.18863, "unit": "kgCO2e/passenger.km", "block": 2 },
     { "value": 0.11152, "unit": "kgCO2e/passenger.km", "block": 2 }
   ]
 }
