@@ -29,7 +29,7 @@ const ademeItem = {
 
 describe('POST /v1/calculations (real registry, fixture airports)', () => {
   let app: INestApplication;
-  const post = (body: unknown) =>
+  const post = (body: object) =>
     request(app.getHttpServer()).post('/v1/calculations').send(body);
   beforeAll(async () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] })
