@@ -8,7 +8,9 @@ dependencies = ["pydantic>=2.7", "openpyxl>=3.1", "pdfplumber>=0.11"]
 [project.optional-dependencies]
 docling = ["docling>=2"]   # heavy (pulls torch); only needed for pdf_docling.py
 ocr = ["pytesseract>=0.3"]  # also needs the tesseract binary
-dev = ["pytest>=8", "jsonschema>=4"]
+pg = ["psycopg[binary]>=3.2"]
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=8", "jsonschema>=4", "psycopg[binary]>=3.2"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -20,4 +22,4 @@ packages = ["extraction", "ingestion", "parsers", "evidence"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]

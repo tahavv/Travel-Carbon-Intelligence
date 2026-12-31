@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "node-pg-migrate up -m migrations --envPath ../../.env",
-    "airports:import": "tsx src/reference-data/import-cli.ts"
+    "airports:import": "tsx src/reference-data/import-cli.ts",
+    "registry:sync": "tsx src/review/sync-cli.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.8.0",

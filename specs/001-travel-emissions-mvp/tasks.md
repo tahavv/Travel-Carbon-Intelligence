@@ -207,27 +207,27 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: A source can become a fully evidenced draft proposal but cannot become production data without human approval and passing tests. Serves US6.
 
-- [ ] T097 [US6] [P8-01] Define extraction prompt contract (evidence required, invention prohibited, `inferred` flag) in `workers/methodology-extractor/src/extraction/prompts/v1.md`
-- [ ] T098 [P] [US6] [P8-02] Add provider-neutral LLM client interface in `workers/methodology-extractor/src/extraction/llm_client.py`
-- [ ] T099 [US6] [P8-03] Implement structured-output extraction validated against the extraction schema in `workers/methodology-extractor/src/extraction/extract.py`
-- [ ] T100 [US6] [P8-04] Add explicit unknown/null handling rejecting guessed defaults in `workers/methodology-extractor/src/validation/unknowns.py`
-- [ ] T101 [P] [US6] [P8-05] Add evidence validator (`MISSING_EVIDENCE` blocker) in `workers/methodology-extractor/src/validation/evidence.py`
-- [ ] T102 [P] [US6] [P8-06] Add unit and dimensional validation in `workers/methodology-extractor/src/validation/units.py`
-- [ ] T103 [P] [US6] [P8-07] Add plausibility/range flags that never alter values in `workers/methodology-extractor/src/validation/ranges.py`
-- [ ] T104 [P] [US6] [P8-08] Add duplicate/conflict detection in `workers/methodology-extractor/src/validation/conflicts.py`
-- [ ] T105 [US6] [P8-09] Add optional second-pass/model cross-check recorded as review flags in `workers/methodology-extractor/src/validation/cross_check.py`
-- [ ] T106 [US6] [P8-10] Store extraction run metadata (data-model.md `extraction_runs.status`, `extraction_runs.parser_version`, `extraction_runs.model_provider`, `extraction_runs.model_name`, `extraction_runs.prompt_version`, `extraction_runs.schema_version`, `extraction_runs.output_object_key`, `extraction_runs.report_object_key`, `extraction_runs.validation_flags`) via migration and writer in `apps/api/src/review/` and `workers/methodology-extractor/src/ingestion/runs.py`
-- [ ] T106a [US6] [P8-10] Implement `POST /internal/sources` (register source, store original in object storage, compute checksum, record license-review status) in `apps/api/src/review/sources.controller.ts`
-- [ ] T106b [US6] [P8-10] Implement `POST /internal/extractions` (queue run) and `GET /internal/extractions/:id` in `apps/api/src/review/extractions.controller.ts`
-- [ ] T106c [US6] [P8-10] Implement worker run loop that polls queued `extraction_runs`, executes pipeline stages, and writes draft and report artifacts; never publishes, in `workers/methodology-extractor/src/ingestion/runner.py`
-- [ ] T107 [US6] [P8-11] Generate registry draft package and review report (diff only, never a production release) in `workers/methodology-extractor/src/drafts/draft_package.py`
-- [ ] T108 [US6] [P8-12] Write human review procedure and source-verification checklist (Git PR) in `docs/review-procedure.md` and `.github/pull_request_template.md`
-- [ ] T109 [US6] [P8-13] Add release approval gate (only authorized review/CI may set approved; data-model.md `methodology_releases.status`, `methodology_releases.approved_by`, `review_decisions.decision`) in `apps/api/src/review/approval.service.ts`
-- [ ] T109a [US6] [P8-13] Implement `POST /internal/releases/:id/submit-review` and `POST /internal/releases/:id/publish`; `publish` only records state after confirming approval and a passing CI result, never bypasses the PR/CI gate (research R-12), in `apps/api/src/review/releases.controller.ts`
-- [ ] T110 [US6] [P8-14] Run schema and golden tests against proposed release and fail publication on error in `.github/workflows/registry.yml`
-- [ ] T111 [US6] [P8-15] **[GATE]** Build extraction evaluation set of manually verified tables/rules in `workers/methodology-extractor/tests/gold/`; ask the user for verified source pages
-- [ ] T112 [US6] [P8-16] Measure extraction quality (numeric values, units, applicability, citations) across candidate models in `workers/methodology-extractor/tests/eval/run_eval.py`
-- [ ] T113 [US6] [P8-17] Document model selection (accuracy, cost, reviewer effort) in `docs/adr/0004-extraction-model.md`
+- [X] T097[US6] [P8-01] Define extraction prompt contract (evidence required, invention prohibited, `inferred` flag) in `workers/methodology-extractor/src/extraction/prompts/v1.md`
+- [X] T098[P] [US6] [P8-02] Add provider-neutral LLM client interface in `workers/methodology-extractor/src/extraction/llm_client.py`
+- [X] T099[US6] [P8-03] Implement structured-output extraction validated against the extraction schema in `workers/methodology-extractor/src/extraction/extract.py`
+- [X] T100[US6] [P8-04] Add explicit unknown/null handling rejecting guessed defaults in `workers/methodology-extractor/src/validation/unknowns.py`
+- [X] T101[P] [US6] [P8-05] Add evidence validator (`MISSING_EVIDENCE` blocker) in `workers/methodology-extractor/src/validation/evidence.py`
+- [X] T102[P] [US6] [P8-06] Add unit and dimensional validation in `workers/methodology-extractor/src/validation/units.py`
+- [X] T103[P] [US6] [P8-07] Add plausibility/range flags that never alter values in `workers/methodology-extractor/src/validation/ranges.py`
+- [X] T104[P] [US6] [P8-08] Add duplicate/conflict detection in `workers/methodology-extractor/src/validation/conflicts.py`
+- [X] T105[US6] [P8-09] Add optional second-pass/model cross-check recorded as review flags in `workers/methodology-extractor/src/validation/cross_check.py`
+- [X] T106[US6] [P8-10] Store extraction run metadata (data-model.md `extraction_runs.status`, `extraction_runs.parser_version`, `extraction_runs.model_provider`, `extraction_runs.model_name`, `extraction_runs.prompt_version`, `extraction_runs.schema_version`, `extraction_runs.output_object_key`, `extraction_runs.report_object_key`, `extraction_runs.validation_flags`) via migration and writer in `apps/api/src/review/` and `workers/methodology-extractor/src/ingestion/runs.py`
+- [X] T106a[US6] [P8-10] Implement `POST /internal/sources` (register source, store original in object storage, compute checksum, record license-review status) in `apps/api/src/review/sources.controller.ts`
+- [X] T106b[US6] [P8-10] Implement `POST /internal/extractions` (queue run) and `GET /internal/extractions/:id` in `apps/api/src/review/extractions.controller.ts`
+- [X] T106c[US6] [P8-10] Implement worker run loop that polls queued `extraction_runs`, executes pipeline stages, and writes draft and report artifacts; never publishes, in `workers/methodology-extractor/src/ingestion/runner.py`
+- [X] T107[US6] [P8-11] Generate registry draft package and review report (diff only, never a production release) in `workers/methodology-extractor/src/drafts/draft_package.py`
+- [X] T108[US6] [P8-12] Write human review procedure and source-verification checklist (Git PR) in `docs/review-procedure.md` and `.github/pull_request_template.md`
+- [X] T109[US6] [P8-13] Add release approval gate (only authorized review/CI may set approved; data-model.md `methodology_releases.status`, `methodology_releases.approved_by`, `review_decisions.decision`) in `apps/api/src/review/approval.service.ts`
+- [X] T109a[US6] [P8-13] Implement `POST /internal/releases/:id/submit-review` and `POST /internal/releases/:id/publish`; `publish` only records state after confirming approval and a passing CI result, never bypasses the PR/CI gate (research R-12), in `apps/api/src/review/releases.controller.ts`
+- [X] T110[US6] [P8-14] Run schema and golden tests against proposed release and fail publication on error in `.github/workflows/registry.yml`
+- [X] T111[US6] [P8-15] **[GATE]** Build extraction evaluation set of manually verified tables/rules in `workers/methodology-extractor/tests/gold/`; ask the user for verified source pages
+- [X] T112[US6] [P8-16] Measure extraction quality (numeric values, units, applicability, citations) across candidate models in `workers/methodology-extractor/tests/eval/run_eval.py`
+- [X] T113[US6] [P8-17] Document model selection (accuracy, cost, reviewer effort) in `docs/adr/0004-extraction-model.md`
 
 **Checkpoint (acceptance)**: evidenced draft proposal possible; no production data without human approval and passing tests.
 

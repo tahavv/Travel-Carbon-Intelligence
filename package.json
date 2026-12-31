@@ -21,7 +21,8 @@
     "db:migrate": "pnpm --filter @travel-emissions/api run db:migrate",
     "dev": "pnpm --filter @travel-emissions/api start:dev",
     "lint:registry": "pnpm --filter @travel-emissions/methodology-sdk run lint:registry",
-    "airports:import": "pnpm --filter @travel-emissions/api run airports:import"
+    "airports:import": "pnpm --filter @travel-emissions/api run airports:import",
+    "registry:sync": "pnpm --filter @travel-emissions/api run registry:sync"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

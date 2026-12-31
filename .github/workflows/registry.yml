@@ -18,3 +18,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Schema, identity, placeholders, license state and immutability of published releases.
       - run: pnpm lint:registry
+      # A proposed release must still satisfy golden fixtures and unsupported-input rules.
+      - run: pnpm --filter @travel-emissions/api exec vitest run test/golden.spec.ts test/unsupported-input.spec.ts test/flight-first-method.spec.ts
