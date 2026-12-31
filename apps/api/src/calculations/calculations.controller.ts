@@ -1,23 +1,25 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, Inject, Post } from '@nestjs/common';
 import {
   CalculationRequestEnvelopeSchema,
   type CalculationRequestEnvelope,
+  type CalculationResponse,
 } from '@travel-emissions/contracts';
-import { ApiError } from '../common/errors.js';
 import { ZodValidationPipe } from '../common/validation.js';
+import { CalculationsService } from './calculations.service.js';
 
 @Controller('v1/calculations')
 export class CalculationsController {
-  // Validates the envelope only. No calculation service exists until T060; never fake a result.
+  constructor(
+    @Inject(CalculationsService) private readonly service: CalculationsService,
+  ) {}
+
+  // Always 200 for a valid envelope: per-item outcomes (including failures) are in the body.
   @Post()
+  @HttpCode(200)
   create(
     @Body(new ZodValidationPipe(CalculationRequestEnvelopeSchema))
-    _body: CalculationRequestEnvelope,
-  ): never {
-    throw new ApiError(
-      501,
-      'NOT_IMPLEMENTED',
-      'Calculation service is not implemented yet',
-    );
+    body: CalculationRequestEnvelope,
+  ): CalculationResponse {
+    return this.service.calculate(body);
   }
 }

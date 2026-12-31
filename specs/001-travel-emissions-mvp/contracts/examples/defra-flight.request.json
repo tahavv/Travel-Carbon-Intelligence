@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "id": "f1",
+      "type": "flight",
+      "methodology": {
+        "id": "defra",
+        "version": "2026"
+      },
+      "legs": [
+        {
+          "origin": "AAA",
+          "destination": "BBB"
+        }
+      ],
+      "passengers": 1,
+      "cabin_class": "economy"
+    }
+  ],
+  "options": {
+    "include_audit": true
+  }
+}

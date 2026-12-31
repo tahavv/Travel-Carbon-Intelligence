@@ -14,7 +14,7 @@ import { ademeCalculator } from './implementations/flight/ademe/calculator.js';
 import { defraCalculator } from './implementations/flight/defra/calculator.js';
 import { REGISTRY } from './methodologies.controller.js';
 import type { LoadedRelease, Registry } from './registry-loader.js';
-import { selectCalculableRelease } from './release-guard.js';
+import { resolveRelease } from './release-resolver.js';
 
 const CALCULATORS: ActivityCalculator[] = [defraCalculator, ademeCalculator];
 
@@ -49,34 +49,6 @@ export class DispatcherService {
     };
   }
 
-  // No pin: the newest approved release (by publication date, then release label).
-  private pick(id: string, version?: string): LoadedRelease {
-    if (version) return selectCalculableRelease(this.registry, id, version);
-    if (!this.registry.hasMethodology(id))
-      throw new ApiError(
-        400,
-        'UNKNOWN_METHODOLOGY',
-        `Unknown methodology "${id}"`,
-      );
-    const approved = this.registry
-      .releases(id)
-      .filter((r) => r.release.status === 'approved')
-      .sort(
-        (a, b) =>
-          (b.release.publication_date ?? '').localeCompare(
-            a.release.publication_date ?? '',
-          ) ||
-          String(b.release.release).localeCompare(String(a.release.release)),
-      );
-    if (!approved.length)
-      throw new ApiError(
-        400,
-        'METHODOLOGY_NOT_APPROVED',
-        `No approved release for "${id}"`,
-      );
-    return approved[0];
-  }
-
   calculate(item: CalculationItem, unit: MassUnit = 'kg'): ItemResult {
     const calc = CALCULATORS.find(
       (c) =>
@@ -90,7 +62,12 @@ export class DispatcherService {
       );
     let loaded: LoadedRelease;
     try {
-      loaded = this.pick(item.methodology.id, item.methodology.version);
+      loaded = resolveRelease(
+        this.registry,
+        item.methodology.id,
+        item.methodology.version,
+        item.travel_date,
+      );
     } catch (e) {
       if (e instanceof ApiError) return this.failure(item, e.code, e.message);
       throw e;
@@ -135,7 +112,12 @@ export class DispatcherService {
       },
       distance: { value: out.distanceKm, unit: 'km' },
       warnings: out.warnings,
-      assumptions: out.assumptions,
+      assumptions: item.methodology.version
+        ? out.assumptions
+        : [
+            `methodology version not pinned: resolved to release ${String(loaded.release.release)}`,
+            ...out.assumptions,
+          ],
       reference_data: [airportProvenance(this.airports), loaded.packageHash],
       audit: { ...out.audit, unit_conversions: [{ ...conv }] },
     };

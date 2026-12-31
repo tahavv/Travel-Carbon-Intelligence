@@ -16,8 +16,6 @@ export const ERROR_CODES = [
   'NOT_FOUND',
   'STATE_CONFLICT',
   'INTERNAL_ERROR',
-  // Temporary: returned by POST /v1/calculations until task T060 wires the calculation service.
-  'NOT_IMPLEMENTED',
 ] as const;
 
 export const ErrorCodeSchema = z.enum(ERROR_CODES);

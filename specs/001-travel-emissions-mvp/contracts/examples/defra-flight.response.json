@@ -1,0 +1,93 @@
+{
+  "calculation_id": "00000000-0000-0000-0000-000000000000",
+  "status": "success",
+  "total": {
+    "aggregation_status": "compatible",
+    "value": 82.6735421536317,
+    "unit": "kg",
+    "gas_basis": "CO2e",
+    "lifecycle_scope": "TTW",
+    "included_item_ids": [
+      "f1"
+    ]
+  },
+  "items": [
+    {
+      "id": "f1",
+      "type": "flight",
+      "status": "success",
+      "methodology": {
+        "id": "defra",
+        "version": "2026",
+        "implementation_version": "1.0.0"
+      },
+      "emissions": {
+        "value": 82.6735421536317,
+        "unit": "kg",
+        "gas_basis": "CO2e",
+        "lifecycle_scope": "TTW",
+        "non_co2_included": false
+      },
+      "distance": {
+        "value": 1111.950802335329,
+        "unit": "km"
+      },
+      "warnings": [],
+      "assumptions": [],
+      "reference_data": [
+        "airports:fixture:sha256:fixture",
+        "sha256:abaaab8bc40539637b1c64462acbf894f949081ddbd652fb29a8e8fb98f07100"
+      ],
+      "audit": {
+        "factor_references": [
+          {
+            "id": "defra-2026.air.short_haul.economy.without-rf",
+            "value": 0.07435,
+            "unit": "kgCO2e/passenger.km",
+            "conditions": {
+              "haul": "short_haul",
+              "cabin_class": "economy",
+              "radiative_forcing": false
+            }
+          }
+        ],
+        "source_references": [
+          {
+            "factor_id": "defra-2026.air.short_haul.economy.without-rf",
+            "source_id": "defra-2026-full-set",
+            "sheet": "Business travel- air",
+            "row": 25,
+            "excerpt": "short_haul / Economy class: Without RF kg CO2e per passenger.km = 0.07435"
+          }
+        ],
+        "calculation_steps": [
+          {
+            "leg": 1,
+            "haul": "short_haul",
+            "cabin_class": "economy",
+            "distance_km": 1111.950802335329,
+            "factor_id": "defra-2026.air.short_haul.economy.without-rf",
+            "factor_value": 0.07435,
+            "passengers": 1,
+            "emissions_kg": 82.6735421536317,
+            "formula": "distance_km x factor x passengers"
+          }
+        ],
+        "raw_distance": {
+          "value": 1111.950802335329,
+          "unit": "km",
+          "basis": "sum of leg great-circle distances"
+        },
+        "unit_conversions": [
+          {
+            "from": "kg",
+            "to": "kg",
+            "factor": 1,
+            "input": 82.6735421536317,
+            "output": 82.6735421536317
+          }
+        ]
+      }
+    }
+  ]
+}

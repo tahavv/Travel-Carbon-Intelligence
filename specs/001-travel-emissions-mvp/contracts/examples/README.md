@@ -1,0 +1,1 @@
+Examples use the derived golden fixture `packages/test-fixtures/golden/defra.json` (synthetic airports; value = distance x cited DEFRA 2026 factor). Not a published worked example. calculation_id is a placeholder.

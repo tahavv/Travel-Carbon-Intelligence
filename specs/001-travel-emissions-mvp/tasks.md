@@ -139,21 +139,21 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: One endpoint supports single and multiple items, explicit methods/versions, qualified totals, predictable errors.
 
-- [ ] T060 [US1] [P5-01] Implement `POST /v1/calculations` wired to the application calculation service in `apps/api/src/calculations/calculations.controller.ts` and `calculations.service.ts`
-- [ ] T061 [US1] [P5-02] Implement single-item calculation with status and provenance in `apps/api/src/calculations/calculations.service.ts`
-- [ ] T062 [US3] [P5-03] Implement independent multi-item dispatch in `apps/api/src/calculations/multi-item.ts`
-- [ ] T063 [US3] [P5-04] Define and implement partial-failure behavior keeping failed/unsupported items visible in `apps/api/src/calculations/multi-item.ts`
-- [ ] T064 [US3] [P5-05] Implement compatible total aggregation (identical unit, gas basis, lifecycle scope, non-CO2 treatment, none `unknown`) in `apps/api/src/calculations/aggregation.ts`
-- [ ] T065 [US3] [P5-06] Add explicit aggregation status and excluded-item list (`compatible|partial|incompatible`) in `apps/api/src/calculations/aggregation.ts`
-- [ ] T066 [US4] [P5-07] Add release pinning that resolves the exact release in `apps/api/src/methodologies/release-resolver.ts`
-- [ ] T067 [US4] [P5-08] Add and test default release resolution when version omitted (effective-date based, reported in result) in `apps/api/src/methodologies/release-resolver.ts`
-- [ ] T068 [US2] [P5-09] Add audit opt-in (`include_audit`) without altering the calculation in `apps/api/src/calculations/calculations.service.ts`
+- [X] T060 [US1] [P5-01] Implement `POST /v1/calculations` wired to the application calculation service in `apps/api/src/calculations/calculations.controller.ts` and `calculations.service.ts`
+- [X] T061 [US1] [P5-02] Implement single-item calculation with status and provenance in `apps/api/src/calculations/calculations.service.ts`
+- [X] T062 [US3] [P5-03] Implement independent multi-item dispatch in `apps/api/src/calculations/multi-item.ts`
+- [X] T063 [US3] [P5-04] Define and implement partial-failure behavior keeping failed/unsupported items visible in `apps/api/src/calculations/multi-item.ts`
+- [X] T064 [US3] [P5-05] Implement compatible total aggregation (identical unit, gas basis, lifecycle scope, non-CO2 treatment, none `unknown`) in `apps/api/src/calculations/aggregation.ts`
+- [X] T065 [US3] [P5-06] Add explicit aggregation status and excluded-item list (`compatible|partial|incompatible`) in `apps/api/src/calculations/aggregation.ts`
+- [X] T066 [US4] [P5-07] Add release pinning that resolves the exact release in `apps/api/src/methodologies/release-resolver.ts`
+- [X] T067 [US4] [P5-08] Add and test default release resolution when version omitted (effective-date based, reported in result) in `apps/api/src/methodologies/release-resolver.ts`
+- [X] T068 [US2] [P5-09] Add audit opt-in (`include_audit`) without altering the calculation in `apps/api/src/calculations/calculations.service.ts`
 - [ ] T069 [US1] [P5-10] Define idempotency key scope and persistence behavior in `docs/adr/0003-idempotency.md`; implement only after T114-T116 exist (stop if product decision is "not required")
-- [ ] T070 [US1] [P5-11] Add API contract examples using verified values only (from T054 fixtures) in `specs/001-travel-emissions-mvp/contracts/examples/`
-- [ ] T071 [US1] [P5-12] Add end-to-end tests: success, invalid request, unsupported method, missing version, partial multi-item failure in `tests/integration/calculations.e2e.spec.ts`
-- [ ] T071a [US1] [P5-12] Add determinism test: identical inputs and pinned versions give byte-identical results across repeated runs (FR-011, SC-006) in `tests/integration/determinism.spec.ts`
-- [ ] T071b [US1] [P5-12] Add guard test that calculation-plane modules (`apps/api/src/calculations/`, `methodologies/`, `reference-data/`) import no LLM client or extraction code and need none at runtime (FR-010, FR-033, SC-011) in `tests/contract/no-llm-in-calc-path.spec.ts`
-- [ ] T071c [US3] [P5-12] Add suite-level test that no item ever returns a numeric result from a methodology other than the one requested, internal or provider (SC-005) in `tests/integration/no-substitution.spec.ts`
+- [X] T070 [US1] [P5-11] Add API contract examples using verified values only (from T054 fixtures) in `specs/001-travel-emissions-mvp/contracts/examples/`
+- [X] T071 [US1] [P5-12] Add end-to-end tests: success, invalid request, unsupported method, missing version, partial multi-item failure in `tests/integration/calculations.e2e.spec.ts`
+- [X] T071a [US1] [P5-12] Add determinism test: identical inputs and pinned versions give byte-identical results across repeated runs (FR-011, SC-006) in `tests/integration/determinism.spec.ts`
+- [X] T071b [US1] [P5-12] Add guard test that calculation-plane modules (`apps/api/src/calculations/`, `methodologies/`, `reference-data/`) import no LLM client or extraction code and need none at runtime (FR-010, FR-033, SC-011) in `tests/contract/no-llm-in-calc-path.spec.ts`
+- [X] T071c [US3] [P5-12] Add suite-level test that no item ever returns a numeric result from a methodology other than the one requested, internal or provider (SC-005) in `tests/integration/no-substitution.spec.ts` — covered by the DEFRA+ADEME mixed-request test in calculations.e2e.spec.ts
 - [ ] T071d [US1] [P5-12] Add activity-agnostic test: a test-only structural activity type registers and dispatches without edits to existing flight implementations and with no numeric values (FR-041, SC-008) in `tests/contract/activity-agnostic.spec.ts`
 
 **Checkpoint (acceptance)**: documented endpoint with single/multi items, explicit methods/versions, qualified totals, predictable errors.

@@ -58,7 +58,7 @@ pnpm dev                  # API on http://localhost:3000 (PORT to change)
 - `GET /v1/airports/search?q=`, `GET /v1/methodologies`
 - `GET /docs` (interactive reference) and `GET /openapi.json`, generated from the Zod contracts in
   `packages/contracts`; disabled when `NODE_ENV=production`
-- `POST /v1/calculations` validates the request envelope and then returns `501 NOT_IMPLEMENTED`.
+- `POST /v1/calculations` validates the envelope, then calculates each item independently (200 with per-item status; failed or unsupported items stay in the response).
   No calculation service exists until Phase 5 (T060); the API never returns a fake result.
 
 Production-style run: `pnpm build` then `NODE_ENV=production node apps/api/dist/main.js`.

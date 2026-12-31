@@ -76,16 +76,17 @@ describe('HTTP envelope contract', () => {
     expect(res.body.code).toBe('INVALID_INPUT');
   });
 
-  it('accepts a valid envelope but never fabricates a result', async () => {
+  it('accepts a valid envelope; an unknown methodology fails only that item', async () => {
     const res = await request(app.getHttpServer())
       .post('/v1/calculations')
       .send({ items: [item] })
-      .expect(501);
-    expect(res.body).toEqual({
-      code: 'NOT_IMPLEMENTED',
-      message: expect.any(String),
+      .expect(200);
+    expect(res.body.status).toBe('failed');
+    expect(res.body.items[0]).toMatchObject({
+      status: 'unsupported',
+      error: { code: 'UNKNOWN_METHODOLOGY' },
     });
-    expect(res.body.items).toBeUndefined();
+    expect(res.body.items[0].emissions).toBeUndefined();
   });
 
   it('returns the standard error body for unknown routes', async () => {

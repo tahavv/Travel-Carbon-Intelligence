@@ -140,15 +140,12 @@ export function buildOpenApi() {
           requestBody: { required: true, ...json('CalculationRequest') },
           responses: {
             '200': {
-              description: 'Not available yet (T060)',
+              description:
+                'Per-item results; failed or unsupported items stay visible in the body',
               ...json('CalculationResponse'),
             },
             '400': {
               description: 'Malformed request envelope',
-              ...json('Error'),
-            },
-            '501': {
-              description: 'Calculation service not implemented yet',
               ...json('Error'),
             },
           },
