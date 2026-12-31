@@ -269,6 +269,8 @@ components:
             - RATE_LIMITED
             - NOT_FOUND
             - STATE_CONFLICT
+            - INTERNAL_ERROR
+            - NOT_IMPLEMENTED
         message: { type: string }
         details: { type: array, items: { type: object } }
     MethodologyRef:

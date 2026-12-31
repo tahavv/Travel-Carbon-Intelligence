@@ -4,23 +4,37 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "eslint src",
+    "start:dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "node-pg-migrate up -m migrations --envPath ../../.env"
   },
   "dependencies": {
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/platform-express": "^12.8.0",
+    "@scalar/nestjs-api-reference": "^1.2.51",
+    "@travel-emissions/contracts": "workspace:*",
     "dotenv": "^18.0.10",
     "node-pg-migrate": "^9.0.1",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
+    "@nestjs/testing": "^12.8.0",
+    "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
-    "eslint": "^10.17.0",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.18",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.79.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }

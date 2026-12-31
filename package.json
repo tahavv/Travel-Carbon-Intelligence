@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "lint": "pnpm -r --if-present run lint",
+    "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r --if-present run typecheck",
@@ -18,9 +18,14 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
-    "db:migrate": "pnpm --filter @travel-emissions/api run db:migrate"
+    "db:migrate": "pnpm --filter @travel-emissions/api run db:migrate",
+    "dev": "pnpm --filter @travel-emissions/api start:dev"
   },
   "devDependencies": {
-    "prettier": "^3.0.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0"
   }
 }

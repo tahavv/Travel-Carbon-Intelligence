@@ -50,19 +50,19 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: API starts, validates a calculation envelope, documents contracts, produces no fake calculation output.
 
-- [ ] T010 [P1-01] Create NestJS skeleton (`main.ts`, `app.module.ts`) in `apps/api/src/`
-- [ ] T011 [P] [P1-02] Implement `GET /health` in `apps/api/src/health/health.controller.ts`
-- [ ] T012 [P1-03] Implement `GET /ready` checking only required dependencies in `apps/api/src/health/ready.controller.ts`
-- [ ] T013 [P1-04] Configure global request validation and predictable error responses in `apps/api/src/common/validation.ts`
-- [ ] T014 [P1-05] Generate OpenAPI from contracts via `packages/contracts/` schemas and `apps/api/src/main.ts`; reconcile with `specs/001-travel-emissions-mvp/contracts/openapi.yaml`
-- [ ] T015 [P1-06] Serve Scalar (or Redoc) docs in development in `apps/api/src/main.ts`
-- [ ] T016 [P] [P1-07] Define activity type identifiers starting with `flight` in `packages/contracts/src/activity-type.ts`; no other calculations
-- [ ] T017 [P] [P1-08] Define methodology identifier and version contract in `packages/contracts/src/methodology-ref.ts`
-- [ ] T018 [P1-09] Define request envelope (`items[]`, `options`) with strict validation in `packages/contracts/src/calculation-request.ts`
-- [ ] T019 [P1-10] Define flight input schema (`legs[]` accepting one leg, `passengers`, optional fields documented) in `packages/contracts/src/flight-item.ts`; start with the minimal extensible shape (`legs[]` with one leg, `passengers`); optional fields are added only when justified by the first selected method, finalized after T049 (T045-T048 gate)
-- [ ] T020 [P] [P1-11] Define common result contract (status, emissions, methodology/version, warnings, assumptions, provenance) in `packages/contracts/src/calculation-result.ts`
-- [ ] T021 [P] [P1-12] Define item-level error contract and error codes from contracts/openapi.yaml `Error.code` in `packages/contracts/src/errors.ts`
-- [ ] T022 [P1-13] Add contract tests for valid/invalid envelopes and generated OpenAPI shape in `tests/contract/envelope.contract.spec.ts`
+- [X] T010 [P1-01] Create NestJS skeleton (`main.ts`, `app.module.ts`) in `apps/api/src/`
+- [X] T011 [P] [P1-02] Implement `GET /health` in `apps/api/src/health/health.controller.ts`
+- [X] T012 [P1-03] Implement `GET /ready` checking only required dependencies in `apps/api/src/health/ready.controller.ts`
+- [X] T013 [P1-04] Configure global request validation and predictable error responses in `apps/api/src/common/validation.ts`
+- [X] T014 [P1-05] Generate OpenAPI from contracts via `packages/contracts/` schemas and `apps/api/src/main.ts`; reconcile with `specs/001-travel-emissions-mvp/contracts/openapi.yaml`
+- [X] T015 [P1-06] Serve Scalar (or Redoc) docs in development in `apps/api/src/main.ts`
+- [X] T016 [P] [P1-07] Define activity type identifiers starting with `flight` in `packages/contracts/src/activity-type.ts`; no other calculations
+- [X] T017 [P] [P1-08] Define methodology identifier and version contract in `packages/contracts/src/methodology-ref.ts`
+- [X] T018 [P1-09] Define request envelope (`items[]`, `options`) with strict validation in `packages/contracts/src/calculation-request.ts`
+- [X] T019 [P1-10] Define flight input schema (`legs[]` accepting one leg, `passengers`, optional fields documented) in `packages/contracts/src/flight-item.ts`; start with the minimal extensible shape (`legs[]` with one leg, `passengers`); optional fields are added only when justified by the first selected method, finalized after T049 (T045-T048 gate)
+- [X] T020 [P] [P1-11] Define common result contract (status, emissions, methodology/version, warnings, assumptions, provenance) in `packages/contracts/src/calculation-result.ts`
+- [X] T021 [P] [P1-12] Define item-level error contract and error codes from contracts/openapi.yaml `Error.code` in `packages/contracts/src/errors.ts`
+- [X] T022 [P1-13] Add contract tests for valid/invalid envelopes and generated OpenAPI shape in `apps/api/test/envelope.contract.spec.ts` and `packages/contracts/src/contracts.test.ts`
 
 **Checkpoint (acceptance)**: API starts, validates envelope, documents contracts, returns no fake output.
 

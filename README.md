@@ -42,9 +42,17 @@ packages appear. CI (`.github/workflows/ci.yml`) runs the same checks.
 
 ## Running
 
-There is no runnable API yet: the NestJS application skeleton arrives in Phase 1 (task T010). Until
-then the runnable parts are the local dependency stack (`pnpm db:up`) and the checks above.
-Stop the stack with `pnpm db:down`.
+```bash
+pnpm dev                  # API on http://localhost:3000 (PORT to change)
+```
+
+- `GET /health`, `GET /ready`
+- `GET /docs` (interactive reference) and `GET /openapi.json`, generated from the Zod contracts in
+  `packages/contracts`; disabled when `NODE_ENV=production`
+- `POST /v1/calculations` validates the request envelope and then returns `501 NOT_IMPLEMENTED`.
+  No calculation service exists until Phase 5 (T060); the API never returns a fake result.
+
+Production-style run: `pnpm build` then `NODE_ENV=production node apps/api/dist/main.js`.
 
 ## Project boundaries
 
