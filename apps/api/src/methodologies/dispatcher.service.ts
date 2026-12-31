@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import type {
   CalculationItem,
   ErrorCode,
@@ -14,6 +14,12 @@ import { ademeCalculator } from './implementations/flight/ademe/calculator.js';
 import { defraCalculator } from './implementations/flight/defra/calculator.js';
 import { REGISTRY } from './methodologies.controller.js';
 import type { LoadedRelease, Registry } from './registry-loader.js';
+import { mapProviderError } from '../providers/error-mapper.js';
+import {
+  PROVIDERS,
+  type ProviderAdapter,
+} from '../providers/provider-adapter.js';
+import { providerProvenance } from '../providers/provenance.js';
 import { resolveRelease } from './release-resolver.js';
 
 const CALCULATORS: ActivityCalculator[] = [defraCalculator, ademeCalculator];
@@ -32,17 +38,21 @@ export class DispatcherService {
   constructor(
     @Inject(REGISTRY) private readonly registry: Registry,
     @Inject(AIRPORTS) private readonly airports: AirportResolver,
+    @Optional()
+    @Inject(PROVIDERS)
+    private readonly providers: ProviderAdapter[] = [],
   ) {}
 
   private failure(
     item: CalculationItem,
     code: ErrorCode,
     message: string,
+    status?: ItemResult['status'],
   ): ItemResult {
     return {
       id: item.id,
       type: item.type,
-      status: UNSUPPORTED.includes(code) ? 'unsupported' : 'failed',
+      status: status ?? (UNSUPPORTED.includes(code) ? 'unsupported' : 'failed'),
       error: { code, message },
       warnings: [],
       assumptions: [],
@@ -120,6 +130,46 @@ export class DispatcherService {
           ],
       reference_data: [airportProvenance(this.airports), loaded.packageHash],
       audit: { ...out.audit, unit_conversions: [{ ...conv }] },
+    };
+  }
+
+  // Provider methodologies (external, async) and registry methodologies (internal) share one result
+  // contract. A provider failure is returned as is: no other methodology is tried.
+  async calculateAsync(
+    item: CalculationItem,
+    unit: MassUnit = 'kg',
+  ): Promise<ItemResult> {
+    const provider = this.providers.find(
+      (p) => p.methodologyId === item.methodology.id,
+    );
+    if (!provider) return this.calculate(item, unit);
+    const out = await provider.calculate(item);
+    if (!out.ok) {
+      const m = mapProviderError(out);
+      return this.failure(item, m.code, m.message, m.status);
+    }
+    const conv = convertMass(out.emissionsGrams, 'g', unit);
+    return {
+      id: item.id,
+      type: item.type,
+      status: 'success',
+      methodology: {
+        id: provider.methodologyId,
+        ...providerProvenance(provider.providerKey, out.providerVersion),
+      },
+      emissions: { value: conv.output, unit, ...out.boundaries },
+      warnings: out.warnings,
+      assumptions: [`Data: ${out.attribution}`],
+      audit: {
+        factor_references: [],
+        source_references: [
+          { provider: provider.providerKey, attribution: out.attribution },
+        ],
+        calculation_steps: [
+          { provider_response: out.raw, emissions_g: out.emissionsGrams },
+        ],
+        unit_conversions: [{ ...conv }],
+      },
     };
   }
 }

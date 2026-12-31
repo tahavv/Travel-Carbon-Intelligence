@@ -16,10 +16,10 @@ export class CalculationsController {
   // Always 200 for a valid envelope: per-item outcomes (including failures) are in the body.
   @Post()
   @HttpCode(200)
-  create(
+  async create(
     @Body(new ZodValidationPipe(CalculationRequestEnvelopeSchema))
     body: CalculationRequestEnvelope,
-  ): CalculationResponse {
+  ): Promise<CalculationResponse> {
     return this.service.calculate(body);
   }
 }

@@ -164,20 +164,20 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: Two internal methods and/or the external provider adapter share the same contract, differences preserved. Serves US4 and US5.
 
-- [ ] T072 [US4] [P6-01] **[GATE]** Review second methodology source and license; ask the user to confirm exact release and scope in `registry/flight/<methodology-2>/SELECTION.md`
-- [ ] T073 [US4] [P6-02] Add second registry package with source and boundary metadata in `registry/flight/<methodology-2>/<release>.yaml`
-- [ ] T074 [P] [US4] [P6-03] Add second input schema in `.../flight/<methodology-2>/input.schema.ts`
-- [ ] T075 [US4] [P6-04] Implement second calculator with no generic formula assumptions in `.../flight/<methodology-2>/calculator.ts`
-- [ ] T076 [US4] [P6-05] Add second methodology golden fixtures with source references in `packages/test-fixtures/golden/<methodology-2>.json`
-- [ ] T077 [US4] [P6-06] Document cross-method differences (inputs, boundaries, interpretation) in `docs/methodology-differences.md`
-- [ ] T078 [US5] [P6-07] **[GATE]** Review current TIM API access, terms, coverage, limitations, attribution; record in `docs/providers/tim.md`; stop and ask if unclear
-- [ ] T079 [US5] [P6-08] Define provider adapter port and TIM request mapping in `apps/api/src/providers/provider-adapter.ts`
-- [ ] T080 [US5] [P6-09] Implement isolated TIM adapter in `apps/api/src/providers/tim/tim.adapter.ts`
-- [ ] T081 [US5] [P6-10] Add timeout and bounded retry policy in `apps/api/src/providers/retry-policy.ts`
-- [ ] T082 [US5] [P6-11] Map provider errors to stable statuses (`unsupported` vs `unavailable`) in `apps/api/src/providers/error-mapper.ts`
-- [ ] T083 [US5] [P6-12] Add mocked provider contract tests (success, validation error, timeout, unavailable) in `tests/contract/tim-provider.spec.ts`; success payloads MUST be recorded from the real provider's documentation or responses (T078), never hand-invented numbers
-- [ ] T084 [US5] [P6-13] Return provider/model/version provenance, never an internal release reference (data-model.md `calculation_records.provider_key`, `calculation_records.provider_version`) in `apps/api/src/providers/provenance.ts`
-- [ ] T085 [US5] [P6-14] Add regression test proving a failed provider request is not recalculated with another method in `tests/integration/no-silent-fallback.spec.ts`
+- [X] T072[US4] [P6-01] **[GATE]** Review second methodology source and license; ask the user to confirm exact release and scope in `registry/flight/<methodology-2>/SELECTION.md`
+- [X] T073[US4] [P6-02] Add second registry package with source and boundary metadata in `registry/flight/<methodology-2>/<release>.yaml`
+- [X] T074[P] [US4] [P6-03] Add second input schema in `.../flight/<methodology-2>/input.schema.ts`
+- [X] T075[US4] [P6-04] Implement second calculator with no generic formula assumptions in `.../flight/<methodology-2>/calculator.ts`
+- [X] T076[US4] [P6-05] Add second methodology golden fixtures with source references in `packages/test-fixtures/golden/<methodology-2>.json`
+- [X] T077[US4] [P6-06] Document cross-method differences (inputs, boundaries, interpretation) in `docs/methodology-differences.md`
+- [X] T078[US5] [P6-07] **[GATE]** Review current TIM API access, terms, coverage, limitations, attribution; record in `docs/providers/tim.md`; stop and ask if unclear
+- [X] T079[US5] [P6-08] Define provider adapter port and TIM request mapping in `apps/api/src/providers/provider-adapter.ts`
+- [X] T080[US5] [P6-09] Implement isolated TIM adapter in `apps/api/src/providers/tim/tim.adapter.ts`
+- [X] T081[US5] [P6-10] Add timeout and bounded retry policy in `apps/api/src/providers/retry-policy.ts`
+- [X] T082[US5] [P6-11] Map provider errors to stable statuses (`unsupported` vs `unavailable`) in `apps/api/src/providers/error-mapper.ts`
+- [X] T083[US5] [P6-12] Add mocked provider contract tests (success, validation error, timeout, unavailable) in `tests/contract/tim-provider.spec.ts`; success payloads MUST be recorded from the real provider's documentation or responses (T078), never hand-invented numbers
+- [X] T084[US5] [P6-13] Return provider/model/version provenance, never an internal release reference (data-model.md `calculation_records.provider_key`, `calculation_records.provider_version`) in `apps/api/src/providers/provenance.ts`
+- [X] T085[US5] [P6-14] Add regression test proving a failed provider request is not recalculated with another method in `tests/integration/no-silent-fallback.spec.ts`
 
 **Checkpoint (acceptance)**: two internal methods and/or provider adapter available via the same contract with differences preserved.
 
