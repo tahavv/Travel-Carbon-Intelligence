@@ -1,0 +1,586 @@
+schema_version: '1.0'
+activity_type: flight
+methodology_id: defra
+name: UK DESNZ/DEFRA GHG Conversion Factors - Business travel, air
+release: '2026'
+status: draft
+publisher: UK Department for Energy Security and Net Zero (DESNZ) and DEFRA
+publication_date: '2026-06-11'
+effective_from: null
+effective_to: null
+license:
+  identifier: OGL-UK-3.0
+  url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+  redistribution_allowed: true
+  review_status: approved
+implementation:
+  key: flight.defra
+  version: 0.0.0
+inputs:
+  required:
+    - origin
+    - destination
+    - passengers
+  optional:
+    - cabin_class
+boundaries:
+  gas_basis: CO2e
+  lifecycle_scope: TTW
+  non_co2_included: false
+factors:
+  - id: defra-2026.air.domestic.average.without-rf
+    value: 0.13552
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: domestic
+      cabin_class: average
+      radiative_forcing: false
+    geographic_scope: UK-relative haul (see rule haul-assignment)
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 23
+        excerpt: 'domestic / Average passenger: Without RF kg CO2e per passenger.km = 0.13552'
+  - id: defra-2026.air.short_haul.average.without-rf
+    value: 0.07559
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: short_haul
+      cabin_class: average
+      radiative_forcing: false
+    geographic_scope: UK-relative haul (see rule haul-assignment)
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 24
+        excerpt: 'short_haul / Average passenger: Without RF kg CO2e per passenger.km = 0.07559'
+  - id: defra-2026.air.short_haul.economy.without-rf
+    value: 0.07435
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: short_haul
+      cabin_class: economy
+      radiative_forcing: false
+    geographic_scope: UK-relative haul (see rule haul-assignment)
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 25
+        excerpt: 'short_haul / Economy class: Without RF kg CO2e per passenger.km = 0.07435'
+  - id: defra-2026.air.short_haul.business.without-rf
+    value: 0.11152
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: short_haul
+      cabin_class: business
+      radiative_forcing: false
+    geographic_scope: UK-relative haul (see rule haul-assignment)
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 26
+        excerpt: 'short_haul / Business class: Without RF kg CO2e per passenger.km = 0.11152'
+  - id: defra-2026.air.long_haul.average.without-rf
+    value: 0.09043
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: long_haul
+      cabin_class: average
+      radiative_forcing: false
+    geographic_scope: UK-relative haul (see rule haul-assignment)
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 27
+        excerpt: 'long_haul / Average passenger: Without RF kg CO2e per passenger.km = 0.09043'
+  - id: defra-2026.air.long_haul.economy.without-rf
+    value: 0.06926
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: long_haul
+      cabin_class: economy
+      radiative_forcing: false
+    geographic_scope: UK-relative haul (see rule haul-assignment)
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 28
+        excerpt: 'long_haul / Economy class: Without RF kg CO2e per passenger.km = 0.06926'
+  - id: defra-2026.air.long_haul.premium_economy.without-rf
+    value: 0.11081
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: long_haul
+      cabin_class: premium_economy
+      radiative_forcing: false
+    geographic_scope: UK-relative haul (see rule haul-assignment)
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 29
+        excerpt: 'long_haul / Premium economy class: Without RF kg CO2e per passenger.km = 0.11081'
+  - id: defra-2026.air.long_haul.business.without-rf
+    value: 0.20083
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: long_haul
+      cabin_class: business
+      radiative_forcing: false
+    geographic_scope: UK-relative haul (see rule haul-assignment)
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 30
+        excerpt: 'long_haul / Business class: Without RF kg CO2e per passenger.km = 0.20083'
+  - id: defra-2026.air.long_haul.first.without-rf
+    value: 0.27701
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: long_haul
+      cabin_class: first
+      radiative_forcing: false
+    geographic_scope: UK-relative haul (see rule haul-assignment)
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 31
+        excerpt: 'long_haul / First class: Without RF kg CO2e per passenger.km = 0.27701'
+  - id: defra-2026.air.international.average.without-rf
+    value: 0.0842
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: international
+      cabin_class: average
+      radiative_forcing: false
+    geographic_scope: flights between non-UK destinations
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 32
+        excerpt: 'international / Average passenger: Without RF kg CO2e per passenger.km = 0.0842'
+  - id: defra-2026.air.international.economy.without-rf
+    value: 0.06449
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: international
+      cabin_class: economy
+      radiative_forcing: false
+    geographic_scope: flights between non-UK destinations
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 33
+        excerpt: 'international / Economy class: Without RF kg CO2e per passenger.km = 0.06449'
+  - id: defra-2026.air.international.premium_economy.without-rf
+    value: 0.10318
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: international
+      cabin_class: premium_economy
+      radiative_forcing: false
+    geographic_scope: flights between non-UK destinations
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 34
+        excerpt: 'international / Premium economy class: Without RF kg CO2e per passenger.km = 0.10318'
+  - id: defra-2026.air.international.business.without-rf
+    value: 0.18701
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: international
+      cabin_class: business
+      radiative_forcing: false
+    geographic_scope: flights between non-UK destinations
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 35
+        excerpt: 'international / Business class: Without RF kg CO2e per passenger.km = 0.18701'
+  - id: defra-2026.air.international.first.without-rf
+    value: 0.25794
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, direct effects only (CO2, CH4, N2O); radiative forcing excluded;
+      includes DEFRA 8% distance uplift; tank-to-wheel (WTT is a separate sheet)
+    conditions:
+      haul: international
+      cabin_class: first
+      radiative_forcing: false
+    geographic_scope: flights between non-UK destinations
+    temporal_scope: '2026'
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 36
+        excerpt: 'international / First class: Without RF kg CO2e per passenger.km = 0.25794'
+rules:
+  - id: haul-by-territory
+    kind: lookup
+    parameters:
+      key: iso3_country_code
+      values:
+        ABW: long_haul
+        AFG: long_haul
+        AGO: long_haul
+        AIA: long_haul
+        ALB: short_haul
+        ARE: long_haul
+        ARG: long_haul
+        ARM: long_haul
+        ASM: long_haul
+        ATG: long_haul
+        AUS: long_haul
+        AUT: short_haul
+        AZE: long_haul
+        BDI: long_haul
+        BEL: short_haul
+        BEN: long_haul
+        BFA: long_haul
+        BGD: long_haul
+        BGR: short_haul
+        BHR: long_haul
+        BHS: long_haul
+        BIH: short_haul
+        BLR: short_haul
+        BLZ: long_haul
+        BMU: long_haul
+        BOL: long_haul
+        BRA: long_haul
+        BRB: long_haul
+        BRN: long_haul
+        BWA: long_haul
+        CAF: long_haul
+        CAN: long_haul
+        CHE: short_haul
+        CHL: long_haul
+        CHN: long_haul
+        CIV: long_haul
+        CMR: long_haul
+        COD: long_haul
+        COG: long_haul
+        COK: long_haul
+        COL: long_haul
+        COM: long_haul
+        CPV: long_haul
+        CRI: long_haul
+        CUB: long_haul
+        CUW: long_haul
+        CYM: long_haul
+        CYP: short_haul
+        CZE: short_haul
+        DEU: short_haul
+        DJI: long_haul
+        DMA: long_haul
+        DNK: short_haul
+        DOM: long_haul
+        DZA: short_haul
+        ECU: long_haul
+        EGY: short_haul
+        ERI: long_haul
+        ESH: short_haul
+        ESP: short_haul
+        EST: short_haul
+        ETH: long_haul
+        FIN: short_haul
+        FJI: long_haul
+        FLK: long_haul
+        FRA: short_haul
+        FRO: short_haul
+        GAB: long_haul
+        GBR: domestic
+        GEO: long_haul
+        GGY: domestic
+        GHA: long_haul
+        GIB: short_haul
+        GIN: long_haul
+        GLP: long_haul
+        GMB: long_haul
+        GNB: long_haul
+        GNQ: long_haul
+        GRC: short_haul
+        GRD: long_haul
+        GRL: short_haul
+        GTM: long_haul
+        GUF: long_haul
+        GUM: long_haul
+        GUY: long_haul
+        HKG: long_haul
+        HND: long_haul
+        HRV: short_haul
+        HTI: long_haul
+        HUN: short_haul
+        IDN: long_haul
+        IMN: domestic
+        IND: long_haul
+        IRL: short_haul
+        IRN: long_haul
+        IRQ: long_haul
+        ISL: short_haul
+        ISR: long_haul
+        ITA: short_haul
+        JAM: long_haul
+        JEY: domestic
+        JOR: long_haul
+        JPN: long_haul
+        KAZ: long_haul
+        KEN: long_haul
+        KGZ: long_haul
+        KHM: long_haul
+        KNA: long_haul
+        KOR: long_haul
+        KWT: long_haul
+        LAO: long_haul
+        LBN: long_haul
+        LBR: long_haul
+        LBY: short_haul
+        LCA: long_haul
+        LKA: long_haul
+        LSO: long_haul
+        LTU: short_haul
+        LUX: short_haul
+        LVA: short_haul
+        MAC: long_haul
+        MAR: short_haul
+        MDA: long_haul
+        MDG: long_haul
+        MDV: long_haul
+        MEX: long_haul
+        MHL: long_haul
+        MKD: short_haul
+        MLI: long_haul
+        MLT: short_haul
+        MMR: long_haul
+        MNE: short_haul
+        MNG: long_haul
+        MOZ: long_haul
+        MRT: long_haul
+        MTQ: long_haul
+        MUS: long_haul
+        MWI: long_haul
+        MYS: long_haul
+        NAM: long_haul
+        NCL: long_haul
+        NER: long_haul
+        NGA: long_haul
+        NIC: long_haul
+        NLD: short_haul
+        NOR: short_haul
+        NPL: long_haul
+        NZL: long_haul
+        OMN: long_haul
+        PAK: long_haul
+        PAN: long_haul
+        PER: long_haul
+        PHL: long_haul
+        PLW: long_haul
+        PNG: long_haul
+        POL: short_haul
+        PRI: long_haul
+        PRK: long_haul
+        PRT: short_haul
+        PRY: long_haul
+        PYF: long_haul
+        QAT: long_haul
+        REU: long_haul
+        ROU: short_haul
+        RUS: long_haul
+        RWA: long_haul
+        SAU: long_haul
+        SDN: long_haul
+        SEN: long_haul
+        SGP: long_haul
+        SHN: long_haul
+        SLB: long_haul
+        SLE: long_haul
+        SLV: long_haul
+        SOM: long_haul
+        SRB: short_haul
+        SSD: long_haul
+        STP: long_haul
+        SUR: long_haul
+        SVK: short_haul
+        SVN: short_haul
+        SWE: short_haul
+        SWZ: long_haul
+        SYC: long_haul
+        SYR: long_haul
+        TCA: long_haul
+        TCD: long_haul
+        TGO: long_haul
+        THA: long_haul
+        TJK: long_haul
+        TKM: long_haul
+        TLS: long_haul
+        TON: long_haul
+        TTO: long_haul
+        TUN: short_haul
+        TUR: short_haul
+        TWN: long_haul
+        TZA: long_haul
+        UGA: long_haul
+        UKR: long_haul
+        UMI: long_haul
+        URY: long_haul
+        USA: long_haul
+        UZB: long_haul
+        VCT: long_haul
+        VEN: long_haul
+        VGB: long_haul
+        VIR: long_haul
+        VNM: long_haul
+        VUT: long_haul
+        XKX: short_haul
+        YEM: long_haul
+        ZAF: long_haul
+        ZMB: long_haul
+        ZWE: long_haul
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Haul definition
+        row: 6-220
+        excerpt: Territory, ISO3_Country_Code, Haul (haul length relative to the UK)
+  - id: haul-assignment
+    kind: selection
+    parameters:
+      both_ends_domestic_territory: domestic
+      one_end_domestic_territory: haul of the other end from haul-by-territory (short_haul or long_haul)
+      neither_end_domestic_territory: international
+      domestic_territories_iso3:
+        - GBR
+        - GGY
+        - IMN
+        - JEY
+      interpretation_needs_review: true
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 41
+        excerpt:
+          Territories around the world and their haul length relative to the UK are shown on the Haul
+          Definition sheet. Broadly speaking the definition of domestic flights, are those within the UK,
+          short-haul are those within Europe, long-haul are outside of Europe and international flights are
+          those between non-UK destinations.
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 36
+        excerpt: International, to/from non-UK
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 32
+        excerpt: Factor headings are "to/from UK" for domestic, short-haul, long-haul
+  - id: distance-uplift
+    kind: distance
+    parameters:
+      uplift_already_in_factors: 0.08
+      additional_adjustment: 0
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 49
+        excerpt:
+          All the factors include the distance uplift of 8% to compensate for planes not flying using
+          the most direct route
+  - id: class-unknown-fallback
+    kind: fallback
+    parameters:
+      when: haul known, cabin class unknown
+      use_cabin_class: average
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 18
+        excerpt:
+          Where the 'haul' of the journey is known, but the class is unknown, the company uses the
+          'average passenger' factor.
+  - id: direct-flights-only
+    kind: scope
+    parameters:
+      segments: each non-stop flight; connections are separate legs
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 53
+        excerpt: All factors presented are for direct (non-stop) flights only.
+  - id: formula
+    kind: formula-description
+    parameters:
+      text: emissions_kgCO2e = distance_km x factor(haul, cabin_class) x passengers
+    evidence:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        row: 18
+        excerpt:
+          The company then multiplies the distance (km) travelled in each class for each category of
+          journey by the appropriate conversion factor.
+sources:
+  - source_id: defra-2026-full-set
+    document_checksum: sha256:b5c4f2f86cdc74707337b2fb013b44ded189a1b528f5e29ea99856ba65ae0205
+    references:
+      - source_id: defra-2026-full-set
+        sheet: Business travel- air
+        excerpt: Business travel- air, Without RF columns
+  - source_id: defra-2026-methodology
+    document_checksum: sha256:e15e575e3d54c75a723e32b7aebcbd4e294abe39267d585d6daa231fc5cbd7d7
+limitations:
+  - Only the "Without RF" (direct effects) factor set is included, by user decision 2026-12-31. With-RF
+    factors are excluded.
+  - Domestic has only an average-passenger factor; short-haul has average, economy and business only. Other
+    requested classes are not published and must be rejected, not guessed.
+  - Territories missing from the DEFRA haul table (for example AD, MC, LI, SM, VA) have no haul and must
+    be rejected.
+  - Well-to-tank emissions are in a separate DEFRA sheet and are not included.
+  - 'effective_from is unknown: the sheet gives year 2026 only.'
+  - The haul-assignment rule is a reading of the DEFRA sheet headings and FAQ, pending human review.

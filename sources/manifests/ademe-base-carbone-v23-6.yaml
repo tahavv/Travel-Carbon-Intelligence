@@ -1,6 +1,6 @@
 source_id: ademe-base-carbone-v23-6
 publisher: ADEME
-title: "Base Carbone V23.6 (full CSV)"
+title: 'Base Carbone V23.6 (full CSV)'
 publication_year: 2025
 source_url: https://data.ademe.fr/data-fair/api/v1/datasets/base-carboner/data-files/Base_Carbone_V23.6.csv
 checksum_sha256: 01472bc24743c0265b649407508dfce896f15a5c11c0f612f6b47a5625b02653

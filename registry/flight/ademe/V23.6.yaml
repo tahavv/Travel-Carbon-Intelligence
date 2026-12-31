@@ -1,0 +1,430 @@
+schema_version: '1.0'
+activity_type: flight
+methodology_id: ademe
+name: ADEME Base Carbone - Avion passagers (per aircraft capacity)
+release: V23.6
+status: draft
+publisher: ADEME
+publication_date: '2025-07-03'
+effective_from: null
+effective_to: null
+license:
+  identifier: etalab-lo
+  url: https://www.etalab.gouv.fr/licence-ouverte-open-licence
+  redistribution_allowed: true
+  review_status: approved
+implementation:
+  key: flight.ademe
+  version: 0.0.0
+inputs:
+  required:
+    - origin
+    - destination
+    - passengers
+    - seat_band
+  optional:
+    - propulsion
+boundaries:
+  gas_basis: CO2e
+  lifecycle_scope: other
+  non_co2_included: unknown
+factors:
+  - id: ademe-v23.6.air.101-220.0-500.jet.sans-trainees
+    value: 0.159
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 101-220
+      distance_km_min: 0
+      distance_km_max: 500.0
+      contrails: false
+      propulsion: jet
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1152
+        excerpt:
+          Identifiant 43746, Statut Valide générique, Avion passagers | 101-220 sièges, <500 kms jet, 2023 |
+          SANS trainées | Total poste non décomposé 0,159 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.101-220.500-1000.sans-trainees
+    value: 0.124
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 101-220
+      distance_km_min: 500.0
+      distance_km_max: 1000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1116
+        excerpt:
+          Identifiant 43744, Statut Valide générique, Avion passagers | 101-220 sièges, 500-1000 kms, 2023 |
+          SANS trainées | Total poste non décomposé 0,124 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.101-220.1000-2000.sans-trainees
+    value: 0.102
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 101-220
+      distance_km_min: 1000.0
+      distance_km_max: 2000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1044
+        excerpt:
+          Identifiant 43742, Statut Valide générique, Avion passagers | 101-220 sièges, 1000-2000 kms, 2023 |
+          SANS trainées | Total poste non décomposé 0,102 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.101-220.2000-5000.sans-trainees
+    value: 0.0918
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 101-220
+      distance_km_min: 2000.0
+      distance_km_max: 5000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1080
+        excerpt:
+          Identifiant 43748, Statut Valide générique, Avion passagers | 101-220 sièges, 2000-5000 kms, 2023 |
+          SANS trainées | Total poste non décomposé 0,0918 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.101-220.5000-inf.sans-trainees
+    value: 0.0979
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 101-220
+      distance_km_min: 5000.0
+      distance_km_max: null
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1188
+        excerpt:
+          Identifiant 43750, Statut Valide générique, Avion passagers | 101-220 sièges, >5000 kms, 2023 | SANS
+          trainées | Total poste non décomposé 0,0979 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.20-50.0-500.jet.sans-trainees
+    value: 0.356
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 20-50
+      distance_km_min: 0
+      distance_km_max: 500.0
+      contrails: false
+      propulsion: jet
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1296
+        excerpt:
+          Identifiant 43756, Statut Valide générique, Avion passagers | 20-50 sièges, <500 kms jet, 2023 | SANS
+          trainées | Total poste non décomposé 0,356 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.20-50.0-500.turboprop.sans-trainees
+    value: 0.256
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 20-50
+      distance_km_min: 0
+      distance_km_max: 500.0
+      contrails: false
+      propulsion: turboprop
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1332
+        excerpt:
+          Identifiant 43758, Statut Valide générique, Avion passagers | 20-50 sièges, <500 kms turboprop, 2023
+          | SANS trainées | Total poste non décomposé 0,256 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.20-50.500-1000.sans-trainees
+    value: 0.259
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 20-50
+      distance_km_min: 500.0
+      distance_km_max: 1000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1260
+        excerpt:
+          Identifiant 43754, Statut Valide générique, Avion passagers | 20-50 sièges, 500-1000 kms, 2023 | SANS
+          trainées | Total poste non décomposé 0,259 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.20-50.1000-2000.sans-trainees
+    value: 0.332
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 20-50
+      distance_km_min: 1000.0
+      distance_km_max: 2000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1206
+        excerpt:
+          Identifiant 43752, Statut Valide générique, Avion passagers | 20-50 sièges, 1000-2000 kms, 2023 | SANS
+          trainées | Total poste non décomposé 0,332 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.51-100.0-500.jet.sans-trainees
+    value: 0.233
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 51-100
+      distance_km_min: 0
+      distance_km_max: 500.0
+      contrails: false
+      propulsion: jet
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1440
+        excerpt:
+          Identifiant 43764, Statut Valide générique, Avion passagers | 51-100 sièges, <500 kms  jet, 2023 |
+          SANS trainées | Total poste non décomposé 0,233 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.51-100.0-500.turboprop.sans-trainees
+    value: 0.139
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 51-100
+      distance_km_min: 0
+      distance_km_max: 500.0
+      contrails: false
+      propulsion: turboprop
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1476
+        excerpt:
+          Identifiant 43766, Statut Valide générique, Avion passagers | 51-100 sièges, <500 kms  turboprop, 2023
+          | SANS trainées | Total poste non décomposé 0,139 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.51-100.500-1000.sans-trainees
+    value: 0.169
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 51-100
+      distance_km_min: 500.0
+      distance_km_max: 1000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1404
+        excerpt:
+          Identifiant 43762, Statut Valide générique, Avion passagers | 51-100 sièges, 500-1000 kms, 2023 | SANS
+          trainées | Total poste non décomposé 0,169 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.51-100.1000-2000.sans-trainees
+    value: 0.143
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: 51-100
+      distance_km_min: 1000.0
+      distance_km_max: 2000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1350
+        excerpt:
+          Identifiant 43760, Statut Valide générique, Avion passagers | 51-100 sièges, 1000-2000 kms, 2023 |
+          SANS trainées | Total poste non décomposé 0,143 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.over-220.500-1000.sans-trainees
+    value: 0.182
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: over-220
+      distance_km_min: 500.0
+      distance_km_max: 1000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1548
+        excerpt:
+          Identifiant 43768, Statut Valide générique, Avion passagers | >220 sièges, 500-1000 kms, 2023 | SANS
+          trainées | Total poste non décomposé 0,182 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.over-220.1000-2000.sans-trainees
+    value: 0.13
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: over-220
+      distance_km_min: 1000.0
+      distance_km_max: 2000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1494
+        excerpt:
+          Identifiant 43770, Statut Valide générique, Avion passagers | >220 sièges, 1000-2000 kms, 2023 | SANS
+          trainées | Total poste non décomposé 0,13 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.over-220.2000-5000.sans-trainees
+    value: 0.0931
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: over-220
+      distance_km_min: 2000.0
+      distance_km_max: 5000.0
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1530
+        excerpt:
+          Identifiant 43772, Statut Valide générique, Avion passagers | >220 sièges, 2000-5000 kms, 2023 | SANS
+          trainées | Total poste non décomposé 0,0931 kgCO2e/passager.km | incertitude 10%
+  - id: ademe-v23.6.air.over-220.5000-inf.sans-trainees
+    value: 0.0832
+    unit: kgCO2e/passenger.km
+    meaning:
+      kg CO2e per passenger.km, without contrails (SANS trainées); sum of combustion, upstream fuel and aircraft
+      manufacturing posts
+    conditions:
+      seat_band: over-220
+      distance_km_min: 5000.0
+      distance_km_max: null
+      contrails: false
+    geographic_scope: France continentale
+    temporal_scope: '2026'
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: 1584
+        excerpt:
+          Identifiant 43774, Statut Valide générique, Avion passagers | >220 sièges, >5000 kms, 2023 | SANS trainées
+          | Total poste non décomposé 0,0832 kgCO2e/passager.km | incertitude 10%
+rules:
+  - id: formula
+    kind: formula-description
+    parameters:
+      text: emissions_kgCO2e = distance_km x factor(seat_band, distance band, propulsion if <500 km) x passengers
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        excerpt: unit kgCO2e/passager.km; attributes give seat band and distance band
+  - id: factor-selection
+    kind: selection
+    parameters:
+      dimensions:
+        - seat_band
+        - distance_band
+        - propulsion (distance <500 km only)
+      contrails: SANS trainées (user decision 2026-12-31)
+      band_boundary_inclusivity: unknown
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        excerpt:
+          Nom attribut français e.g. "101-220 sièges, 1000-2000 kms, 2023"; Nom frontière français AVEC/SANS
+          trainées
+  - id: contrail-boundary
+    kind: scope
+    parameters:
+      selected: SANS trainées
+      excluded: AVEC trainées
+    evidence:
+      - source_id: ademe-base-carbone-v23-6
+        table: Base_Carbone_V23.6.csv
+        row: '43741'
+        excerpt: 'AVEC trainées rows: "Ne pas utiliser dans le cadre de l''info GES des transports."'
+sources:
+  - source_id: ademe-base-carbone-v23-6
+    document_checksum: sha256:01472bc24743c0265b649407508dfce896f15a5c11c0f612f6b47a5625b02653
+  - source_id: ademe-base-carbone-v23-6-changelog
+    document_checksum: sha256:3536de6eb5e8fb679b809626ae679026ed6d52579b2a162c27e4d8a72bb4e04a
+limitations:
+  - Only SANS trainées (without contrails) factors are included, matching the user decision 2026-12-31.
+  - Factors are labelled "France continentale"; applying them to other regions is a scope decision not made by the
+    source.
+  - No cabin-class dimension exists in the source.
+  - Factor choice needs the aircraft seat band, which is not in the current request contract. There is no average
+    factor, so requests without seat_band must be rejected.
+  - Below 500 km the source splits jet and turboprop (20-50 and 51-100 seats only for turboprop); 101-220 and over-220
+    have a single factor.
+  - 'Band boundaries (500, 1000, 2000, 5000 km) are shared by adjacent bands: inclusivity is not stated in the data
+    and must be confirmed.'
+  - 'Whether distances include a routing uplift is unknown: no ADEME methodology document was found.'
+  - No published worked example found.
+  - Value is the Elément-level total; its post breakdown (combustion + upstream + manufacturing) was cross-checked
+    within rounding.
