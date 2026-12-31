@@ -19,6 +19,36 @@ const manifestValidator = ajv.compile(manifestSchema);
 export type ReleaseStatus =
   'draft' | 'review' | 'approved' | 'deprecated' | 'withdrawn';
 
+export interface Evidence {
+  source_id: string;
+  page?: number;
+  table?: string;
+  sheet?: string;
+  row?: number | string;
+  section?: string;
+  url?: string;
+  excerpt?: string;
+}
+
+export interface Factor {
+  id: string;
+  value: number;
+  unit: string;
+  meaning: string;
+  conditions?: Record<string, unknown>;
+  geographic_scope?: string | null;
+  temporal_scope?: string | null;
+  evidence: Evidence[];
+}
+
+export interface Rule {
+  id: string;
+  kind: string;
+  parameters: Record<string, unknown>;
+  conditions?: Record<string, unknown>;
+  evidence: Evidence[];
+}
+
 export interface RegistryRelease {
   schema_version: string;
   activity_type: string;
@@ -39,12 +69,12 @@ export interface RegistryRelease {
   implementation: { key: string; version: string };
   inputs: { required: string[]; optional: string[] };
   boundaries: {
-    gas_basis: string;
-    lifecycle_scope: string;
+    gas_basis: 'CO2' | 'CO2e' | 'unknown';
+    lifecycle_scope: 'TTW' | 'WTW' | 'other' | 'unknown';
     non_co2_included: boolean | 'unknown';
   };
-  factors: unknown[];
-  rules: unknown[];
+  factors: Factor[];
+  rules: Rule[];
   sources: unknown[];
   limitations: string[];
 }

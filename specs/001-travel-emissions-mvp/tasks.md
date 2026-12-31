@@ -119,17 +119,17 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 - [X] T046 [US1] [P4-02] **[GATE]** Collect source files, preserve originals in object storage, compute checksums, create manifest in `sources/manifests/<source>.yaml`
 - [X] T047 [US1] [P4-03] **[GATE]** Manually document formula, factor dimensions, bands, conditions, and fallbacks directly from source evidence in `registry/flight/<methodology>/RULES.md`; unknown stays unknown
 - [X] T048 [US1] [P4-04] **[GATE]** Create reviewed registry release with only verified values and source references in `registry/flight/<methodology>/<release>.yaml`
-- [ ] T049 [US1] [P4-05] Create methodology-specific input schema in `apps/api/src/methodologies/implementations/flight/<methodology>/input.schema.ts`
-- [ ] T050 [US1] [P4-06] Define calculator interface (`ActivityCalculator`, no formula interpreter) in `apps/api/src/methodologies/calculator.interface.ts`
-- [ ] T051 [US1] [P4-07] Implement first flight calculator in `apps/api/src/methodologies/implementations/flight/<methodology>/calculator.ts`
-- [ ] T052 [US1] [P4-08] Implement the method's distance policy, if any, preserving raw and adjusted distance, in `.../flight/<methodology>/distance-policy.ts`
-- [ ] T053 [P] [US1] [P4-09] Add unit conversion utilities (only units required by the contract; trace preserved) with invariant tests in `apps/api/src/common/units.ts`
-- [ ] T054 [US1] [P4-10] Encode published worked examples as golden fixtures with source reference and tolerance rationale in `packages/test-fixtures/golden/<methodology>.json`; CI rejects fixtures without a cited source
-- [ ] T055 [US1] [P4-11] Compare calculator output to golden fixtures and resolve discrepancies in `tests/golden/<methodology>.golden.spec.ts`
-- [ ] T056 [US2] [P4-12] Add audit trace (factors/rules, source references, calculation steps) in `apps/api/src/audit/audit-trace.ts`
-- [ ] T057 [US1] [P4-13] Add dispatcher routing `(activity_type, methodology_id, release)` in `apps/api/src/methodologies/dispatcher.service.ts`
-- [ ] T058 [US1] [P4-14] Add first-methodology integration test (API request, result, provenance) in `tests/integration/flight-first-method.spec.ts`
-- [ ] T059 [US1] [P4-15] Add unsupported-input tests (explicit errors, never guessed results, no fallback unless the methodology defines one) in `tests/integration/unsupported-input.spec.ts`
+- [X] T049 [US1] [P4-05] Create methodology-specific input schema in `apps/api/src/methodologies/implementations/flight/<methodology>/input.schema.ts` — done inside each calculator (no separate input.schema.ts); seat_band and propulsion added to the leg contract
+- [X] T050 [US1] [P4-06] Define calculator interface (`ActivityCalculator`, no formula interpreter) in `apps/api/src/methodologies/calculator.interface.ts`
+- [X] T051 [US1] [P4-07] Implement first flight calculator in `apps/api/src/methodologies/implementations/flight/<methodology>/calculator.ts`
+- [X] T052 [US1] [P4-08] Implement the method's distance policy, if any, preserving raw and adjusted distance, in `.../flight/<methodology>/distance-policy.ts` — no methodology-specific distance policy exists (DEFRA uplift is inside its factors; ADEME unknown), so raw great-circle policy is used
+- [X] T053 [P] [US1] [P4-09] Add unit conversion utilities (only units required by the contract; trace preserved) with invariant tests in `apps/api/src/common/units.ts`
+- [X] T054 [US1] [P4-10] Encode published worked examples as golden fixtures with source reference and tolerance rationale in `packages/test-fixtures/golden/<methodology>.json`; CI rejects fixtures without a cited source — fixtures are derived (factor x distance), labelled as such
+- [X] T055 [US1] [P4-11] Compare calculator output to golden fixtures and resolve discrepancies in `tests/golden/<methodology>.golden.spec.ts`
+- [X] T056 [US2] [P4-12] Add audit trace (factors/rules, source references, calculation steps) in `apps/api/src/audit/audit-trace.ts`
+- [X] T057 [US1] [P4-13] Add dispatcher routing `(activity_type, methodology_id, release)` in `apps/api/src/methodologies/dispatcher.service.ts`
+- [X] T058 [US1] [P4-14] Add first-methodology integration test (API request, result, provenance) in `tests/integration/flight-first-method.spec.ts`
+- [X] T059 [US1] [P4-15] Add unsupported-input tests (explicit errors, never guessed results, no fallback unless the methodology defines one) in `tests/integration/unsupported-input.spec.ts`
 
 **Checkpoint (acceptance)**: first methodology passes golden tests; callable through unified endpoint with versioned audit.
 

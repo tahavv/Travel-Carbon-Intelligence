@@ -1,0 +1,115 @@
+{
+  "derived": true,
+  "note": "DERIVED, not a published example: expected = distance_km x cited published factor x passengers. Airports are synthetic and sit on the equator so distance = R x 10deg in radians exactly (R=6371.0088 km). The source publishes no numeric worked example.",
+  "methodology": "ademe",
+  "release": "V23.6",
+  "source_ref": {
+    "source_id": "ademe-base-carbone-v23-6",
+    "table": "Base_Carbone_V23.6.csv"
+  },
+  "airports": [
+    {
+      "iata": "AAA",
+      "icao": null,
+      "name": "Test Alpha (synthetic)",
+      "latitude": 0,
+      "longitude": 0,
+      "country": "GB",
+      "region": null,
+      "status": "active"
+    },
+    {
+      "iata": "BBB",
+      "icao": null,
+      "name": "Test Bravo (synthetic)",
+      "latitude": 0,
+      "longitude": 10,
+      "country": "FR",
+      "region": null,
+      "status": "active"
+    },
+    {
+      "iata": "CCC",
+      "icao": null,
+      "name": "Test Charlie (synthetic)",
+      "latitude": 0,
+      "longitude": 10,
+      "country": "US",
+      "region": null,
+      "status": "active"
+    },
+    {
+      "iata": "DDD",
+      "icao": null,
+      "name": "Test Delta (synthetic)",
+      "latitude": 0,
+      "longitude": 10,
+      "country": "GB",
+      "region": null,
+      "status": "active"
+    },
+    {
+      "iata": "EEE",
+      "icao": null,
+      "name": "Test Echo (synthetic)",
+      "latitude": 0,
+      "longitude": 20,
+      "country": "US",
+      "region": null,
+      "status": "active"
+    }
+  ],
+  "cases": [
+    {
+      "name": "101-220 seats 1000-2000 km",
+      "item": {
+        "legs": [
+          {
+            "origin": "AAA",
+            "destination": "BBB",
+            "seat_band": "101-220"
+          }
+        ],
+        "passengers": 1
+      },
+      "factor_id": "ademe-v23.6.air.101-220.1000-2000.sans-trainees",
+      "distance_km": 1111.950802335329,
+      "expected_kg": 113.41898183820355,
+      "derivation": "1111.950802335329 km x 0.102 x 1"
+    },
+    {
+      "name": "over-220 seats 1000-2000 km x3",
+      "item": {
+        "legs": [
+          {
+            "origin": "AAA",
+            "destination": "BBB",
+            "seat_band": "over-220"
+          }
+        ],
+        "passengers": 3
+      },
+      "factor_id": "ademe-v23.6.air.over-220.1000-2000.sans-trainees",
+      "distance_km": 1111.950802335329,
+      "expected_kg": 433.6608129107783,
+      "derivation": "1111.950802335329 km x 0.13 x 3"
+    },
+    {
+      "name": "51-100 seats 1000-2000 km",
+      "item": {
+        "legs": [
+          {
+            "origin": "AAA",
+            "destination": "BBB",
+            "seat_band": "51-100"
+          }
+        ],
+        "passengers": 1
+      },
+      "factor_id": "ademe-v23.6.air.51-100.1000-2000.sans-trainees",
+      "distance_km": 1111.950802335329,
+      "expected_kg": 159.008964733952,
+      "derivation": "1111.950802335329 km x 0.143 x 1"
+    }
+  ]
+}

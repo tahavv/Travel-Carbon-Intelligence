@@ -9,6 +9,9 @@ const AirportCodeSchema = z
 export const FlightLegSchema = z.strictObject({
   origin: AirportCodeSchema,
   destination: AirportCodeSchema,
+  // Aircraft details, needed only by methodologies whose factors depend on them (ADEME).
+  seat_band: z.enum(['20-50', '51-100', '101-220', 'over-220']).optional(),
+  propulsion: z.enum(['jet', 'turboprop']).optional(),
 });
 
 // `legs` is an array so multi-leg needs no breaking change. Whether more than one leg is

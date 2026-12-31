@@ -1,0 +1,132 @@
+{
+  "derived": true,
+  "note": "DERIVED, not a published example: expected = distance_km x cited published factor x passengers. Airports are synthetic and sit on the equator so distance = R x 10deg in radians exactly (R=6371.0088 km). The source publishes no numeric worked example.",
+  "methodology": "defra",
+  "release": "2026",
+  "source_ref": {
+    "source_id": "defra-2026-full-set",
+    "sheet": "Business travel- air",
+    "rows": "23-36"
+  },
+  "airports": [
+    {
+      "iata": "AAA",
+      "icao": null,
+      "name": "Test Alpha (synthetic)",
+      "latitude": 0,
+      "longitude": 0,
+      "country": "GB",
+      "region": null,
+      "status": "active"
+    },
+    {
+      "iata": "BBB",
+      "icao": null,
+      "name": "Test Bravo (synthetic)",
+      "latitude": 0,
+      "longitude": 10,
+      "country": "FR",
+      "region": null,
+      "status": "active"
+    },
+    {
+      "iata": "CCC",
+      "icao": null,
+      "name": "Test Charlie (synthetic)",
+      "latitude": 0,
+      "longitude": 10,
+      "country": "US",
+      "region": null,
+      "status": "active"
+    },
+    {
+      "iata": "DDD",
+      "icao": null,
+      "name": "Test Delta (synthetic)",
+      "latitude": 0,
+      "longitude": 10,
+      "country": "GB",
+      "region": null,
+      "status": "active"
+    },
+    {
+      "iata": "EEE",
+      "icao": null,
+      "name": "Test Echo (synthetic)",
+      "latitude": 0,
+      "longitude": 20,
+      "country": "US",
+      "region": null,
+      "status": "active"
+    }
+  ],
+  "cases": [
+    {
+      "name": "short-haul economy GB-FR",
+      "item": {
+        "legs": [
+          {
+            "origin": "AAA",
+            "destination": "BBB"
+          }
+        ],
+        "passengers": 1,
+        "cabin_class": "economy"
+      },
+      "factor_id": "defra-2026.air.short_haul.economy.without-rf",
+      "distance_km": 1111.950802335329,
+      "expected_kg": 82.6735421536317,
+      "derivation": "1111.950802335329 km x 0.07435 x 1"
+    },
+    {
+      "name": "long-haul business GB-US x2 pax",
+      "item": {
+        "legs": [
+          {
+            "origin": "AAA",
+            "destination": "CCC"
+          }
+        ],
+        "passengers": 2,
+        "cabin_class": "business"
+      },
+      "factor_id": "defra-2026.air.long_haul.business.without-rf",
+      "distance_km": 1111.950802335329,
+      "expected_kg": 446.62615926600824,
+      "derivation": "1111.950802335329 km x 0.20083 x 2"
+    },
+    {
+      "name": "international economy FR-US",
+      "item": {
+        "legs": [
+          {
+            "origin": "BBB",
+            "destination": "EEE"
+          }
+        ],
+        "passengers": 1,
+        "cabin_class": "economy"
+      },
+      "factor_id": "defra-2026.air.international.economy.without-rf",
+      "distance_km": 1111.950802335329,
+      "expected_kg": 71.70970724260538,
+      "derivation": "1111.950802335329 km x 0.06449 x 1"
+    },
+    {
+      "name": "domestic, cabin unknown -> average",
+      "item": {
+        "legs": [
+          {
+            "origin": "AAA",
+            "destination": "DDD"
+          }
+        ],
+        "passengers": 1
+      },
+      "factor_id": "defra-2026.air.domestic.average.without-rf",
+      "distance_km": 1111.950802335329,
+      "expected_kg": 150.6915727324838,
+      "derivation": "1111.950802335329 km x 0.13552 x 1"
+    }
+  ]
+}
