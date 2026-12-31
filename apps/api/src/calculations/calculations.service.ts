@@ -5,6 +5,10 @@ import {
   type CalculationRequestEnvelope,
   type CalculationResponse,
 } from '@travel-emissions/contracts';
+import {
+  CALCULATION_RECORDS,
+  type RecordStore,
+} from './calculation-record.repository.js';
 import { DispatcherService } from '../methodologies/dispatcher.service.js';
 import { aggregate } from './aggregation.js';
 import { runItems } from './multi-item.js';
@@ -13,25 +17,25 @@ import { runItems } from './multi-item.js';
 export class CalculationsService {
   constructor(
     @Inject(DispatcherService) private readonly dispatcher: DispatcherService,
+    @Inject(CALCULATION_RECORDS) private readonly store: RecordStore,
   ) {}
 
   async calculate(
     req: CalculationRequestEnvelope,
   ): Promise<CalculationResponse> {
     const opts = CalculationOptionsSchema.parse(req.options ?? {});
-    const items = (
-      await runItems(req.items, this.dispatcher, opts.carbon_unit)
-    ).map(
-      // include_audit only hides the trace; the numbers are computed identically.
-      (i) => {
-        if (opts.include_audit) return i;
-        const { audit: _audit, ...rest } = i;
-        return rest;
-      },
-    );
+    const full = await runItems(req.items, this.dispatcher, opts.carbon_unit);
+    const calculationId = randomUUID();
+    // The full trace is always stored; include_audit only hides it in the response.
+    await this.store.save(calculationId, req.items, full);
+    const items = full.map((i) => {
+      if (opts.include_audit) return i;
+      const { audit: _audit, ...rest } = i;
+      return rest;
+    });
     const ok = items.filter((i) => i.status === 'success').length;
     return {
-      calculation_id: randomUUID(),
+      calculation_id: calculationId,
       status: ok === items.length ? 'success' : ok === 0 ? 'failed' : 'partial',
       total: aggregate(items),
       items,

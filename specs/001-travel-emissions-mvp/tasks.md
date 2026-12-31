@@ -237,16 +237,16 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: A calculation can be explained and reproduced from exact recorded versions. Serves US2.
 
-- [ ] T114 [US2] [P9-01] Finalize retention policy (confirm research.md R-07 with the user) in `docs/adr/0005-retention.md`
-- [ ] T115 [US2] [P9-02] Add calculation record migration (data-model.md `calculation_records.status`, `calculation_records.methodology_release_id`, `calculation_records.provider_key`, `calculation_records.input_snapshot`, `calculation_records.result_snapshot`, `calculation_records.client_id`, `calculation_records.idempotency_key` (UNIQUE with `client_id`), `calculation_records.error_code`, `calculation_records.implementation_version`, `calculation_records.item_id` (UNIQUE with `calculation_records.request_id`); exactly-one-of release/provider CHECK; immutability) in `apps/api/migrations/`
-- [ ] T116 [US2] [P9-03] Persist successful records pointing to exact internal release or provider metadata in `apps/api/src/calculations/calculation-record.repository.ts`
-- [ ] T117 [US2] [P9-04] Persist unsupported/failed outcomes per policy without unnecessary sensitive data in `apps/api/src/calculations/calculation-record.repository.ts`
-- [ ] T118 [US2] [P9-05] Add `GET /v1/calculations/{calculationId}` lookup (service stays non-public until T124 adds authentication) in `apps/api/src/calculations/calculations.controller.ts`
-- [ ] T119 [US2] [P9-06] Add replay service: for `approved` releases recompute with pinned implementation and registry versions; for `deprecated`/`withdrawn` releases return the stored result only, never recompute, in `apps/api/src/calculations/replay.service.ts`
-- [ ] T120 [US2] [P9-07] Add immutability tests (new releases never alter historical records) in `tests/integration/immutability.spec.ts`
-- [ ] T121 [P] [US2] [P9-08] Add test that stored records carry the reference-data release ids (data-model.md `calculation_records.reference_release_ids`); implementation is T043, no second implementation, in `tests/integration/reference-data-provenance.spec.ts`
-- [ ] T122 [US2] [P9-09] Add structured audit export format in `apps/api/src/audit/audit-export.ts`
-- [ ] T122a [US2] [P9-09] Add redistribution guard: audit exports, docs generation (T141) and responses never include source or dataset content whose `source_documents.license_review_status` or `reference_data_releases.license_review_status` is `pending` or `rejected` (FR-040), with tests, in `apps/api/src/audit/redistribution-guard.ts`
+- [x] T114 [US2] [P9-01] Finalize retention policy (confirm research.md R-07 with the user) in `docs/adr/0005-retention.md` _(decided by the AI approver under the owner's delegation, not confirmed by a human)_
+- [x] T115 [US2] [P9-02] Add calculation record migration (data-model.md `calculation_records.status`, `calculation_records.methodology_release_id`, `calculation_records.provider_key`, `calculation_records.input_snapshot`, `calculation_records.result_snapshot`, `calculation_records.client_id`, `calculation_records.idempotency_key` (UNIQUE with `client_id`), `calculation_records.error_code`, `calculation_records.implementation_version`, `calculation_records.item_id` (UNIQUE with `calculation_records.request_id`); exactly-one-of release/provider CHECK; immutability) in `apps/api/migrations/`
+- [x] T116 [US2] [P9-03] Persist successful records pointing to exact internal release or provider metadata in `apps/api/src/calculations/calculation-record.repository.ts`
+- [x] T117 [US2] [P9-04] Persist unsupported/failed outcomes per policy without unnecessary sensitive data in `apps/api/src/calculations/calculation-record.repository.ts`
+- [x] T118 [US2] [P9-05] Add `GET /v1/calculations/{calculationId}` lookup (service stays non-public until T124 adds authentication) in `apps/api/src/calculations/calculations.controller.ts` _(GET /:id and GET /:id/replay; provider results are not retained (ADR 0005))_
+- [x] T119 [US2] [P9-06] Add replay service: for `approved` releases recompute with pinned implementation and registry versions; for `deprecated`/`withdrawn` releases return the stored result only, never recompute, in `apps/api/src/calculations/replay.service.ts`
+- [x] T120 [US2] [P9-07] Add immutability tests (new releases never alter historical records) in `tests/integration/immutability.spec.ts` _(built as apps/api/test/records.spec.ts)_
+- [x] T121 [P] [US2] [P9-08] Add test that stored records carry the reference-data release ids (data-model.md `calculation_records.reference_release_ids`); implementation is T043, no second implementation, in `tests/integration/reference-data-provenance.spec.ts` _(built as apps/api/test/records.spec.ts)_
+- [x] T122 [US2] [P9-09] Add structured audit export format in `apps/api/src/audit/audit-export.ts` _(export is a function (buildAuditExport), no HTTP route yet)_
+- [x] T122a [US2] [P9-09] Add redistribution guard: audit exports, docs generation (T141) and responses never include source or dataset content whose `source_documents.license_review_status` or `reference_data_releases.license_review_status` is `pending` or `rejected` (FR-040), with tests, in `apps/api/src/audit/redistribution-guard.ts`
 
 **Checkpoint (acceptance)**: calculation explainable and reproducible with recorded versions.
 
