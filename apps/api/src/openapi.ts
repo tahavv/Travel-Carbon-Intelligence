@@ -17,22 +17,90 @@ const json = (name: string) => ({
 
 // Generated from the Zod contracts so docs cannot drift from validation. Only implemented
 // endpoints are listed; the full target API is designed in specs/001-travel-emissions-mvp/contracts.
-export function buildOpenApi() {
+const idParam = {
+  name: 'id',
+  in: 'path',
+  required: true,
+  schema: { type: 'string' },
+};
+const internalOp = (
+  operationId: string,
+  summary: string,
+  extra: Record<string, unknown> = {},
+) => ({
+  operationId,
+  summary,
+  security: [{ internalToken: [] }],
+  responses: {
+    '200': { description: 'OK' },
+    '401': { description: 'Internal credential required', ...json('Error') },
+  },
+  ...extra,
+});
+const freeBody = {
+  requestBody: {
+    content: { 'application/json': { schema: { type: 'object' } } },
+  },
+};
+// Loosely documented on purpose: the controllers validate; the reference only needs to reach them.
+const internalPaths = {
+  '/internal/sources': {
+    post: internalOp('registerSource', 'Register a source document', freeBody),
+  },
+  '/internal/extractions': {
+    post: internalOp('createExtraction', 'Start an extraction run', freeBody),
+  },
+  '/internal/extractions/{id}': {
+    get: internalOp('getExtraction', 'Get an extraction run', {
+      parameters: [idParam],
+    }),
+  },
+  '/internal/releases/{id}/submit-review': {
+    post: internalOp('submitReview', 'Submit a release for review', {
+      parameters: [idParam],
+    }),
+  },
+  '/internal/releases/{id}/decisions': {
+    post: internalOp('recordDecision', 'Record a review decision', {
+      parameters: [idParam],
+      ...freeBody,
+    }),
+  },
+  '/internal/releases/{id}/publish': {
+    post: internalOp('publishRelease', 'Publish an approved release', {
+      parameters: [idParam],
+    }),
+  },
+  '/internal/metrics': {
+    get: internalOp('metrics', 'Operational metrics'),
+  },
+  '/internal/providers/health': {
+    get: internalOp('providerHealth', 'External provider health'),
+  },
+};
+
+// `internal: true` (development only) also lists the /internal/* endpoints; the served production
+// document never does (specs/002-api-sandbox-auth).
+export function buildOpenApi(opts: { internal?: boolean } = {}) {
   const input = (s: z.ZodType) => z.toJSONSchema(s, { io: 'input' });
   const output = (s: z.ZodType) => z.toJSONSchema(s, { io: 'output' });
   return {
     openapi: '3.1.0',
     info: { title: 'Travel Emissions Intelligence API', version: '0.1.0' },
+    servers: [{ url: '/' }],
+    security: [{ apiKey: [] }],
     paths: {
       '/health': {
         get: {
           operationId: 'health',
+          security: [],
           responses: { '200': { description: 'Alive' } },
         },
       },
       '/ready': {
         get: {
           operationId: 'ready',
+          security: [],
           responses: {
             '200': { description: 'Required dependencies available' },
             '503': { description: 'Not ready', ...json('Error') },
@@ -151,8 +219,26 @@ export function buildOpenApi() {
           },
         },
       },
+      ...(opts.internal ? internalPaths : {}),
     },
     components: {
+      securitySchemes: {
+        apiKey: {
+          type: 'http',
+          scheme: 'bearer',
+          description: 'Customer API key',
+        },
+        ...(opts.internal
+          ? {
+              internalToken: {
+                type: 'apiKey',
+                in: 'header',
+                name: 'x-internal-token',
+                description: 'Internal token (INTERNAL_API_TOKEN)',
+              },
+            }
+          : {}),
+      },
       schemas: {
         Error: output(ErrorSchema),
         Airport: output(AirportSchema),

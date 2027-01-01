@@ -57,7 +57,10 @@ pnpm dev                  # API on http://localhost:3000 (PORT to change)
 - `GET /health`, `GET /ready` (ready needs the database and a loaded airport release)
 - `GET /v1/airports/search?q=`, `GET /v1/methodologies`
 - `GET /docs` (interactive reference) and `GET /openapi.json`, generated from the Zod contracts in
-  `packages/contracts`; disabled when `NODE_ENV=production`
+  `packages/contracts`. In development both list `/internal/*` too and prefill `DEV_API_KEY` /
+  `DEV_INTERNAL_TOKEN` from `.env`. In production they are off unless `API_DOCS=on`, then locked:
+  public endpoints only, same origin, nothing prefilled or stored; startup refuses `DEV_*`
+  ([specs/002-api-sandbox-auth](specs/002-api-sandbox-auth/quickstart.md))
 - `POST /v1/calculations` validates the envelope, then calculates each item independently (200 with per-item status; failed or unsupported items stay in the response).
   No calculation service exists until Phase 5 (T060); the API never returns a fake result.
 

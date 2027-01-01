@@ -1,0 +1,12 @@
+# check stages (2027-01-01); format uses --end-of-line auto because this Windows checkout is CRLF (core.autocrlf=true); repo files are LF in git
+All matched files use Prettier code style!
+
+Registry and manifests are valid.
+apps/api typecheck: Done
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  18 passed (18)
+packages/methodology-sdk test:  Test Files  1 passed (1)
+packages/methodology-sdk test:       Tests  10 passed (10)
+apps/api test:  Test Files  19 passed (19)
+apps/api test:       Tests  154 passed (154)
+apps/api build: Done

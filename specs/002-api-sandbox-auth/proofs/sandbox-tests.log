@@ -1,0 +1,12 @@
+ ✓ test/sandbox.spec.ts > US1: locked production reference > sc1/FR-002: reference and openapi.json list only public endpoints
+ ✓ test/sandbox.spec.ts > US1: locked production reference > sc2/edge: a request without a key, or to an internal path, is refused like any client
+ ✓ test/sandbox.spec.ts > US1: locked production reference > sc4/sc5/FR-004/005: locked page targets its own origin and keeps/prefills nothing
+ ✓ test/sandbox.spec.ts > US2: development reference > sc1/FR-006: prefills both credentials and persists typed ones
+ ✓ test/sandbox.spec.ts > US2: development reference > sc3/edge: unset or empty credentials => no prefill, reference still works
+ ✓ test/sandbox.spec.ts > US2: development reference > sc4/FR-007: lists internal endpoints alongside public ones, with the internal credential scheme
+ ✓ test/sandbox.spec.ts > US3: unsafe configuration and disabled reference > sc1/FR-008/009/SC-004: production refuses dev credential settings, naming them, never the value
+ ✓ test/sandbox.spec.ts > US3: unsafe configuration and disabled reference > sc2: reference disabled => /docs and /openapi.json are not found
+ ✓ test/sandbox.spec.ts > US1 with a database: reference calls are ordinary calls > sc3: valid key from the reference => same result and recorded, as outside it
+ ✓ test/sandbox.spec.ts > US1 with a database: reference calls are ordinary calls > edge: revoked key refused; rate limit gives the standard 429
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
