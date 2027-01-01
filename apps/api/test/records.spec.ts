@@ -81,6 +81,11 @@ describe.skipIf(!process.env.DATABASE_URL)(
     });
     afterAll(async () => {
       await app.close();
+      // the fake release must not become the "latest" airport release of the dev database
+      await pool.query(
+        'DELETE FROM reference_data_releases WHERE release = $1',
+        [refRelease],
+      );
       await pool.end(); // test rows stay: calculation_records is append-only by design
     });
 
