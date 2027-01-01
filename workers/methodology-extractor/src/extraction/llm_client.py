@@ -74,6 +74,7 @@ def _with_schema(user: str, schema: dict[str, Any]) -> str:
 
 class AnthropicClient:
     provider = "anthropic"
+    usage: dict[str, Any] | None = None  # tokens the provider reported for the last call, if it reports them
 
     def __init__(self, model: str, api_key: str, post: Post = _http_post, base_url: str | None = None) -> None:
         self.model, self._key, self._post = model, api_key, post
@@ -87,6 +88,8 @@ class AnthropicClient:
             "tools": [{"name": "submit", "description": "Submit the extraction", "input_schema": schema}],
             "tool_choice": {"type": "tool", "name": "submit"},
         })
+        u = res.get("usage") or {}
+        self.usage = {"input_tokens": u.get("input_tokens"), "output_tokens": u.get("output_tokens")}
         for b in res.get("content", []):
             if b.get("type") == "tool_use":
                 return dict(b["input"])
@@ -95,6 +98,7 @@ class AnthropicClient:
 
 class OpenAICompatibleClient:
     provider = "openai"
+    usage: dict[str, Any] | None = None
 
     def __init__(self, model: str, api_key: str, post: Post = _http_post, base_url: str | None = None) -> None:
         self.model, self._key, self._post = model, api_key, post
@@ -105,6 +109,8 @@ class OpenAICompatibleClient:
             "model": self.model, "temperature": 0, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": _with_schema(user, schema)}],
         })
+        u = res.get("usage") or {}
+        self.usage = {"input_tokens": u.get("prompt_tokens"), "output_tokens": u.get("completion_tokens")}
         try:
             return _parse_json(res["choices"][0]["message"]["content"])
         except (KeyError, IndexError, TypeError):
@@ -113,6 +119,7 @@ class OpenAICompatibleClient:
 
 class GeminiClient:
     provider = "gemini"
+    usage: dict[str, Any] | None = None
 
     def __init__(self, model: str, api_key: str, post: Post = _http_post, base_url: str | None = None) -> None:
         self.model, self._key, self._post = model, api_key, post
@@ -124,6 +131,8 @@ class GeminiClient:
             "contents": [{"role": "user", "parts": [{"text": _with_schema(user, schema)}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         })
+        u = res.get("usageMetadata") or {}
+        self.usage = {"input_tokens": u.get("promptTokenCount"), "output_tokens": u.get("candidatesTokenCount")}
         try:
             return _parse_json(res["candidates"][0]["content"]["parts"][0]["text"])
         except (KeyError, IndexError, TypeError):
@@ -153,6 +162,7 @@ class TracingClient:
         t0 = time.monotonic()
         try:
             out = self._inner.complete_json(system, user, schema)
+            self.usage = getattr(self._inner, "usage", None)
             res = {**meta, "seconds": round(time.monotonic() - t0, 2), "response": out}
             return out
         except Exception as e:
@@ -193,6 +203,7 @@ class ObjectTracingClient:
         t0 = time.monotonic()
         try:
             out = self._inner.complete_json(system, user, schema)
+            self.usage = getattr(self._inner, "usage", None)
             res: dict[str, Any] = {**meta, "seconds": round(time.monotonic() - t0, 2), "response": out}
             return out
         except Exception as e:

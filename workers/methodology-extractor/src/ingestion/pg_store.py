@@ -57,6 +57,10 @@ class PgStore:
             (run_id, stage),
         )
 
+    def stage_progress(self, run_id: str, stage: str, details: dict) -> None:
+        self.conn.execute("UPDATE extraction_run_stages SET details = %s::jsonb WHERE run_id = %s AND stage = %s",
+                          (json.dumps(details), run_id, stage))
+
     def stage_end(self, run_id: str, stage: str, status: str, details: dict) -> None:
         self.conn.execute(
             """INSERT INTO extraction_run_stages (run_id, stage, status, ended_at, details)
@@ -91,3 +95,20 @@ class PgStore:
                 (status, output_key, report_key, json.dumps(flags), error, m.get("provider"), m.get("name"),
                  m.get("prompt"), m.get("parser"), run_id),
             )
+
+
+class PgChunkCache:
+    """Completed chunk results, keyed by a hash of (source, prompt, model, chunk text): a retried or rerun
+    run with the same inputs re-uses them instead of calling the model again."""
+
+    def __init__(self, conn) -> None:
+        self.conn = conn
+
+    def get(self, key: str) -> dict | None:
+        row = self.conn.execute("SELECT result FROM extraction_chunk_results WHERE chunk_key = %s", (key,)).fetchone()
+        return row[0] if row else None
+
+    def put(self, key: str, run_id: str, idx: int, result: dict) -> None:
+        self.conn.execute(
+            """INSERT INTO extraction_chunk_results (chunk_key, run_id, chunk_index, result) VALUES (%s, %s, %s, %s::jsonb)
+               ON CONFLICT (chunk_key) DO NOTHING""", (key, run_id, idx, json.dumps(result)))

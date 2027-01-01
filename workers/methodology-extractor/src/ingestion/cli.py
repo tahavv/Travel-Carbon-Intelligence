@@ -8,6 +8,8 @@
       pipeline_settings.max_parallel_runs, report stages and logs for the admin console. Sleeps 2 s when idle.
   python -m ingestion.cli blocks <file>
       print the numbered text blocks the model would receive. No LLM, no key: shows exactly what the parser sees.
+  python -m ingestion.cli plan <file> [--topic kw1,kw2] [--model M] [--budget TOKENS] [--cross-check]
+      dry run: blocks kept/dropped by the relevance pre-filter (per sheet and rule), chunk count, estimated tokens.
   python -m ingestion.cli excerpt <xlsx> --sheet NAME --rows 20-36 --out small.xlsx
       copy a row range of one sheet into a small workbook (same row numbers, so citations stay valid).
 Needs LLM_PROVIDER, LLM_API_KEY, LLM_MODEL (see extraction/llm_client.py). LLM_CROSSCHECK_* enables a second model."""
@@ -53,7 +55,26 @@ def cmd_blocks(a) -> int:
 
     blocks = parse(Path(a.file))
     print(render_blocks(blocks))
-    print(f"\n{len(blocks)} blocks (limit 400 for extraction)", file=sys.stderr)
+    print(f"\n{len(blocks)} blocks (use `plan` to see what is kept and sent)", file=sys.stderr)
+    return 0
+
+
+def cmd_plan(a) -> int:
+    """Dry run: pre-filter, chunking and token estimate. No model, no key, nothing is sent anywhere."""
+    from ingestion.pipeline import describe_plan, parse_document
+    from ingestion.plan import CostGuardError, build_plan
+
+    blocks, info = parse_document(Path(a.file))
+    settings = {"topic_keywords": [k for k in (a.topic or "").split(",") if k.strip()],
+                **({"chunk_token_budget": a.budget} if a.budget else {})}
+    plan = build_plan(blocks, settings, a.model, cross_check=a.cross_check)
+    print(f"{a.file}: {info['blocks']} blocks parsed")
+    print("\n".join(describe_plan(plan)))
+    try:
+        plan.guard()
+        print("cost guard: ok")
+    except CostGuardError as e:
+        print(f"cost guard: WOULD FAIL - {e}")
     return 0
 
 
@@ -84,12 +105,14 @@ class _HttpPut:
 
 
 def _env_pipeline(conn):
+    from ingestion.pg_store import PgChunkCache
+
     endpoint, bucket = os.environ.get("S3_ENDPOINT", "http://localhost:8333"), os.environ.get("S3_BUCKET", "source-documents")
     storage = _HttpPut(endpoint, bucket)
     # A run's settings snapshot picks the model; the provider and key still come from the environment.
     primary = lambda s: client_from_env(model=s.get("model") or None)  # noqa: E731
     second = (lambda _s: client_from_env(prefix="LLM_CROSSCHECK")) if os.environ.get("LLM_CROSSCHECK_PROVIDER") else None
-    return storage, make_pipeline(conn, http_fetch(endpoint, bucket), primary, second, put=storage.put)
+    return storage, make_pipeline(conn, http_fetch(endpoint, bucket), primary, second, put=storage.put, cache=PgChunkCache(conn))
 
 
 def cmd_once(_a) -> int:
@@ -161,6 +184,11 @@ def main(argv=None) -> int:
     b = sub.add_parser("blocks")
     b.add_argument("file")
     b.set_defaults(fn=cmd_blocks)
+    pl = sub.add_parser("plan")
+    pl.add_argument("file"); pl.add_argument("--topic", help="comma-separated keywords (default: air travel)")
+    pl.add_argument("--model", default=os.environ.get("LLM_MODEL")); pl.add_argument("--budget", type=int)
+    pl.add_argument("--cross-check", action="store_true")
+    pl.set_defaults(fn=cmd_plan)
     x = sub.add_parser("excerpt")
     x.add_argument("file"); x.add_argument("--sheet", required=True); x.add_argument("--rows", required=True)
     x.add_argument("--out", required=True)

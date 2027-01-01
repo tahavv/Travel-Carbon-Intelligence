@@ -57,6 +57,15 @@ class StageReporter:
         if hasattr(self.store, "log"):
             self.store.log(self.run_id, stage, level, message)
 
+    def check_cancel(self) -> None:
+        if hasattr(self.store, "cancel_requested") and self.store.cancel_requested(self.run_id):
+            raise Cancelled()
+
+    def progress(self, stage: str, details: dict) -> None:
+        """Live details of the running stage (e.g. chunk i/N); the final details still replace them at stage end."""
+        if hasattr(self.store, "stage_progress"):
+            self.store.stage_progress(self.run_id, stage, details)
+
     @contextmanager
     def stage(self, name: str) -> Iterator[dict]:
         if hasattr(self.store, "cancel_requested") and self.store.cancel_requested(self.run_id):
