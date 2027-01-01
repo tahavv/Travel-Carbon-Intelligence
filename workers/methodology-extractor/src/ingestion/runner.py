@@ -19,7 +19,7 @@ class QueuedRun:
 class RunStore(Protocol):
     def claim_next(self) -> QueuedRun | None: ...
     def finish(self, run_id: str, status: str, output_key: str | None, report_key: str | None,
-               flags: list[dict], error: str | None) -> None: ...
+               flags: list[dict], error: str | None, model: dict | None = None) -> None: ...
 
 
 class ArtifactStorage(Protocol):
@@ -41,7 +41,10 @@ def run_once(store: RunStore, storage: ArtifactStorage, pipeline: Pipeline) -> b
         storage.put(out_key, json.dumps({"draft": draft.to_json_dict(), "package": package}, indent=2).encode())
         storage.put(rep_key, review_report(draft).encode())
         flags = [f.model_dump(exclude_none=True) for f in draft.validation_flags]
-        store.finish(run.id, "review", out_key, rep_key, flags, None if not has_blockers(draft) else "Blocking validation flags: see report")
+        r = draft.run
+        model = {"provider": r.model_provider, "name": r.model_name, "prompt": r.prompt_version, "parser": r.parser_version}
+        store.finish(run.id, "review", out_key, rep_key, flags,
+                     None if not has_blockers(draft) else "Blocking validation flags: see report", model)
     except Exception as e:  # noqa: BLE001 - the run must end in a recorded state
         store.finish(run.id, "failed", None, None, [], f"{type(e).__name__}: {e}"[:500])
     return True

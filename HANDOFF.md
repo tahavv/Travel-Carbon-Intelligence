@@ -325,6 +325,91 @@ curl localhost:8333/source-documents/extractions/<run id>/draft.json
 
 Run `once` again for each further queued run (`queue empty` when none). A run ends only in `review` or `failed`, never `approved`. Without `LLM_*` set, `once` exits with code 2 and a clear message and **leaves the run queued**. Note: one queued test run (DEFRA air excerpt, from this handoff session) is waiting in the dev database; the first `once` with a key will process it.
 
+### 8.2 Test the normal flow end to end (object storage, database, worker), and inspect everything
+
+This is the production path: a source already sitting in the Docker object storage is read by the worker, run through the whole pipeline, and the results land back in storage and in Postgres. It was run for real on this machine (with the stub model below): the run ended in `review` with 28 candidates and 0 validation flags.
+
+**Prerequisites:** `pnpm db:up`, `pnpm db:migrate`, API running (`pnpm dev`) with `INTERNAL_API_TOKEN` in `.env`, and a model: either real (`LLM_*`) or the stub.
+
+**Step 0, choose the model.**
+
+Real model: set `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL` (and optionally `LLM_CROSSCHECK_*`).
+
+Stub model (no key, no quota; **not a model**: it copies printed numbers from DEFRA-shaped rows, so it proves the plumbing, the gates and the inspection tools, never extraction quality):
+
+```bash
+node scripts/stub-llm-server.mjs 11500        # terminal A, leave running
+export LLM_PROVIDER=openai LLM_BASE_URL=http://localhost:11500/v1 LLM_MODEL=stub
+export LLM_CROSSCHECK_PROVIDER=openai LLM_CROSSCHECK_BASE_URL=http://localhost:11500/v1 LLM_CROSSCHECK_MODEL=stub2   # optional
+```
+
+**Step 1, switch on the LLM trace** (see 8.3): `export LLM_TRACE_DIR=./llm-trace`
+
+**Step 2, see which documents are in object storage.**
+
+```bash
+curl -s "localhost:8333/source-documents?list-type=2" | grep -o "<Key>[^<]*</Key>"      # every object (XML list)
+curl -s localhost:8333/source-documents/defra/2026/ghg-conversion-factors-2026-full-set.xlsx -o /tmp/full-set.xlsx   # download one
+```
+
+Today the bucket holds the DEFRA and ADEME originals (`defra/2026/...`, `ademe/v23.6/...`, `datahub/...`, `ourairports/...`), plus anything registered through the API under `<sha256>/<filename>`. The local storage has no login. SeaweedFS also has a web UI on its filer port only if you publish it; this compose file publishes only the S3 port 8333, so use the list above.
+
+The worker only processes sources that are **registered** in the database (`source_documents`, with a checksum that it re-verifies after download). Those bulk originals under `defra/`, `ademe/` are reference copies, not registered sources. To run one, register a file (this uploads it to `<sha256>/<filename>` and records it):
+
+```bash
+# DEFRA full set is too big for one run (400 block limit), so cut the air rows first (section 8.1 A):
+node scripts/register-source.mjs workers/methodology-extractor/defra-air-excerpt.xlsx --publisher "UK DESNZ/DEFRA" --title "DEFRA 2026 air excerpt" --type xlsx --queue
+```
+
+`--queue` creates an extraction run with status `queued`. Registering the same bytes again returns the same source ("already registered") and only queues another run.
+
+**Step 3, run the worker once** (needs `DATABASE_URL`, the model variables, and `PYTHONPATH=src`):
+
+```bash
+cd workers/methodology-extractor
+PYTHONPATH=src .venv/Scripts/python -m ingestion.cli once
+# "processed one run"  |  "queue empty"  |  "LLM error: ..." (exit 2, run stays queued)
+```
+
+What it does, in order: claim one queued run (`SKIP LOCKED`), read the source row, download the original from object storage, check its SHA-256 equals the recorded one, parse to blocks, call the model, validate (value must appear in the cited block, complete unit, ranges, conflicts), call the second model if configured, build the draft package, write `draft.json` and `report.md` back to storage, set the run to `review` or `failed`. It never sets `approved`.
+
+**Step 4, inspect the result.**
+
+| What                                        | How                                                                                                                                                                                                                                             |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Run status, model, prompt, flags            | `curl -H "x-internal-token: $INTERNAL_API_TOKEN" localhost:3000/internal/extractions/<run id>` (fields: `status`, `model_provider`, `model_name`, `prompt_version`, `parser_version`, `validation_flags`, `error_summary`, `output_object_key`) |
+| Same in SQL                                 | `docker compose exec postgres psql -U travel -d travel_emissions -c "select id,status,model_name,prompt_version,error_summary,completed_at from extraction_runs order by created_at desc limit 5;"`                                             |
+| Human report                                | `curl localhost:8333/source-documents/extractions/<run id>/report.md`                                                                                                                                                                           |
+| Draft package and candidates with citations | `curl localhost:8333/source-documents/extractions/<run id>/draft.json` (`draft.candidates[].evidence` = sheet/page, row, exact excerpt; `package.status` is always `draft`)                                                                     |
+| Registered sources                          | `docker compose exec postgres psql -U travel -d travel_emissions -c "select id,title,media_type,license_review_status,object_key from source_documents;"`                                                                                       |
+| Queue                                       | same `extraction_runs` table: `queued`, `running`, `review`, `failed`                                                                                                                                                                           |
+
+Blockers in the report must be resolved by a reviewer. A run with blockers still ends in `review` (so a human can read it) and carries "Blocking validation flags" in `error_summary`.
+
+**Step 5, repeat.** Queue again (register with `--queue`) and re-run `once`. A failed run is visible with its error in `error_summary`; fix the cause (model config, source) and queue a new run. Runs are never edited or retried in place.
+
+### 8.3 Inspect the LLM communications
+
+Every call to a model can be written to disk. Set `LLM_TRACE_DIR=<directory>` for any worker command (`extract` or `once`). Per call you get two files:
+
+```
+001-primary-request.json      system prompt, user prompt (all numbered blocks), JSON schema, provider, model, time
+001-primary-response.json     the parsed answer (or the error), seconds taken
+002-crosscheck-request.json   same for the second model, if LLM_CROSSCHECK_* is set
+002-crosscheck-response.json
+```
+
+```bash
+python -c "import json;d=json.load(open('llm-trace/001-primary-request.json'));print(d['system']);print(d['user'][:1500])"   # what the model was told and shown
+python -c "import json;d=json.load(open('llm-trace/001-primary-response.json'));print(d['seconds'],'s');print(json.dumps(d['response'],indent=1)[:1500])"   # what it answered
+```
+
+Read the request to check the model sees exactly the parser's blocks (same as `ingestion.cli blocks`), and the response to see what each candidate cites. Then compare with `draft.json`: a candidate that the validator blocked is in the response but flagged in the draft.
+
+Privacy and safety: the trace never contains headers or API keys (tested). It does contain the full document text sent to the model, so keep the folder out of Git (add it to `.gitignore`) and treat it like the source itself. The trace folder is off by default. The prompts themselves are versioned files: `workers/methodology-extractor/src/extraction/prompts/v1.md`, `v2.md` (`PROMPT_VERSION` in `extract.py`); the run row records which one was used.
+
+For live providers, the provider's own dashboard also shows the calls; the trace is the source of truth for what this code sent.
+
 ---
 
 ## 8b. Reset the database (and start clean)

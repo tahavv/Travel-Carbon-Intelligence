@@ -32,3 +32,6 @@ Thumbs.db
 .claude/settings.local.json
 dontTouch.md
 reference-data/airports/data/
+
+# LLM call traces contain source text
+llm-trace/

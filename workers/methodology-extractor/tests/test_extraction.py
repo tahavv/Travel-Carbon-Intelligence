@@ -121,7 +121,7 @@ class MemStore:
     def claim_next(self):
         return self.runs.pop(0) if self.runs else None
 
-    def finish(self, run_id, status, out, rep, flags, error):
+    def finish(self, run_id, status, out, rep, flags, error, model=None):
         self.done[run_id] = (status, out, rep, error)
 
 

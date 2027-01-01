@@ -14,6 +14,8 @@ import os
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Callable, Protocol
 
 Post = Callable[[str, dict[str, str], dict[str, Any]], dict[str, Any]]
@@ -132,6 +134,34 @@ PROVIDERS = {"anthropic": AnthropicClient, "openai": OpenAICompatibleClient, "ge
 DEFAULT_MODELS = {"anthropic": "claude-sonnet-5-5"}
 
 
+class TracingClient:
+    """Wraps a client and writes every model call to LLM_TRACE_DIR as NNN-request.json / NNN-response.json
+    (system prompt, user prompt, JSON schema, parsed answer or error, timing). Headers and API keys are never written."""
+
+    def __init__(self, inner: LlmClient, directory: str, label: str = "primary") -> None:
+        self._inner, self._dir, self._label = inner, Path(directory), label
+        self.provider, self.model = inner.provider, inner.model
+        self._dir.mkdir(parents=True, exist_ok=True)
+
+    def complete_json(self, system, user, schema):
+        n = len(list(self._dir.glob("*-request.json"))) + 1
+        stem = f"{n:03d}-{self._label}"
+        meta = {"label": self._label, "provider": self.provider, "model": self.model,
+                "time": datetime.now(timezone.utc).isoformat()}
+        (self._dir / f"{stem}-request.json").write_text(
+            json.dumps({**meta, "system": system, "user": user, "schema": schema}, indent=2, ensure_ascii=False), encoding="utf-8")
+        t0 = time.monotonic()
+        try:
+            out = self._inner.complete_json(system, user, schema)
+            res = {**meta, "seconds": round(time.monotonic() - t0, 2), "response": out}
+            return out
+        except Exception as e:
+            res = {**meta, "seconds": round(time.monotonic() - t0, 2), "error": str(e)}
+            raise
+        finally:
+            (self._dir / f"{stem}-response.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def client_from_env(env: dict[str, str] | None = None, prefix: str = "LLM", post: Post = _http_post) -> LlmClient:
     """Builds a client from LLM_PROVIDER / LLM_API_KEY / LLM_MODEL / LLM_BASE_URL.
     Use prefix="LLM_CROSSCHECK" for an independent second model."""
@@ -146,4 +176,6 @@ def client_from_env(env: dict[str, str] | None = None, prefix: str = "LLM", post
     model = e.get(f"{prefix}_MODEL", "").strip() or DEFAULT_MODELS.get(provider, "")
     if not model:
         raise LlmError(f"{prefix}_MODEL is required for provider {provider}")
-    return PROVIDERS[provider](model, key, post=post, base_url=base)
+    client = PROVIDERS[provider](model, key, post=post, base_url=base)
+    trace = e.get("LLM_TRACE_DIR", "").strip()
+    return TracingClient(client, trace, "primary" if prefix == "LLM" else prefix.removeprefix("LLM_").lower()) if trace else client

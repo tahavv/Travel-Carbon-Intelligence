@@ -148,6 +148,8 @@ def test_queue_to_review_through_postgres(tmp_path):
         row = conn.execute("SELECT status, output_object_key FROM extraction_runs WHERE id=%s", (rid,)).fetchone()
         assert did and row[0] == "review" and row[1] in stored
         assert json.loads(stored[row[1]])["package"]["status"] == "draft"
+        meta = conn.execute("SELECT model_provider, model_name, prompt_version FROM extraction_runs WHERE id=%s", (rid,)).fetchone()
+        assert meta == ("fake", "fake-1", "v2")  # the run row records which model and prompt produced it
     finally:
         conn.execute("DELETE FROM extraction_runs WHERE id=%s", (rid,))
         conn.execute("DELETE FROM source_documents WHERE id=%s AND title='llmflow-test'", (sid,))
@@ -203,3 +205,14 @@ def test_excerpt_and_blocks_commands_need_no_llm(tmp_path, capsys):
     assert main(["blocks", str(small)]) == 0
     out = capsys.readouterr().out
     assert "row 4" in out and "row 5" in out and "row 3" not in out and "row 6" not in out
+
+
+def test_trace_dir_records_prompt_and_answer_without_secrets(tmp_path):
+    post, _ = recorder({"choices": [{"message": {"content": json.dumps(CANDS)}}]})
+    env = {"LLM_PROVIDER": "openai", "LLM_API_KEY": "SECRET-KEY-123", "LLM_MODEL": "m", "LLM_TRACE_DIR": str(tmp_path)}
+    client = client_from_env(env, post=post)
+    assert client.complete_json("SYS", "USER TEXT", SCHEMA) == CANDS
+    req = json.loads((tmp_path / "001-primary-request.json").read_text())
+    res = json.loads((tmp_path / "001-primary-response.json").read_text())
+    assert req["system"] == "SYS" and "USER TEXT" in req["user"] and res["response"] == CANDS
+    assert "SECRET-KEY-123" not in (tmp_path / "001-primary-request.json").read_text() + (tmp_path / "001-primary-response.json").read_text()
