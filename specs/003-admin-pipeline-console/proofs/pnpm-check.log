@@ -1,0 +1,98 @@
+
+> travel-emissions-api@0.0.0 check C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68
+> pnpm format:check && pnpm lint && pnpm lint:registry && pnpm typecheck && pnpm test && pnpm build
+
+
+> travel-emissions-api@0.0.0 format:check C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> travel-emissions-api@0.0.0 lint C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68
+> eslint .
+
+
+> travel-emissions-api@0.0.0 lint:registry C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68
+> pnpm --filter @travel-emissions/methodology-sdk run lint:registry
+
+
+> @travel-emissions/methodology-sdk@0.0.0 lint:registry C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68\packages\methodology-sdk
+> tsx src/cli.ts check
+
+Registry and manifests are valid.
+
+> travel-emissions-api@0.0.0 typecheck C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68
+> pnpm -r --if-present run typecheck
+
+Scope: 4 of 5 workspace projects
+apps/admin typecheck$ tsc --noEmit
+packages/contracts typecheck$ tsc --noEmit
+packages/methodology-sdk typecheck$ tsc --noEmit
+packages/methodology-sdk typecheck: Done
+packages/contracts typecheck: Done
+apps/admin typecheck: Done
+apps/api typecheck$ tsc --noEmit
+apps/api typecheck: Done
+
+> travel-emissions-api@0.0.0 test C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68
+> pnpm -r --if-present run test
+
+Scope: 4 of 5 workspace projects
+apps/admin test$ vitest run
+packages/contracts test$ vitest run
+packages/methodology-sdk test$ vitest run
+packages/methodology-sdk test:  RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-23cd0db6-983b9c7eae9c3d68/packages/methodology-sdk
+packages/contracts test:  RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-23cd0db6-983b9c7eae9c3d68/packages/contracts
+apps/admin test:  RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-23cd0db6-983b9c7eae9c3d68/apps/admin
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  18 passed (18)
+packages/contracts test:    Start at  19:04:09
+packages/contracts test:    Duration  835ms (import 70%, transform 16%, tests 11%, worker 3%)
+packages/contracts test: Done
+packages/methodology-sdk test:  Test Files  1 passed (1)
+packages/methodology-sdk test:       Tests  10 passed (10)
+packages/methodology-sdk test:    Start at  19:04:09
+packages/methodology-sdk test:    Duration  1.31s (import 70%, tests 21%, transform 8%, worker 1%)
+packages/methodology-sdk test: Done
+apps/admin test:  Test Files  2 passed (2)
+apps/admin test:       Tests  7 passed (7)
+apps/admin test:    Start at  19:04:10
+apps/admin test:    Duration  3.76s (environment 69%, tests 14%, import 14%, transform 3%)
+apps/admin test: Done
+apps/api test$ vitest run
+apps/api test:  RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-23cd0db6-983b9c7eae9c3d68/apps/api
+apps/api test:  Test Files  24 passed (24)
+apps/api test:       Tests  196 passed (196)
+apps/api test:    Start at  19:04:15
+apps/api test:    Duration  39.34s (import 55%, tests 43%, transform 1%)
+apps/api test:     Isolate  24 workers spawned · ~202ms startup each (spawn + environment, per file)
+apps/api test:              at least ~4.64s faster with isolate: false — reuses workers across files instead of one per file
+apps/api test: Done
+
+> travel-emissions-api@0.0.0 build C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68
+> pnpm -r --if-present run build
+
+Scope: 4 of 5 workspace projects
+apps/admin build$ vite build
+apps/admin build: [36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+apps/admin build: transforming...
+apps/admin build: [32m✓[39m 54 modules transformed.
+apps/admin build: rendering chunks...
+apps/admin build: computing gzip size...
+apps/admin build: [2mdist/[22m[32mindex.html                 [39m[1m[2m  0.41 kB[22m[1m[22m[2m │ gzip:  0.27 kB[22m
+apps/admin build: [2mdist/[22m[35massets/index-C7WgT6O2.css  [39m[1m[2m  3.41 kB[22m[1m[22m[2m │ gzip:  1.29 kB[22m
+apps/admin build: [2mdist/[22m[36massets/index-bU-943Ug.js   [39m[1m[2m294.04 kB[22m[1m[22m[2m │ gzip: 91.88 kB[22m
+apps/admin build: [32m✓ built in 1.42s[39m
+apps/admin build: Done
+apps/api build$ tsup
+apps/api build: [34mCLI[39m Building entry: src/main.ts
+apps/api build: [34mCLI[39m Using tsconfig: tsconfig.json
+apps/api build: [34mCLI[39m tsup v9.0.0
+apps/api build: [34mCLI[39m Using tsup config: C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68\apps\api\tsup.config.ts
+apps/api build: [34mCLI[39m Target: es2022
+apps/api build: [34mESM[39m Build start
+apps/api build: [32mESM[39m [1mdist\main.js [22m[32m141.14 KB[39m
+apps/api build: [32mESM[39m ⚡️ Build success in 86ms
+apps/api build: Done
+exit=0

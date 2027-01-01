@@ -190,6 +190,25 @@ All need header `x-internal-token: $INTERNAL_API_TOKEN`. Never expose them publi
 
 The full human/AI approval procedure and checklist: `docs/review-procedure.md`. Git is the source of truth for releases; the database mirrors them via `registry:sync`.
 
+### 5.1 Admin pipeline console (spec 003)
+
+A web console for the same workflow: upload a source, start/cancel/retry/rerun a run, watch the 7 stages and live logs, see the model requests and responses (redacted), decide each value, publish a release, change settings. It calls the `/internal/*` endpoints above; every endpoint now accepts the internal token (scripts, delegated AI) **or** an admin session cookie.
+
+```bash
+# .env: ADMIN_CONSOLE=on  EXTRACTION_MODELS=a,b  EXTRACTION_PROMPT_VERSIONS=v1,v2   (allow-lists the console can offer)
+pnpm db:migrate                                   # migrations 1000000000010-11 (admin auth, stages, logs, decisions, settings)
+pnpm --filter @travel-emissions/api run admin -- create --email you@example.test --name "Your Name"   # password from stdin
+pnpm --filter @travel-emissions/admin build       # then pnpm dev: console at http://localhost:3000/admin
+cd workers/methodology-extractor && PYTHONPATH=src .venv/Scripts/python -m ingestion.cli loop          # polling worker
+```
+
+- Console dev server with hot reload: `pnpm --filter @travel-emissions/admin dev` (proxies `/internal` and `/admin/auth` to :3000).
+- Disable an admin: `... run admin -- disable --email ...` (sessions are revoked at once).
+- Every mutation writes `admin_audit_log` in the same transaction; read it at `GET /internal/audit` or on the console pages.
+- A value decision can only accept, reject or mark unknown: there is no replacement-value field. A release `approve` decision is refused (409) while the referenced run still has undecided values.
+- Known limitation (unchanged): `publish` trusts the caller's `ci_status`; the console shows it as an explicit "CI passed" attestation checkbox.
+- Evidence and decisions for this milestone: `specs/003-admin-pipeline-console/proofs/`.
+
 ---
 
 ## 6. How a new methodology gets in (the workflow)

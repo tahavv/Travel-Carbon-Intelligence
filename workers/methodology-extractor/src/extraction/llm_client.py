@@ -162,7 +162,50 @@ class TracingClient:
             (self._dir / f"{stem}-response.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def client_from_env(env: dict[str, str] | None = None, prefix: str = "LLM", post: Post = _http_post) -> LlmClient:
+class CallLog:
+    """Numbered record of the model calls of one run, shared by the primary and cross-check clients."""
+
+    def __init__(self) -> None:
+        self.calls: list[dict[str, Any]] = []
+
+    def next_n(self) -> int:
+        return len(self.calls) + 1
+
+
+class ObjectTracingClient:
+    """Like TracingClient but writes to object storage: extractions/<run>/llm/NNN-request.json and
+    NNN-response.json (same body format, never headers or keys). Each call is appended to `log.calls` as
+    { n, request_key, response_key, ms } for the Extract stage details."""
+
+    def __init__(self, inner: LlmClient, put: Callable[[str, bytes], None], run_id: str, log: CallLog,
+                 label: str = "primary") -> None:
+        self._inner, self._put, self._run, self.log, self._label = inner, put, run_id, log, label
+        self.provider, self.model = inner.provider, inner.model
+
+    def complete_json(self, system, user, schema):
+        n = self.log.next_n()
+        base = f"extractions/{self._run}/llm/{n:03d}"
+        meta = {"label": self._label, "provider": self.provider, "model": self.model,
+                "time": datetime.now(timezone.utc).isoformat()}
+        req_key, res_key = f"{base}-request.json", f"{base}-response.json"
+        self._put(req_key, json.dumps({**meta, "system": system, "user": user, "schema": schema}, indent=2,
+                                      ensure_ascii=False).encode())
+        t0 = time.monotonic()
+        try:
+            out = self._inner.complete_json(system, user, schema)
+            res: dict[str, Any] = {**meta, "seconds": round(time.monotonic() - t0, 2), "response": out}
+            return out
+        except Exception as e:
+            res = {**meta, "seconds": round(time.monotonic() - t0, 2), "error": str(e)}
+            raise
+        finally:
+            self._put(res_key, json.dumps(res, indent=2, ensure_ascii=False).encode())
+            self.log.calls.append({"n": n, "request_key": req_key, "response_key": res_key,
+                                   "ms": int((time.monotonic() - t0) * 1000)})
+
+
+def client_from_env(env: dict[str, str] | None = None, prefix: str = "LLM", post: Post = _http_post,
+                    model: str | None = None) -> LlmClient:
     """Builds a client from LLM_PROVIDER / LLM_API_KEY / LLM_MODEL / LLM_BASE_URL.
     Use prefix="LLM_CROSSCHECK" for an independent second model."""
     e = os.environ if env is None else env
@@ -173,7 +216,7 @@ def client_from_env(env: dict[str, str] | None = None, prefix: str = "LLM", post
     base = e.get(f"{prefix}_BASE_URL", "").strip() or None
     if not key and not (provider == "openai" and base):  # local OpenAI-compatible servers may need no key
         raise LlmError(f"{prefix}_API_KEY is not set")
-    model = e.get(f"{prefix}_MODEL", "").strip() or DEFAULT_MODELS.get(provider, "")
+    model = model or e.get(f"{prefix}_MODEL", "").strip() or DEFAULT_MODELS.get(provider, "")
     if not model:
         raise LlmError(f"{prefix}_MODEL is required for provider {provider}")
     client = PROVIDERS[provider](model, key, post=post, base_url=base)

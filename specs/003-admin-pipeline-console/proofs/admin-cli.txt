@@ -1,0 +1,10 @@
+# short password rejected
+> @travel-emissions/api@0.0.0 admin C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-23cd0db6-983b9c7eae9c3d68\apps\api
+> tsx src/admin/admin-cli.ts "create" "--email" "short@example.test" "--name" "S"
+Password must be at least 12 characters
+# ok
+
+admin cli-proof@example.test created
+# disable
+
+disabled 1 admin(s), sessions revoked

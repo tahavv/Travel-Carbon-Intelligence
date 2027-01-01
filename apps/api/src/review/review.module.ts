@@ -5,6 +5,10 @@ import { ExtractionsController } from './extractions.controller.js';
 import { HttpObjectStorage, OBJECT_STORAGE } from './object-storage.js';
 import { MetricsController } from './metrics.controller.js';
 import { ReleasesController } from './releases.controller.js';
+import { AuditController } from './audit.controller.js';
+import { RunsController } from './runs.controller.js';
+import { SettingsController } from './settings.controller.js';
+import { ValuesController } from './values.controller.js';
 import { PG_POOL } from './review.tokens.js';
 import { SourcesController } from './sources.controller.js';
 
@@ -14,6 +18,10 @@ import { SourcesController } from './sources.controller.js';
     ExtractionsController,
     ReleasesController,
     MetricsController,
+    RunsController,
+    ValuesController,
+    SettingsController,
+    AuditController,
   ],
   providers: [
     {

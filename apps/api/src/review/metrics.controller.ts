@@ -1,11 +1,11 @@
 import { Controller, Get, Header, Inject, UseGuards } from '@nestjs/common';
 import type pg from 'pg';
 import { metrics } from '../common/metrics.js';
-import { InternalAuthGuard } from './internal-auth.guard.js';
+import { InternalAccessGuard } from './internal-access.guard.js';
 import { PG_POOL } from './review.tokens.js';
 
 @Controller('internal/metrics')
-@UseGuards(InternalAuthGuard)
+@UseGuards(InternalAccessGuard)
 export class MetricsController {
   constructor(@Inject(PG_POOL) private readonly pool: pg.Pool) {}
 

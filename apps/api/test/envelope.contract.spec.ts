@@ -121,6 +121,10 @@ describe('generated OpenAPI', () => {
         '/v1/methodologies',
       ]),
     );
+    // Admin console routes (spec 003) never appear in the description; /internal is listed in dev only (spec 002, locked prod omits it).
+    expect(
+      Object.keys(doc.paths).filter((p) => p.startsWith('/admin')),
+    ).toEqual([]);
     expect(Object.keys(doc.components.schemas)).toEqual(
       expect.arrayContaining([
         'Error',

@@ -143,3 +143,18 @@ All Technical Context unknowns resolved below. Each entry: Decision / Rationale 
   stepper state mapping and decision conflict handling; one Playwright smoke (login → upload → run
   view) is optional and deferred unless flaky-free locally.
 - **Rationale**: Constitution VII and VIII gates (endpoint authorization and error paths tested).
+
+## Implementation decisions (finish pass)
+
+Decided directly from PRD + constitution (no user input).
+
+- **Migration numbers**: 1000000000010 (admin-auth) and 1000000000011 (pipeline-console), not 05/06 (002 owns 05–09). References to 05/06 in plan/tasks/contracts mean these.
+- **LLM body endpoint**: returns `{n, part, total_chars, offset, body, next_offset}`, paged by characters, redacted on read.
+- **Submit-for-review** is audited as `release.decide` with `details.step='submit_for_review'`.
+- **Login limiter** counts every attempt (10 per 15 min), not only failures.
+- **Rerun** merges parent settings with overrides; allowed from any non-queued/running status.
+- **Internal rate limit default** raised 60→600/min: console polling exceeded 60.
+- **Large JSON body** parser applies only to `POST /internal/sources`; all else keeps 100kb.
+- **Draft stage** = storing artifacts. Release `approve` is 409 while undecided values exist; a run with no draft has none, so it passes.
+- **Old guard**: `review/internal-auth.guard.ts` is unreferenced but could not be deleted (tool safety block). Delete in follow-up.
+- **SC-004** proven with a synthetic 50-value draft decided via API; no real LLM used (stub server).

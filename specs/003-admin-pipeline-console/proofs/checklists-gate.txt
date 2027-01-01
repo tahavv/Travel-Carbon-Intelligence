@@ -1,0 +1,1 @@
+specs/003-admin-pipeline-console/checklists/requirements.md: done=16 open=0

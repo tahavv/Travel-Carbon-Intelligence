@@ -134,7 +134,7 @@ def test_runner_ends_in_review_or_failed_never_approved():
     d = validate(extract(BLOCKS, SRC, Fake([cand()])))
     store, st = MemStore([QueuedRun("r1", "s"), QueuedRun("r2", "s")]), MemStorage()
 
-    def pipeline(run):
+    def pipeline(run, rep=None):
         if run.id == "r2":
             raise RuntimeError("boom")
         return d, build_package(d, SRC, "demo", "1")
