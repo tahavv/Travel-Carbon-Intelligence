@@ -84,7 +84,9 @@ def test_successful_run_writes_all_stages_in_order_with_details(xlsx):
     assert run_once(store, puts, pipeline_for(xlsx, Fake(), puts))
     assert store.order == STAGE_ORDER
     assert {s: store.stages[("r1", s)][0] for s in STAGE_ORDER} == {s: "succeeded" for s in STAGE_ORDER}
-    assert store.stages[("r1", "parse")][1] == {"blocks": 1, "ocr_pages": 0, "unread_pages": []}
+    parse = store.stages[("r1", "parse")][1]
+    assert {k: parse[k] for k in ("blocks", "ocr_pages", "unread_pages")} == {"blocks": 1, "ocr_pages": 0, "unread_pages": []}
+    assert parse["prefilter"]["kept"] == 1 and parse["chunks"] == 1 and parse["estimated_tokens"] > 0
     ex = store.stages[("r1", "extract")][1]
     assert (ex["model_provider"], ex["model_name"], ex["prompt_version"]) == ("fake", "fake-1", "v1")
     assert store.stages[("r1", "validate")][1] == {"flags": []}

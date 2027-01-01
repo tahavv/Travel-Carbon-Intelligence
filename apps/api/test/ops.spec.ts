@@ -34,7 +34,7 @@ describe('upload validation', () => {
     ['pdf', b64('not a pdf')],
     ['xlsx', b64('PK plain')],
     ['csv', b64(Buffer.from([0x61, 0, 0x62]))],
-    ['csv', b64(Buffer.from([0xff, 0xfe, 0xfd]))],
+    ['csv', b64(Buffer.from([0x01, 0x02, 0x03]))],
     ['csv', ''],
     ['csv', '***not base64***'],
   ] as const)('rejects %s with bad content', (type, content) => {

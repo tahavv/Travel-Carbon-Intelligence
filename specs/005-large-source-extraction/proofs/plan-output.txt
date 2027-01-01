@@ -1,0 +1,46 @@
+$ python -m ingestion.cli plan sources/files/ademe/changelog-v23-5-to-v23-6.xlsx
+sources/files/ademe/changelog-v23-5-to-v23-6.xlsx: 1514 blocks parsed
+pre-filter 'air-travel': kept 306 of 1514 blocks, dropped 1208
+  FE_Transport: kept 306, dropped 1093
+  FE_PRG: kept 0, dropped 105
+  FE_Mix_Elec: kept 0, dropped 6
+  Suivi des MAJ: kept 0, dropped 4
+rules: dropped:no-topic-match=740, dropped:excluded:marchandises=306, kept:keyword:avion=306, dropped:excluded:cargo=162
+plan: 7 chunk(s) of <= 12,000 tokens, ~79,316 estimated input tokens over 7 call(s)
+cost guard: ok
+
+$ python -m ingestion.cli plan sources/files/ademe/Base_Carbone_V23.6.csv
+sources/files/ademe/Base_Carbone_V23.6.csv: 18617 blocks parsed
+pre-filter 'air-travel': kept 759 of 18617 blocks, dropped 17858
+  Base_Carbone_V23.6.csv: kept 759, dropped 17858
+rules: dropped:no-topic-match=17248, kept:keyword:avion=455, dropped:excluded:marchandises=448, kept:keyword:aerien=214, dropped:excluded:cargo=162, kept:keyword:aviation=90
+plan: 15 chunk(s) of <= 12,000 tokens, ~168,307 estimated input tokens over 15 call(s)
+cost guard: ok
+
+$ python -m ingestion.cli plan sources/files/defra-2026/full-set.xlsx
+sources/files/defra-2026/full-set.xlsx: 3195 blocks parsed
+pre-filter 'air-travel': kept 301 of 3195 blocks, dropped 2894
+  Haul definition: kept 212, dropped 7
+  Refrigerant & other: kept 0, dropped 204
+  Freighting goods: kept 5, dropped 198
+  WTT- delivery vehs & freight: kept 1, dropped 198
+  Fuels: kept 5, dropped 147
+  WTT- fuels: kept 2, dropped 137
+  Managed assets- vehicles: kept 2, dropped 137
+  Business travel- land: kept 2, dropped 120
+  WTT- pass vehs & travel- land: kept 2, dropped 119
+  Delivery vehicles: kept 2, dropped 118
+  SECR kWh pass & delivery vehs: kept 1, dropped 119
+  Passenger vehicles: kept 2, dropped 114
+  UK electricity for EVs: kept 0, dropped 115
+  UK electricity T&D for EVs: kept 0, dropped 112
+  Index: kept 3, dropped 93
+  ... 25 more sheet(s)/page(s)
+rules: dropped:no-topic-match=2881, kept:keyword:haul=225, kept:keyword:aviation=23, kept:unit+air-term:passenger.km=22, kept:topic-sheet-numeric=14, kept:keyword:radiative forcing=7, dropped:excluded:freight=7, kept:keyword:flights=5, kept:keyword:flight=5, dropped:excluded:tonne.km=4, dropped:excluded:freighting=1, dropped:excluded:tkm=1
+plan: 1 chunk(s) of <= 12,000 tokens, ~10,115 estimated input tokens over 1 call(s)
+cost guard: ok
+
+$ python -m ingestion.cli plan <changelog> --cross-check --budget 4000
+rules: dropped:no-topic-match=740, dropped:excluded:marchandises=306, kept:keyword:avion=306, dropped:excluded:cargo=162
+plan: 28 chunk(s) of <= 4,000 tokens, ~214,688 estimated input tokens over 56 call(s)
+cost guard: ok

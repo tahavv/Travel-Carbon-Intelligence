@@ -1,0 +1,46 @@
+upload full-set.xlsx (2109334 bytes): HTTP 200, id c6b952d7-4daf-4e9f-b959-bbf34b46befc, created true
+start: HTTP 202, run 54f0eca1-6e56-4200-a8b9-1c587e0b2417, status queued
+19:06:39 status=queued extract=waiting chunk=-
+19:06:40 status=running extract=waiting chunk=-
+19:06:42 status=review extract=succeeded chunk=1/1 (reused 0)
+
+--- stages
+upload: succeeded {"checksum":"b5c4f2f86cdc74707337b2fb013b44ded189a1b528f5e29ea99856ba65ae0205","media_type":"xlsx"}
+parse: succeeded {"blocks":3195,"chunks":1,"limits":{"max_chunks":40,"max_estimated_tokens":600000},"ocr_pages":0,"prefilter":{"kept":301,"topic":"air-travel","total":3195,"by_rule":{"kept:keyword:haul":225,"kept:keyword:flight":5,"dropped:excluded:tkm":1,"kept:keyword:flights":5,"kept:keyword:aviation":23,"dropped:no-topic-match":2881,"dropped:excluded:freight":7,"kept:topic-sheet-numeric":14,"dropped:excluded:tonne.km":4,"dropped:excluded:freighting":1,"kept:keyword:radiative forcing":7,"kept:unit+air-term:passenger.km":22},"dropped":2894,"by_sheet":"40 sheets (see log)"},"unread_pages":[],"estimated_calls":1,"estimated_tokens":10018,"chunk_token_budget":12000}
+extract: succeeded {"chunks":{"done":1,"total":1,"reused":0},"model_name":"stub-model","actual_tokens":{"input_tokens":8142,"output_tokens":3075},"model_provider":"openai","prompt_version":"v1","raw_candidates":42,"estimated_tokens":10018}
+validate: succeeded {}
+draft: succeeded {"candidates":42,"output_key":"extractions/54f0eca1-6e56-4200-a8b9-1c587e0b2417/draft.json","report_key":"extractions/54f0eca1-6e56-4200-a8b9-1c587e0b2417/report.md"}
+review: running {"total":42,"decided":0,"accepted":0,"rejected":0,"unknown":0}
+publish: waiting {}
+
+--- error_summary: Blocking validation flags: see report
+
+--- stage log
+[parse] info: parsed 3195 blocks, 0 OCR page(s)
+[parse] info: pre-filter 'air-travel': kept 301 of 3195 blocks, dropped 2894
+[parse] info:   Haul definition: kept 212, dropped 7
+[parse] info:   Refrigerant & other: kept 0, dropped 204
+[parse] info:   Freighting goods: kept 5, dropped 198
+[parse] info:   WTT- delivery vehs & freight: kept 1, dropped 198
+[parse] info:   Fuels: kept 5, dropped 147
+[parse] info:   WTT- fuels: kept 2, dropped 137
+[parse] info:   Managed assets- vehicles: kept 2, dropped 137
+[parse] info:   Business travel- land: kept 2, dropped 120
+[parse] info:   WTT- pass vehs & travel- land: kept 2, dropped 119
+[parse] info:   Delivery vehicles: kept 2, dropped 118
+[parse] info:   SECR kWh pass & delivery vehs: kept 1, dropped 119
+[parse] info:   Passenger vehicles: kept 2, dropped 114
+[parse] info:   UK electricity for EVs: kept 0, dropped 115
+[parse] info:   UK electricity T&D for EVs: kept 0, dropped 112
+[parse] info:   Index: kept 3, dropped 93
+[parse] info:   ... 25 more sheet(s)/page(s)
+[parse] info: rules: dropped:no-topic-match=2881, kept:keyword:haul=225, kept:keyword:aviation=23, kept:unit+air-term:passenger.km=22, kept:topic-sheet-numeric=14, kept:keyword:radiative forcing=7, dropped:excluded:freight=7, kept:keyword:flights=5, kept:keyword:flight=5, dropped:excluded:tonne.km=4, dropped:excluded:freighting=1, dropped:excluded:tkm=1
+[parse] info: plan: 1 chunk(s) of <= 12,000 tokens, ~10,018 estimated input tokens over 1 call(s)
+[extract] info: calling openai/stub-model, prompt v1, 1 chunk(s)
+[extract] info: chunk 1/1: 301 rows, ~10,018 tokens (Index)
+[extract] info: chunk 1/1: 42 candidate(s)
+[extract] info: 42 candidate(s) after merging 1 chunk(s) (0 duplicate(s) collapsed)
+[validate] warning: 14 flag(s), 14 blocker(s)
+[draft] info: draft stored: 42 candidates
+
+RUN_ID=54f0eca1-6e56-4200-a8b9-1c587e0b2417

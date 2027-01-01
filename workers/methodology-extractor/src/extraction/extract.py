@@ -58,8 +58,9 @@ MODEL_SCHEMA: dict[str, Any] = {
 }
 
 
-def render_blocks(blocks: list[Block]) -> str:
-    return "\n".join(f"[{i}] {b.text}" for i, b in enumerate(blocks))
+def render_blocks(blocks: list[Block], indices: list[int] | None = None) -> str:
+    """Numbered lines. With `indices` only those blocks, still numbered by their global position."""
+    return "\n".join(f"[{i}] {blocks[i].text}" for i in (range(len(blocks)) if indices is None else indices))
 
 
 def _number_in(value: float, text: str) -> bool:
@@ -77,16 +78,18 @@ def _number_in(value: float, text: str) -> bool:
 
 def extract(
     blocks: list[Block], source: SourceFile, client: LlmClient, run_id: str | None = None,
-    prompt_version: str | None = None,
+    prompt_version: str | None = None, indices: list[int] | None = None,
 ) -> ExtractionDraft:
+    """`indices`: the chunk of blocks shown to the model (global ids). A cited id outside the chunk is refused."""
     version, prompt = load_prompt(prompt_version)
-    out = client.complete_json(prompt, render_blocks(blocks), MODEL_SCHEMA)
+    shown = set(range(len(blocks)) if indices is None else indices)
+    out = client.complete_json(prompt, render_blocks(blocks, indices), MODEL_SCHEMA)
     candidates: list[Candidate] = []
     flags: list[ValidationFlag] = []
     for n, raw in enumerate(out.get("candidates", []), 1):
         cid = f"c{n}"
         ids = raw.get("evidence_block_ids") or []
-        bad = [i for i in ids if not isinstance(i, int) or not 0 <= i < len(blocks)]
+        bad = [i for i in ids if not isinstance(i, int) or i not in shown]
         if not ids or bad:
             flags.append(ValidationFlag(candidate_id=cid, code="MISSING_EVIDENCE", severity="blocker",
                                         message=f"Unknown or missing evidence block ids: {ids}"))

@@ -31,6 +31,9 @@ export function StageStepper({
             <span className="name">{s.stage}</span>
             <span className="meta">
               {LABEL[s.status]} {fmtMs(s.duration_ms)}
+              {s.stage === 'extract' && s.details.chunks
+                ? ` · chunk ${s.details.chunks.done}/${s.details.chunks.total}`
+                : ''}
             </span>
           </button>
         </li>

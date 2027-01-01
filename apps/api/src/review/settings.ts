@@ -18,7 +18,16 @@ export interface RunSettings {
   model: string | null;
   prompt_version: string | null;
   ocr_enabled: boolean;
+  // Optional per-run extraction limits for the worker (spec 005); absent = worker defaults.
+  topic_keywords?: string[];
+  max_chunks?: number;
+  max_estimated_tokens?: number;
 }
+export const RUN_EXTRAS = [
+  'topic_keywords',
+  'max_chunks',
+  'max_estimated_tokens',
+] as const;
 export const MAX_PARALLEL = { min: 1, max: 16 };
 
 const list = (v: string | undefined) =>
@@ -84,6 +93,11 @@ export function validateSettings(
   return out as Partial<SettingValues>;
 }
 
+const pickExtras = (s: Partial<RunSettings>) =>
+  Object.fromEntries(
+    RUN_EXTRAS.filter((k) => s[k] !== undefined).map((k) => [k, s[k]]),
+  );
+
 // The settings a run will use, frozen at creation: defaults overlaid with validated overrides.
 export async function runSnapshot(
   q: Pick<pg.Pool, 'query'>,
@@ -101,6 +115,7 @@ export async function runSnapshot(
     model: o.default_model ?? d.default_model,
     prompt_version: o.default_prompt_version ?? d.default_prompt_version,
     ocr_enabled: o.ocr_enabled ?? d.ocr_enabled,
+    ...pickExtras(overrides),
   };
 }
 
@@ -120,5 +135,7 @@ export function mergeSnapshot(
     model: o.default_model ?? base.model,
     prompt_version: o.default_prompt_version ?? base.prompt_version,
     ocr_enabled: o.ocr_enabled ?? base.ocr_enabled,
+    ...pickExtras(base),
+    ...pickExtras(overrides),
   };
 }

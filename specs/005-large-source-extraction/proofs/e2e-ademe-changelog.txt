@@ -1,0 +1,47 @@
+upload changelog-v23-5-to-v23-6.xlsx (2987295 bytes): HTTP 200, id cf0fcef7-e809-4edb-b73d-1582427dc372, created false
+start: HTTP 202, run be5f3f19-94e5-4ea7-bf8a-a888d74faa59, status queued
+19:08:47 status=queued extract=waiting chunk=-
+19:08:48 status=running extract=waiting chunk=-
+19:09:01 status=running extract=running chunk=5/7 (reused 0)
+19:09:02 status=review extract=succeeded chunk=7/7 (reused 0)
+
+--- stages
+upload: succeeded {"checksum":"3536de6eb5e8fb679b809626ae679026ed6d52579b2a162c27e4d8a72bb4e04a","media_type":"xlsx"}
+parse: succeeded {"blocks":1514,"chunks":7,"limits":{"max_chunks":40,"max_estimated_tokens":600000},"ocr_pages":0,"prefilter":{"kept":306,"topic":"air-travel","total":1514,"by_rule":{"kept:keyword:avion":306,"dropped:excluded:cargo":162,"dropped:no-topic-match":740,"dropped:excluded:marchandises":306},"dropped":1208,"by_sheet":"4 sheets (see log)"},"unread_pages":[],"estimated_calls":7,"estimated_tokens":78604,"chunk_token_budget":12000}
+extract: succeeded {"chunks":{"done":7,"total":7,"reused":0},"model_name":"stub-model","actual_tokens":{"input_tokens":66613,"output_tokens":14069},"model_provider":"openai","prompt_version":"v1","raw_candidates":156,"estimated_tokens":78604}
+validate: succeeded {}
+draft: succeeded {"candidates":153,"output_key":"extractions/be5f3f19-94e5-4ea7-bf8a-a888d74faa59/draft.json","report_key":"extractions/be5f3f19-94e5-4ea7-bf8a-a888d74faa59/report.md"}
+review: running {"total":153,"decided":0,"accepted":0,"rejected":0,"unknown":0}
+publish: waiting {}
+
+--- error_summary: Blocking validation flags: see report
+
+--- stage log
+[parse] info: parsed 1514 blocks, 0 OCR page(s)
+[parse] info: pre-filter 'air-travel': kept 306 of 1514 blocks, dropped 1208
+[parse] info:   FE_Transport: kept 306, dropped 1093
+[parse] info:   FE_PRG: kept 0, dropped 105
+[parse] info:   FE_Mix_Elec: kept 0, dropped 6
+[parse] info:   Suivi des MAJ: kept 0, dropped 4
+[parse] info: rules: dropped:no-topic-match=740, dropped:excluded:marchandises=306, kept:keyword:avion=306, dropped:excluded:cargo=162
+[parse] info: plan: 7 chunk(s) of <= 12,000 tokens, ~78,604 estimated input tokens over 7 call(s)
+[extract] info: calling openai/stub-model, prompt v1, 7 chunk(s)
+[extract] info: chunk 1/7: 47 rows, ~11,835 tokens (FE_Transport)
+[extract] info: chunk 1/7: 27 candidate(s)
+[extract] info: chunk 2/7: 47 rows, ~11,807 tokens (FE_Transport)
+[extract] info: chunk 2/7: 27 candidate(s)
+[extract] info: chunk 3/7: 47 rows, ~11,962 tokens (FE_Transport)
+[extract] info: chunk 3/7: 18 candidate(s)
+[extract] info: chunk 4/7: 47 rows, ~11,840 tokens (FE_Transport)
+[extract] info: chunk 4/7: 23 candidate(s)
+[extract] info: chunk 5/7: 48 rows, ~11,941 tokens (FE_Transport)
+[extract] info: chunk 5/7: 30 candidate(s)
+[extract] info: chunk 6/7: 48 rows, ~11,840 tokens (FE_Transport)
+[extract] info: chunk 6/7: 30 candidate(s)
+[extract] info: chunk 7/7: 28 rows, ~7,379 tokens (FE_Transport)
+[extract] info: chunk 7/7: 1 candidate(s)
+[extract] info: 153 candidate(s) after merging 7 chunk(s) (3 duplicate(s) collapsed)
+[validate] warning: 34 flag(s), 34 blocker(s)
+[draft] info: draft stored: 153 candidates
+
+RUN_ID=be5f3f19-94e5-4ea7-bf8a-a888d74faa59
