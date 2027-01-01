@@ -155,6 +155,14 @@ curl -H "Authorization: Bearer $KEY" localhost:3000/v1/calculations/<calculation
 
 Interactive docs: `http://localhost:3000/docs` (disabled when `NODE_ENV=production`), raw spec `/openapi.json`.
 
+### 4.4b Compare methodologies on one route
+
+```bash
+API_KEY=tci_... node scripts/compare.mjs CDG JFK 1        # add --json for machine output; API_URL to change host
+```
+
+One API call, one row per variant (DEFRA cabin classes, ADEME seat bands), with kg, kg per passenger, distance and boundary. Combinations a methodology cannot do are shown as `unsupported` with the reason (for example ADEME has no small-aircraft factor above 5000 km). Differences are expected: the methodologies use different boundaries, so read the table as a range, never a sum.
+
 ### 4.5 API behaviour to know
 
 - A valid envelope always returns **200**. Each item has its own `status`: `success`, `unsupported`, `unavailable`, `failed`. An invalid item fails only itself (`INVALID_INPUT`); a malformed envelope is a 400.
