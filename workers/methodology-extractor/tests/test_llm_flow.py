@@ -188,3 +188,18 @@ def test_http_post_retries_transient_errors_but_not_client_errors(monkeypatch):
     with pytest.raises(LlmError, match="HTTP 400"):
         m._http_post("http://x", {}, {}, timeout=5)
     assert len(calls) == 1
+
+
+def test_excerpt_and_blocks_commands_need_no_llm(tmp_path, capsys):
+    f = tmp_path / "big.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Air"
+    for r in range(1, 11):
+        ws.cell(row=r, column=1, value=f"row {r}")
+    wb.save(f)
+    small = tmp_path / "small.xlsx"
+    assert main(["excerpt", str(f), "--sheet", "Air", "--rows", "4-5", "--out", str(small)]) == 0
+    assert main(["blocks", str(small)]) == 0
+    out = capsys.readouterr().out
+    assert "row 4" in out and "row 5" in out and "row 3" not in out and "row 6" not in out

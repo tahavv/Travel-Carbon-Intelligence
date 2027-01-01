@@ -3,6 +3,10 @@
       parse -> extract -> validate -> draft package + report, from a local file (no database).
   python -m ingestion.cli once
       claim one queued run from Postgres, fetch the original from object storage, run the pipeline, store artifacts.
+  python -m ingestion.cli blocks <file>
+      print the numbered text blocks the model would receive. No LLM, no key: shows exactly what the parser sees.
+  python -m ingestion.cli excerpt <xlsx> --sheet NAME --rows 20-36 --out small.xlsx
+      copy a row range of one sheet into a small workbook (same row numbers, so citations stay valid).
 Needs LLM_PROVIDER, LLM_API_KEY, LLM_MODEL (see extraction/llm_client.py). LLM_CROSSCHECK_* enables a second model."""
 from __future__ import annotations
 
@@ -37,6 +41,33 @@ def cmd_extract(a) -> int:
     return 0
 
 
+def cmd_blocks(a) -> int:
+    from extraction.extract import render_blocks
+    from ingestion.pipeline import parse
+
+    blocks = parse(Path(a.file))
+    print(render_blocks(blocks))
+    print(f"\n{len(blocks)} blocks (limit 400 for extraction)", file=sys.stderr)
+    return 0
+
+
+def cmd_excerpt(a) -> int:
+    import openpyxl
+
+    first, last = (int(x) for x in a.rows.split("-"))
+    ws = openpyxl.load_workbook(a.file, read_only=True, data_only=True)[a.sheet]
+    out = openpyxl.Workbook()
+    dst = out.active
+    dst.title = a.sheet
+    for r, row in enumerate(ws.iter_rows(min_row=first, max_row=last, values_only=True), start=first):
+        for c, v in enumerate(row, start=1):
+            if v is not None:
+                dst.cell(row=r, column=c, value=v)
+    out.save(a.out)
+    print(f"rows {first}-{last} of '{a.sheet}' -> {a.out}")
+    return 0
+
+
 class _HttpPut:
     def __init__(self, endpoint: str, bucket: str) -> None:
         self.endpoint, self.bucket = endpoint, bucket
@@ -67,6 +98,13 @@ def main(argv=None) -> int:
     e.add_argument("file"); e.add_argument("--source-id", required=True); e.add_argument("--publisher", required=True)
     e.add_argument("--title", required=True); e.add_argument("--out", default="out")
     e.set_defaults(fn=cmd_extract)
+    b = sub.add_parser("blocks")
+    b.add_argument("file")
+    b.set_defaults(fn=cmd_blocks)
+    x = sub.add_parser("excerpt")
+    x.add_argument("file"); x.add_argument("--sheet", required=True); x.add_argument("--rows", required=True)
+    x.add_argument("--out", required=True)
+    x.set_defaults(fn=cmd_excerpt)
     sub.add_parser("once").set_defaults(fn=cmd_once)
     a = p.parse_args(argv)
     try:

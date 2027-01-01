@@ -280,6 +280,88 @@ Limits: sources over 400 blocks are refused (no segmentation stage yet). The cro
 
 ---
 
+### 8.1 See what the worker does, step by step
+
+**A. Without any LLM key (parser only).** Shows exactly the text the model would receive:
+
+```bash
+cd workers/methodology-extractor
+export PYTHONPATH=src                      # PowerShell: $env:PYTHONPATH="src"
+# full-set.xlsx has far more than 400 blocks and is refused, so cut the DEFRA air rows (same row numbers, citations stay valid):
+.venv/Scripts/python -m ingestion.cli excerpt ../../sources/files/defra-2026/full-set.xlsx --sheet "Business travel- air" --rows 20-36 --out defra-air-excerpt.xlsx
+.venv/Scripts/python -m ingestion.cli blocks defra-air-excerpt.xlsx
+```
+
+Output is `[0] ...`, `[1] ...` lines, one per spreadsheet row (PDF: one per text/table block). Every candidate the model proposes must cite these block numbers, and its value must literally appear in the cited block.
+
+**B. Full flow with a mocked model (no key, no network).**
+
+```bash
+.venv/Scripts/python -m pytest tests/test_llm_flow.py -v -s
+```
+
+It runs file, parse, extract, validate, cross-check, draft package, CLI and (with `DATABASE_URL`) the Postgres queue, using a scripted fake model. It proves the plumbing and the gates, not real model accuracy.
+
+**C. Real model, from a local file (no database).** Needs the LLM settings from section 8:
+
+```bash
+.venv/Scripts/python -m ingestion.cli extract defra-air-excerpt.xlsx --source-id defra-2026-full-set --publisher "UK DESNZ/DEFRA" --title "DEFRA 2026 air excerpt" --out out
+```
+
+Look at `out/report.md` (human review report: candidates, validation flags, blockers) and `out/draft.json` (draft package, always `status: draft`). The last line printed is `provider/model: N candidates, M blockers`. Blockers (missing unit, value not found in the cited block, conflicts, cross-check disagreement) must be resolved by a reviewer before anything is approved.
+
+**D. Real model, through the queue (what production would do).** Terminal 1: API running (`pnpm dev`, `INTERNAL_API_TOKEN` set in `.env`). Terminal 2:
+
+```bash
+# 1. register the file and queue a run (reads INTERNAL_API_TOKEN from .env)
+node scripts/register-source.mjs workers/methodology-extractor/defra-air-excerpt.xlsx --publisher "UK DESNZ/DEFRA" --title "DEFRA 2026 air excerpt" --type xlsx --queue
+# 2. the worker takes ONE queued run, fetches the original from object storage, runs the pipeline
+cd workers/methodology-extractor && PYTHONPATH=src .venv/Scripts/python -m ingestion.cli once     # needs DATABASE_URL + LLM_* env
+# 3. see the result (status goes queued -> running -> review or failed)
+curl -H "x-internal-token: $INTERNAL_API_TOKEN" localhost:3000/internal/extractions/<run id>
+curl localhost:8333/source-documents/extractions/<run id>/report.md     # artifacts in local object storage (no auth locally)
+curl localhost:8333/source-documents/extractions/<run id>/draft.json
+```
+
+Run `once` again for each further queued run (`queue empty` when none). A run ends only in `review` or `failed`, never `approved`. Without `LLM_*` set, `once` exits with code 2 and a clear message and **leaves the run queued**. Note: one queued test run (DEFRA air excerpt, from this handoff session) is waiting in the dev database; the first `once` with a key will process it.
+
+---
+
+## 8b. Reset the database (and start clean)
+
+Two levels. Both are **destructive**: read what is lost first.
+
+**Lost in either reset:** all `calculation_records` (the append-only history), review decisions and extraction runs, registered sources, API keys and clients, loaded airports. Git files (registry, manifests, `sources/files/`) are not touched.
+
+**Full reset (database and object storage), recommended:**
+
+```bash
+pnpm db:down                       # stops containers (data kept)
+docker compose down -v             # same, and DELETES the postgres-data and object-data volumes
+pnpm db:up                         # fresh empty Postgres + object storage
+pnpm db:migrate                    # creates all tables (5 migrations)
+pnpm airports:import reference-data/airports/data/airports.csv
+pnpm registry:sync                 # mirrors the Git releases into the database
+pnpm --filter @travel-emissions/api keys create my-client     # new API key, shown once
+# sources are gone from the database and storage: register again when you need the worker
+node scripts/register-source.mjs sources/files/defra-2026/full-set.xlsx --publisher "UK DESNZ/DEFRA" --title "DEFRA 2026 full set" --type xlsx
+```
+
+**Database only (keep object storage):**
+
+```bash
+docker compose exec postgres psql -U travel -d travel_emissions -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+pnpm db:migrate && pnpm airports:import reference-data/airports/data/airports.csv && pnpm registry:sync
+```
+
+(Use the `POSTGRES_USER`/`POSTGRES_DB` values from your `.env` if you changed them.) Records cannot be deleted row by row: the append-only trigger blocks it, which is why a reset drops the whole database. Never do this on production data.
+
+Check it worked: `curl localhost:3000/ready` returns ready, and `pnpm check` with `DATABASE_URL` set passes.
+
+**Not verified:** I did not run either reset on your database (it would have wiped your data). Each step after the reset (`migrate`, `airports:import`, `registry:sync`, `keys create`, `register-source`) was run and works individually. I did not confirm that the `source-documents` bucket is created automatically on a brand-new object storage volume; if `register-source` fails with an object storage error after a full reset, create the bucket in SeaweedFS first.
+
+---
+
 ## 9. Security and operations in one page
 
 - **Public API** `/v1/*`: API key (`Authorization: Bearer tci_...` or `x-api-key`), stored as SHA-256 hash only, revocable, per-key rate limit. `/health`, `/ready`, `/docs` are open. Details: `docs/adr/0006-auth.md`.
