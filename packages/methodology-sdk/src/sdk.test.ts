@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
 import {
   checkImmutability,
   hashRelease,
+  renderMethodologyDocs,
+  scanRegistry,
   validateManifests,
   validateRegistry,
   writeLock,
@@ -135,5 +137,25 @@ describe('hashRelease', () => {
       hashRelease({ status: 'deprecated', y: { a: 1, b: 2 }, x: 1 }),
     );
     expect(hashRelease(a)).not.toBe(hashRelease({ ...a, x: 2 }));
+  });
+});
+
+describe('generated methodology docs (T141)', () => {
+  const root = fileURLToPath(new URL('../../../registry', import.meta.url));
+  const docs = fileURLToPath(
+    new URL('../../../docs/methodologies/', import.meta.url),
+  );
+  const pages = renderMethodologyDocs(root);
+  it('lists every factor id and value of every approved release', () => {
+    for (const f of scanRegistry(root)) {
+      if (f.data?.status !== 'approved') continue;
+      const page = pages[`${f.data.activity_type}-${f.data.methodology_id}.md`];
+      for (const fac of f.data.factors as { id: string; value: number }[])
+        expect(page).toContain(`| ${fac.id} | ${fac.value} |`);
+    }
+  });
+  it('committed docs are up to date (run pnpm docs:methodologies)', () => {
+    for (const [name, text] of Object.entries(pages))
+      expect(readFileSync(docs + name, 'utf8')).toBe(text);
   });
 });

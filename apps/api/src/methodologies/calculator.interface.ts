@@ -26,7 +26,7 @@ export type CalculationOutcome =
 // One reviewed implementation per methodology. Each owns its formula; there is no generic
 // formula interpreter and no cross-methodology fallback.
 export interface ActivityCalculator {
-  readonly activityType: 'flight';
+  readonly activityType: string;
   readonly methodologyId: string;
   // Must equal the release's `implementation.key`.
   readonly implementationKey: string;

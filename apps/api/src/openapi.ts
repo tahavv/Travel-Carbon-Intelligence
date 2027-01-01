@@ -220,6 +220,32 @@ export function buildOpenApi(opts: { internal?: boolean } = {}) {
         },
       },
       ...(opts.internal ? internalPaths : {}),
+      '/v1/calculations/{calculationId}': {
+        get: {
+          operationId: 'getCalculation',
+          parameters: [
+            {
+              name: 'calculationId',
+              in: 'path',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+            {
+              name: 'include_audit',
+              in: 'query',
+              required: false,
+              schema: { type: 'boolean' },
+            },
+          ],
+          responses: {
+            '200': {
+              description: 'The stored result, exactly as recorded',
+              ...json('CalculationResponse'),
+            },
+            '404': { description: 'Unknown id', ...json('Error') },
+          },
+        },
+      },
     },
     components: {
       securitySchemes: {

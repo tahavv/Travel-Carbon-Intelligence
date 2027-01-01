@@ -1,0 +1,90 @@
+> travel-emissions-api@0.0.0 check C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e
+> pnpm format:check && pnpm lint && pnpm lint:registry && pnpm typecheck && pnpm test && pnpm build
+> travel-emissions-api@0.0.0 format:check C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e
+> prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+> travel-emissions-api@0.0.0 lint C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e
+> eslint .
+> travel-emissions-api@0.0.0 lint:registry C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e
+> pnpm --filter @travel-emissions/methodology-sdk run lint:registry
+> @travel-emissions/methodology-sdk@0.0.0 lint:registry C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e\packages\methodology-sdk
+> tsx src/cli.ts check
+Registry and manifests are valid.
+> travel-emissions-api@0.0.0 typecheck C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e
+> pnpm -r --if-present run typecheck
+Scope: 5 of 6 workspace projects
+packages/contracts typecheck$ tsc --noEmit
+packages/methodology-sdk typecheck$ tsc --noEmit
+packages/contracts typecheck: Done
+packages/methodology-sdk typecheck: Done
+apps/api typecheck$ tsc --noEmit
+apps/mcp typecheck$ tsc --noEmit
+apps/api typecheck: Done
+apps/mcp typecheck: Done
+packages/sdk typecheck$ tsc --noEmit
+packages/sdk typecheck: Done
+> travel-emissions-api@0.0.0 test C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e
+> pnpm -r --if-present run test
+Scope: 5 of 6 workspace projects
+packages/methodology-sdk test$ vitest run
+packages/contracts test$ vitest run
+packages/methodology-sdk test:  RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-eeb86f12-2d9879cd3460185e/packages/methodology-sdk
+packages/contracts test:  RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-eeb86f12-2d9879cd3460185e/packages/contracts
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  18 passed (18)
+packages/contracts test:    Start at  18:41:13
+packages/contracts test:    Duration  435ms (import 62%, transform 23%, tests 12%, worker 3%)
+packages/contracts test: Done
+packages/methodology-sdk test:  Test Files  1 passed (1)
+packages/methodology-sdk test:       Tests  12 passed (12)
+packages/methodology-sdk test:    Start at  18:41:13
+packages/methodology-sdk test:    Duration  755ms (import 68%, tests 22%, transform 9%, worker 1%)
+packages/methodology-sdk test: Done
+apps/api test$ vitest run
+apps/mcp test$ vitest run
+apps/api test:  RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-eeb86f12-2d9879cd3460185e/apps/api
+apps/mcp test:  RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-eeb86f12-2d9879cd3460185e/apps/mcp
+apps/mcp test:  Test Files  1 passed (1)
+apps/mcp test:       Tests  6 passed (6)
+apps/mcp test:    Start at  18:41:14
+apps/mcp test:    Duration  6.85s (import 77%, tests 16%, transform 7%)
+apps/mcp test: Done
+apps/api test:  Test Files  19 passed (19)
+apps/api test:       Tests  146 passed (146)
+apps/api test:    Start at  18:41:14
+apps/api test:    Duration  7.86s (import 77%, tests 20%, transform 3%)
+apps/api test:     Isolate  19 workers spawned · ~611ms startup each (spawn + environment, per file)
+apps/api test:              at least ~444ms faster with isolate: false — reuses workers across files instead of one per file
+apps/api test: Done
+packages/sdk test$ vitest run
+packages/sdk test:  RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-eeb86f12-2d9879cd3460185e/packages/sdk
+packages/sdk test:  Test Files  1 passed (1)
+packages/sdk test:       Tests  4 passed (4)
+packages/sdk test:    Start at  18:41:22
+packages/sdk test:    Duration  372ms (import 52%, tests 25%, transform 20%, worker 3%)
+packages/sdk test: Done
+> travel-emissions-api@0.0.0 build C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e
+> pnpm -r --if-present run build
+Scope: 5 of 6 workspace projects
+apps/api build$ tsup
+apps/mcp build$ tsup
+apps/mcp build: CLI Building entry: src/main.ts
+apps/mcp build: CLI Using tsconfig: tsconfig.json
+apps/mcp build: CLI tsup v9.0.0
+apps/mcp build: CLI Using tsup config: C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e\apps\mcp\tsup.config.ts
+apps/mcp build: CLI Target: es2022
+apps/mcp build: ESM Build start
+apps/api build: CLI Building entry: src/main.ts
+apps/api build: CLI Using tsconfig: tsconfig.json
+apps/api build: CLI tsup v9.0.0
+apps/api build: CLI Using tsup config: C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e\apps\api\tsup.config.ts
+apps/api build: CLI Target: es2022
+apps/api build: ESM Build start
+apps/mcp build: ESM dist\main.js 93.61 KB
+apps/mcp build: ESM ⚡️ Build success in 70ms
+apps/mcp build: Done
+apps/api build: ESM dist\main.js 98.77 KB
+apps/api build: ESM ⚡️ Build success in 80ms
+apps/api build: Done
+exit=0

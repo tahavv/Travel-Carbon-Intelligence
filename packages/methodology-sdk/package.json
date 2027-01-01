@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint:registry": "tsx src/cli.ts check",
-    "registry:lock": "tsx src/cli.ts lock"
+    "registry:lock": "tsx src/cli.ts lock",
+    "docs:methodologies": "tsx src/cli.ts docs"
   },
   "dependencies": {
     "ajv": "^8.21.0",
