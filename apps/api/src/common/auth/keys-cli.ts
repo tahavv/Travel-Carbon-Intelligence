@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../load-env.js';
 import pg from 'pg';
 import { newKey } from './api-key.js';
 

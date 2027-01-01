@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../common/load-env.js';
 import { createPool } from '../common/db/db.js';
 import {
   defaultRegistryPath,

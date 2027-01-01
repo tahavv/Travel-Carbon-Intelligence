@@ -2,13 +2,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseAirportsCsv } from './airport-import.js';
 import { insertAirportRelease } from './airport-store.js';
+import '../common/load-env.js';
 import { createPool } from '../common/db/db.js';
-
-try {
-  process.loadEnvFile(new URL('../../../../.env', import.meta.url));
-} catch {
-  // DATABASE_URL may come from the environment instead.
-}
 
 const args = process.argv.slice(2);
 const file = args.find((a) => !a.startsWith('--'));

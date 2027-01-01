@@ -96,7 +96,7 @@ pnpm db:migrate               # applies 5 migrations
 | `TIM_API_KEY`                              | TIM provider only      | optional. Without it methodology `tim` returns `PROVIDER_UNAVAILABLE` |
 | `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL` | worker extraction only | see section 8                                                         |
 
-Never commit `.env`. Never paste keys into chat or logs. **Rotate your `TIM_API_KEY`**: it was printed once in a local test log in this session.
+The API, `registry:sync`, `keys` and `airports:import` all load the repo-root `.env` themselves (real environment variables win). Never commit `.env`. Never paste keys into chat or logs. **Rotate your `TIM_API_KEY`**: it was printed once in a local test log in this session.
 
 ### 4.2 One-time data loading
 
