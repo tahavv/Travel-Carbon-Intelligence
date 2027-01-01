@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic fake credentials used by redaction tests"
+paths = [
+  '''apps/api/test/redact\.spec\.ts''',
+  '''workers/methodology-extractor/tests/test_stage_reporting\.py''',
+]
