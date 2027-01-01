@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import json
 import tempfile
 import urllib.request
 import uuid
@@ -60,10 +61,11 @@ def parse(path: Path) -> list[Block]:
     return parse_document(path)[0]
 
 
-def chunk_key(source: SourceFile, prompt_version: str, client: LlmClient, second: LlmClient | None, user: str) -> str:
+def chunk_key(source: SourceFile, prompt_version: str, client: LlmClient, second: LlmClient | None, user: str,
+              refs: str = "") -> str:
     """Identity of one model call: same source, prompt, models and chunk text -> same stored result."""
     raw = "\x1f".join([source.checksum_sha256, PARSER_VERSION, prompt_version, f"{client.provider}/{client.model}",
-                       f"{second.provider}/{second.model}" if second else "", user])
+                       f"{second.provider}/{second.model}" if second else "", user, refs])
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
@@ -103,7 +105,9 @@ def run_on_file(path: Path, source: SourceFile, client: LlmClient, second: LlmCl
         for n, chunk in enumerate(plan.chunks, 1):
             if rep:
                 rep.check_cancel()
-            key = chunk_key(source, version, client, second, render_blocks(blocks, chunk.indices))
+            # refs: evidence coordinates come from the parse, so a parse change must not reuse a stored result.
+            refs = json.dumps([blocks[i].ref for i in chunk.indices], sort_keys=True)
+            key = chunk_key(source, version, client, second, render_blocks(blocks, chunk.indices), refs)
             res = cache.get(key) if cache is not None else None
             if res is not None:
                 reused += 1
@@ -182,7 +186,9 @@ def make_pipeline(conn, fetch: Fetch, client, second=None, put: Callable[[str, b
             primary = ObjectTracingClient(primary, put, run.id, calls, "primary")
             sec = ObjectTracingClient(sec, put, run.id, calls, "crosscheck") if sec is not None else None
         with tempfile.TemporaryDirectory() as d:
-            path = Path(d) / f"source.{media}"
+            # The stored file name, so CSV evidence reads "Base_Carbone_V23.6.csv" (a CSV's "sheet" is its file name).
+            name = Path(key).name
+            path = Path(d) / (name if name.lower().endswith(f".{media}") else f"source.{media}")
             path.write_bytes(fetch(key))
             src = SourceFile(source_id=sha[:12], publisher=pub, title=title, path=path, media_type=media,
                              checksum_sha256=sha, source_url=url, license_review_status=lic)

@@ -30,9 +30,10 @@ export function decodeUpload(
   return data;
 }
 
-// CSV exports are often Windows-1252 (ADEME Base Carbone), so not UTF-8: text means no NUL bytes.
+// CSV exports are often Windows-1252 (ADEME Base Carbone), so not UTF-8: text means no control bytes
+// other than tab, CR, LF (binary content has NULs and other control bytes almost at once).
 function isCsvText(data: Buffer): boolean {
-  return !data.includes(0);
+  return !data.some((b) => b < 0x20 && b !== 0x09 && b !== 0x0a && b !== 0x0d);
 }
 
 function isUtf8Text(data: Buffer): boolean {

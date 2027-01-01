@@ -1,0 +1,59 @@
+upload Base_Carbone_V23.6.csv (10761452 bytes): HTTP 200, id 2200042d-a319-4a4e-9a16-6e1beb8c46be, created false
+start: HTTP 202, run ac9c6cbe-c6ab-4b4d-b109-ecec2ac9656b, status queued
+19:06:30 status=queued extract=waiting chunk=-
+19:06:32 status=running extract=waiting chunk=-
+19:06:36 status=running extract=running chunk=1/14 (reused 0)
+19:06:37 status=running extract=running chunk=9/14 (reused 0)
+19:06:38 status=review extract=succeeded chunk=14/14 (reused 0)
+
+--- stages
+upload: succeeded {"checksum":"01472bc24743c0265b649407508dfce896f15a5c11c0f612f6b47a5625b02653","media_type":"csv"}
+parse: succeeded {"blocks":18617,"chunks":14,"limits":{"max_chunks":40,"max_estimated_tokens":600000},"ocr_pages":0,"prefilter":{"kept":759,"topic":"air-travel","total":18617,"by_rule":{"kept:keyword:avion":455,"kept:keyword:aerien":214,"kept:keyword:aviation":90,"dropped:excluded:cargo":162,"dropped:no-topic-match":17248,"dropped:excluded:marchandises":448},"dropped":17858,"by_sheet":"1 sheets (see log)"},"unread_pages":[],"estimated_calls":14,"estimated_tokens":165831,"chunk_token_budget":12000}
+extract: succeeded {"chunks":{"done":14,"total":14,"reused":0},"model_name":"stub-model","actual_tokens":{"input_tokens":140629,"output_tokens":26137},"model_provider":"openai","prompt_version":"v1","raw_candidates":294,"estimated_tokens":165831}
+validate: succeeded {}
+draft: succeeded {"candidates":290,"output_key":"extractions/ac9c6cbe-c6ab-4b4d-b109-ecec2ac9656b/draft.json","report_key":"extractions/ac9c6cbe-c6ab-4b4d-b109-ecec2ac9656b/report.md"}
+review: running {"total":290,"decided":0,"accepted":0,"rejected":0,"unknown":0}
+publish: waiting {}
+
+--- error_summary: Blocking validation flags: see report
+
+--- stage log
+[parse] info: parsed 18617 blocks, 0 OCR page(s)
+[parse] info: pre-filter 'air-travel': kept 759 of 18617 blocks, dropped 17858
+[parse] info:   Base_Carbone_V23.6.csv: kept 759, dropped 17858
+[parse] info: rules: dropped:no-topic-match=17248, kept:keyword:avion=455, dropped:excluded:marchandises=448, kept:keyword:aerien=214, dropped:excluded:cargo=162, kept:keyword:aviation=90
+[parse] info: plan: 14 chunk(s) of <= 12,000 tokens, ~165,831 estimated input tokens over 14 call(s)
+[extract] info: calling openai/stub-model, prompt v1, 14 chunk(s)
+[extract] info: chunk 1/14: 52 rows, ~11,937 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 1/14: 52 candidate(s)
+[extract] info: chunk 2/14: 51 rows, ~11,813 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 2/14: 51 candidate(s)
+[extract] info: chunk 3/14: 50 rows, ~11,946 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 3/14: 45 candidate(s)
+[extract] info: chunk 4/14: 45 rows, ~11,798 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 4/14: 22 candidate(s)
+[extract] info: chunk 5/14: 45 rows, ~11,740 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 5/14: 24 candidate(s)
+[extract] info: chunk 6/14: 45 rows, ~11,879 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 6/14: 20 candidate(s)
+[extract] info: chunk 7/14: 46 rows, ~11,935 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 7/14: 26 candidate(s)
+[extract] info: chunk 8/14: 46 rows, ~11,891 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 8/14: 27 candidate(s)
+[extract] info: chunk 9/14: 46 rows, ~11,758 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 9/14: 27 candidate(s)
+[extract] info: chunk 10/14: 58 rows, ~11,902 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 10/14: 0 candidate(s)
+[extract] info: chunk 11/14: 73 rows, ~11,921 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 11/14: 0 candidate(s)
+[extract] info: chunk 12/14: 75 rows, ~11,877 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 12/14: 0 candidate(s)
+[extract] info: chunk 13/14: 72 rows, ~11,961 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 13/14: 0 candidate(s)
+[extract] info: chunk 14/14: 68 rows, ~11,473 tokens (Base_Carbone_V23.6.csv)
+[extract] info: chunk 14/14: 0 candidate(s)
+[extract] info: 290 candidate(s) after merging 14 chunk(s) (4 duplicate(s) collapsed)
+[validate] warning: 67 flag(s), 67 blocker(s)
+[draft] info: draft stored: 290 candidates
+
+RUN_ID=ac9c6cbe-c6ab-4b4d-b109-ecec2ac9656b

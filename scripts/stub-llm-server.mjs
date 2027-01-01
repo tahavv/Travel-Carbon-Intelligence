@@ -1,4 +1,4 @@
-/* global process, console */
+/* global process, console, setTimeout */
 // STUB OpenAI-compatible server for testing the extraction flow without a real model.
 // It is NOT a model: it reads the numbered blocks in the prompt and, for every row that has a
 // "passenger.km" unit, copies the printed numbers (with RF: column E, without RF: column I); for the ADEME

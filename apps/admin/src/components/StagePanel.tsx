@@ -33,8 +33,8 @@ export function StagePanel({ runId, stage }: { runId: string; stage: Stage }) {
             Pre-filter ({d.prefilter.topic}): kept <b>{d.prefilter.kept}</b> of{' '}
             {d.prefilter.total} blocks, dropped {d.prefilter.dropped}.{' '}
             <b>{d.chunks}</b> chunk(s) of ≤{d.chunk_token_budget} tokens,
-            estimated <b>{d.estimated_tokens?.toLocaleString()}</b> input
-            tokens over {d.estimated_calls} call(s).
+            estimated <b>{d.estimated_tokens?.toLocaleString()}</b> input tokens
+            over {d.estimated_calls} call(s).
           </p>
           <table>
             <thead>
@@ -75,8 +75,8 @@ export function StagePanel({ runId, stage }: { runId: string; stage: Stage }) {
           {d.chunks && (
             <p data-testid="chunk-progress">
               Chunk <b>{d.chunks.done}</b>/{d.chunks.total}
-              {d.chunks.reused ? ` (${d.chunks.reused} reused)` : ''}.{' '}
-              Tokens: estimated {d.estimated_tokens?.toLocaleString()}
+              {d.chunks.reused ? ` (${d.chunks.reused} reused)` : ''}. Tokens:
+              estimated {d.estimated_tokens?.toLocaleString()}
               {d.actual_tokens
                 ? `, actual ${d.actual_tokens.input_tokens?.toLocaleString()} in / ${d.actual_tokens.output_tokens?.toLocaleString()} out`
                 : ', actual not reported by the provider'}
