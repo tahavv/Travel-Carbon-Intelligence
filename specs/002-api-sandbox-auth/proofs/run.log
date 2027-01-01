@@ -1,0 +1,25 @@
+# US1: production, API_DOCS=on
+PASS  US1-1 openapi.json has no /internal path  -- 8 paths: /health /ready /v1/methodologies /v1/methodologies/{id} /v1/methodologies/{id}/releases /v1/methodologies/{id}/releases/{version} /v1/airports/search /v1/calculations
+PASS  US1-1 /docs served
+PASS  US1-2 reference call without key => 401 UNAUTHORIZED  -- {"code":"UNAUTHORIZED","message":"A valid API key is required"}
+PASS  edge internal path from reference => 401 like any client  -- status 401
+PASS  US1-3 valid key => 200 processed  -- {"calculation_id":"e5a9d0f4-54e2-4fe6-8dd7-142c5adeff6a","status":"failed","total":{"aggregation_status":"none_summable"
+PASS  US1-3 result recorded  -- records=1
+PASS  US1-4 locked config: same-origin server, no proxy/url/sources/servers override  -- {"_integration":"nestjs","content":"<openapi>","persistAuth":false,"hideClientButton":true,"isEditable":false,"hideDownloadButton":true,"telemetry":false}
+PASS  US1-5/SC-003 persistAuth=false and nothing prefilled
+PASS  edge rate limit from reference => 429 (limit 2/min)  -- third={"code":"RATE_LIMITED","message":"Rate limit exceeded; retry in 60s"}
+# US3: production, reference disabled (API_DOCS unset)
+PASS  US3-2 /docs and /openapi.json => 404  -- 404 404
+# US3: production startup with DEV_* present (SC-004)
+PASS  US3-1 DEV_API_KEY => exit non-zero, names setting, no value  -- exit=1: - DEV_API_KEY is a development-only setting
+PASS  US3-1 DEV_INTERNAL_TOKEN => exit non-zero, names setting, no value  -- exit=1: - DEV_INTERNAL_TOKEN is a development-only setting
+PASS  edge empty DEV_* in production => starts
+# US2: development
+PASS  US2-1 key and internal token prefilled
+PASS  US2-2 persistAuth=true (typed values survive reload)
+PASS  US2-4 internal endpoints listed with public ones
+PASS  SC-002 public call with the prefilled key => 200  -- status 200
+PASS  SC-002 internal call with prefilled token => 200  -- status 200
+PASS  US2-3 no credentials set => empty fields, works
+
+ALL PASS

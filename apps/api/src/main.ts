@@ -8,7 +8,8 @@ import { configureApp } from './app.js';
 async function bootstrap(): Promise<void> {
   if (process.env.NODE_ENV === 'production') assertProductionConfig();
   const app = await NestFactory.create(AppModule);
-  // Interactive docs are a development aid; disabled when NODE_ENV=production.
+  // Interactive docs: always in development; in production only with API_DOCS=on, and then locked
+  // (public endpoints only, no stored or prefilled credentials).
   // Behind a reverse proxy set TRUST_PROXY (e.g. 1) so rate limits use the client IP, not the proxy's.
   if (process.env.TRUST_PROXY)
     app
@@ -18,7 +19,11 @@ async function bootstrap(): Promise<void> {
         'trust proxy',
         Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY,
       );
-  configureApp(app, { docs: process.env.NODE_ENV !== 'production' });
+  const prod = process.env.NODE_ENV === 'production';
+  configureApp(app, {
+    docs: !prod || process.env.API_DOCS === 'on',
+    locked: prod,
+  });
   await app.listen(Number(process.env.PORT ?? 3000));
 }
 void bootstrap();

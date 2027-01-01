@@ -10,6 +10,8 @@ export function assertProductionConfig(
   if (env.API_AUTH === 'off') problems.push('API_AUTH=off is not allowed');
   if (env.CALCULATION_RECORDS === 'off')
     problems.push('CALCULATION_RECORDS=off is not allowed');
+  for (const name of ['DEV_API_KEY', 'DEV_INTERNAL_TOKEN'])
+    if (env[name]) problems.push(`${name} is a development-only setting`);
   if (problems.length)
     throw new Error(
       `Unsafe production configuration:\n- ${problems.join('\n- ')}`,
