@@ -3,6 +3,9 @@ import {
   CalculationRequestEnvelopeSchema,
   ItemResultSchema,
   MethodologyRefSchema,
+  describeFlightInputs,
+  FLIGHT_FIELD_NAMES,
+  FLIGHT_SCOPES,
   parseItem,
 } from './index.js';
 
@@ -96,5 +99,49 @@ describe('result contract', () => {
       ItemResultSchema.safeParse({ ...base, status: 'success', emissions })
         .success,
     ).toBe(true);
+  });
+});
+
+describe('describeFlightInputs', () => {
+  it('builds required/optional fields from a release and narrows options', () => {
+    const f = describeFlightInputs(
+      {
+        required: ['origin', 'destination', 'passengers'],
+        optional: ['cabin_class', 'bogus'],
+      },
+      { cabin_class: ['economy', 'business'] },
+    );
+    const by = Object.fromEntries(f.map((x) => [x.name, x]));
+    expect(by.origin).toMatchObject({
+      scope: 'leg',
+      type: 'airport',
+      required: true,
+    });
+    expect(by.passengers).toMatchObject({
+      scope: 'item',
+      required: true,
+      min: 1,
+    });
+    expect(by.cabin_class).toMatchObject({
+      type: 'enum',
+      required: false,
+      options: ['economy', 'business'],
+    });
+    expect(by.travel_date.required).toBe(false);
+    expect(by.bogus).toBeUndefined();
+    expect(by.seat_band).toBeUndefined();
+  });
+  it('takes enum options for seat_band from the request contract', () => {
+    const f = describeFlightInputs({ required: ['seat_band'], optional: [] });
+    expect(f.find((x) => x.name === 'seat_band')?.options).toEqual([
+      '20-50',
+      '51-100',
+      '101-220',
+      'over-220',
+    ]);
+  });
+  it('catalog names are all real contract fields', () => {
+    for (const n of FLIGHT_FIELD_NAMES)
+      expect([...FLIGHT_SCOPES.item, ...FLIGHT_SCOPES.leg]).toContain(n);
   });
 });

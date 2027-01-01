@@ -1,9 +1,11 @@
 import { Controller, Get, Inject, Param, Query } from '@nestjs/common';
-import type {
-  MethodologySummary,
+import {
+  describeFlightInputs,
+  type MethodologySummary,
   ReleaseSummary,
 } from '@travel-emissions/contracts';
 import { ApiError } from '../common/errors.js';
+import { CALCULATORS } from './implementations/index.js';
 import type { LoadedRelease, Registry } from './registry-loader.js';
 
 export const REGISTRY = Symbol('REGISTRY');
@@ -12,12 +14,20 @@ export const REGISTRY = Symbol('REGISTRY');
 // information but cannot be calculated (see release-guard.ts).
 const VISIBLE = new Set(['approved', 'deprecated', 'withdrawn']);
 
-const toRelease = ({ release: r }: LoadedRelease): ReleaseSummary => ({
+const optionsOf = (id: string) => {
+  const o = CALCULATORS.find((c) => c.methodologyId === id)?.inputOptions;
+  return (
+    o && Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [...v]]))
+  );
+};
+
+export const toRelease = ({ release: r }: LoadedRelease): ReleaseSummary => ({
   version: String(r.release),
   status: r.status as ReleaseSummary['status'],
   effective_from: r.effective_from ?? null,
   effective_to: r.effective_to ?? null,
   inputs: r.inputs,
+  input_fields: describeFlightInputs(r.inputs, optionsOf(r.methodology_id)),
   boundaries: r.boundaries,
   limitations: r.limitations,
 });

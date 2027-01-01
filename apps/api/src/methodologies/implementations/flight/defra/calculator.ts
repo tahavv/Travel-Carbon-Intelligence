@@ -57,6 +57,7 @@ export const defraCalculator: ActivityCalculator = {
   methodologyId: 'defra',
   implementationKey: 'flight.defra',
   implementationVersion: '1.0.0',
+  inputOptions: { cabin_class: CABINS },
 
   calculate({
     item,

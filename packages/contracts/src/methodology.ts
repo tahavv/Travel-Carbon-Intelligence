@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { InputFieldSchema } from './input-fields.js';
 
 export const ReleaseSummarySchema = z.strictObject({
   version: z.string(),
@@ -9,6 +10,7 @@ export const ReleaseSummarySchema = z.strictObject({
     required: z.array(z.string()),
     optional: z.array(z.string()),
   }),
+  input_fields: z.array(InputFieldSchema).optional(),
   boundaries: z.strictObject({
     gas_basis: z.string(),
     lifecycle_scope: z.string(),

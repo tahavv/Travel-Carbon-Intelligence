@@ -25,6 +25,11 @@ export type ProviderOutcome =
 export interface ProviderAdapter {
   readonly methodologyId: string;
   readonly providerKey: string;
+  readonly name: string;
+  readonly publisher: string;
+  // Inputs this provider needs/accepts and the allowed values it narrows, for form descriptors.
+  readonly inputs: { required: string[]; optional: string[] };
+  readonly inputOptions?: Record<string, readonly string[]>;
   calculate(item: FlightItem): Promise<ProviderOutcome>;
 }
 

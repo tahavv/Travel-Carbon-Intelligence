@@ -1,0 +1,190 @@
+{
+  "A1 POST /internal/sources": {
+    "status": 200,
+    "id": "839efe30-0caa-4ce7-b2ae-dd1e2e0846e4",
+    "created": true,
+    "object_key": "source-documents/ab54318ad42758aba642bf1e07317814755a9995061526fa035831b485110a09/synthetic-defra-shaped.xlsx",
+    "checksum": "ab54318ad42758aba642bf1e07317814755a9995061526fa035831b485110a09"
+  },
+  "A2 POST /internal/extractions": {
+    "status": 202,
+    "id": "8654006d-9f46-44b2-842a-b98622c9f46e",
+    "run_status": "queued",
+    "settings": {
+      "model": "stub",
+      "ocr_enabled": false,
+      "prompt_version": "v1"
+    }
+  },
+  "A3 upload check (wrong content) -> envelope": {
+    "status": 400,
+    "body": {
+      "code": "INVALID_INPUT",
+      "message": "Content does not look like a pdf file"
+    }
+  },
+  "B1 GET /internal/console/methodologies (ids + input fields)": [
+    {
+      "id": "ademe",
+      "kind": "internal",
+      "fields": [
+        "origin*:leg",
+        "destination*:leg",
+        "passengers*:item",
+        "seat_band*:leg[20-50|51-100|101-220|over-220]",
+        "propulsion:leg[jet|turboprop]",
+        "travel_date:item"
+      ]
+    },
+    {
+      "id": "defra",
+      "kind": "internal",
+      "fields": [
+        "origin*:leg",
+        "destination*:leg",
+        "passengers*:item",
+        "cabin_class:item[economy|premium_economy|business|first]",
+        "travel_date:item"
+      ]
+    },
+    {
+      "id": "tim",
+      "kind": "external_provider",
+      "fields": [
+        "origin*:leg",
+        "destination*:leg",
+        "operating_carrier*:leg",
+        "flight_number*:leg",
+        "passengers*:item",
+        "cabin_class*:item[economy|premium_economy|business|first]",
+        "travel_date*:item"
+      ]
+    }
+  ],
+  "B2 airport typeahead \"charles\" / \"nice\" / \"JFK\"": {
+    "charles": [
+      "MKC Charles B. Wheeler Downtown Airport US",
+      "CDG Charles de Gaulle International Airport FR",
+      "CYB Charles Kirkconnell International Airport KY"
+    ],
+    "nice": [
+      "EES Berenice International Airport / Banas Cape Air Base EG",
+      "UCE Eunice Airport US",
+      "null Hranice Airfield CZ"
+    ],
+    "jfk": [
+      "JFK John F. Kennedy International Airport US"
+    ]
+  },
+  "B3 console calculation (per item status/total)": {
+    "http": 200,
+    "status": "partial",
+    "total": {
+      "aggregation_status": "partial",
+      "value": 752.488123524062,
+      "unit": "kg",
+      "gas_basis": "CO2e",
+      "lifecycle_scope": "TTW",
+      "included_item_ids": [
+        "defra-1"
+      ],
+      "excluded_items": [
+        {
+          "id": "tim-1",
+          "reason": "item unavailable: PROVIDER_UNAVAILABLE"
+        },
+        {
+          "id": "ademe-1",
+          "reason": "boundary contains \"unknown\""
+        }
+      ]
+    },
+    "items": [
+      {
+        "id": "defra-1",
+        "status": "success",
+        "emissions": {
+          "value": 752.488123524062,
+          "unit": "kg",
+          "gas_basis": "CO2e",
+          "lifecycle_scope": "TTW",
+          "non_co2_included": false
+        },
+        "distance": {
+          "value": 5834.145786354953,
+          "unit": "km"
+        },
+        "methodology": {
+          "id": "defra",
+          "version": "2026",
+          "implementation_version": "1.0.0"
+        },
+        "factor": {
+          "id": "defra-2026.air.international.economy.without-rf",
+          "value": 0.06449,
+          "unit": "kgCO2e/passenger.km",
+          "conditions": {
+            "haul": "international",
+            "cabin_class": "economy",
+            "radiative_forcing": false
+          }
+        }
+      },
+      {
+        "id": "ademe-1",
+        "status": "success",
+        "emissions": {
+          "value": 86.05581336468227,
+          "unit": "kg",
+          "gas_basis": "CO2e",
+          "lifecycle_scope": "other",
+          "non_co2_included": "unknown"
+        },
+        "distance": {
+          "value": 693.9984948764699,
+          "unit": "km"
+        },
+        "methodology": {
+          "id": "ademe",
+          "version": "V23.6",
+          "implementation_version": "1.0.0"
+        },
+        "factor": {
+          "id": "ademe-v23.6.air.101-220.500-1000.sans-trainees",
+          "value": 0.124,
+          "unit": "kgCO2e/passenger.km",
+          "conditions": {
+            "seat_band": "101-220",
+            "distance_km_min": 500,
+            "distance_km_max": 1000,
+            "contrails": false
+          }
+        }
+      },
+      {
+        "id": "tim-1",
+        "status": "unavailable",
+        "error": {
+          "code": "PROVIDER_UNAVAILABLE",
+          "message": "TIM is not configured (TIM_API_KEY missing)"
+        }
+      }
+    ]
+  },
+  "B4 PARITY console vs POST /v1/calculations (API_AUTH=off)": {
+    "identical_ignoring_calculation_id": true
+  },
+  "B5 error envelope (empty items)": {
+    "status": 400,
+    "body": {
+      "code": "INVALID_INPUT",
+      "message": "Request validation failed",
+      "details": [
+        {
+          "path": "items",
+          "message": "Too small: expected array to have >=1 items"
+        }
+      ]
+    }
+  }
+}
