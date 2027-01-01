@@ -13,7 +13,21 @@ from ingestion.source import SourceFile
 
 PARSER_VERSION = "0.1.0"
 PROMPT_VERSION = "v2"
-PROMPT = (Path(__file__).parent / "prompts" / "v2.md").read_text(encoding="utf-8")
+PROMPT_DIR = Path(__file__).parent / "prompts"
+PROMPT = (PROMPT_DIR / f"{PROMPT_VERSION}.md").read_text(encoding="utf-8")
+
+
+def available_prompt_versions() -> list[str]:
+    return sorted(p.stem for p in PROMPT_DIR.glob("*.md"))
+
+
+def load_prompt(version: str | None) -> tuple[str, str]:
+    """(version, text). None means the current default. Unknown versions are refused, never guessed."""
+    if not version or version == PROMPT_VERSION:
+        return PROMPT_VERSION, PROMPT
+    if version not in available_prompt_versions():
+        raise ValueError(f"Unknown prompt version {version!r}; available: {available_prompt_versions()}")
+    return version, (PROMPT_DIR / f"{version}.md").read_text(encoding="utf-8")
 
 # What the model must return. Evidence is block ids only.
 MODEL_SCHEMA: dict[str, Any] = {
@@ -62,9 +76,11 @@ def _number_in(value: float, text: str) -> bool:
 
 
 def extract(
-    blocks: list[Block], source: SourceFile, client: LlmClient, run_id: str | None = None
+    blocks: list[Block], source: SourceFile, client: LlmClient, run_id: str | None = None,
+    prompt_version: str | None = None,
 ) -> ExtractionDraft:
-    out = client.complete_json(PROMPT, render_blocks(blocks), MODEL_SCHEMA)
+    version, prompt = load_prompt(prompt_version)
+    out = client.complete_json(prompt, render_blocks(blocks), MODEL_SCHEMA)
     candidates: list[Candidate] = []
     flags: list[ValidationFlag] = []
     for n, raw in enumerate(out.get("candidates", []), 1):
@@ -92,7 +108,7 @@ def extract(
                                             message=f"Value {cand.value} does not appear in the cited blocks"))
         candidates.append(cand)
     return ExtractionDraft(
-        run=Run(run_id=run_id or str(uuid.uuid4()), parser_version=PARSER_VERSION, prompt_version=PROMPT_VERSION,
+        run=Run(run_id=run_id or str(uuid.uuid4()), parser_version=PARSER_VERSION, prompt_version=version,
                 model_provider=client.provider, model_name=client.model),
         source=DraftSource(source_id=source.source_id, document_checksum=source.checksum),
         candidates=candidates,

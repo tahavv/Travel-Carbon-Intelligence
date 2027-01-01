@@ -1,5 +1,5 @@
 import { Controller, Get, UseGuards } from '@nestjs/common';
-import { InternalAuthGuard } from '../review/internal-auth.guard.js';
+import { InternalAccessGuard } from '../review/internal-access.guard.js';
 import { metrics } from '../common/metrics.js';
 
 interface State {
@@ -37,7 +37,7 @@ export const providerHealth = {
 };
 
 @Controller('internal/providers/health')
-@UseGuards(InternalAuthGuard)
+@UseGuards(InternalAccessGuard)
 export class ProviderHealthController {
   @Get()
   get() {

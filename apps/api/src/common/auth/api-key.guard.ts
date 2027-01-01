@@ -20,7 +20,7 @@ const num = (name: string, dflt: number) => Number(process.env[name]) || dflt;
 // Global access control (ADR 0006):
 //  /v1/*       needs a valid, unrevoked API key (API_AUTH=off disables this for local development);
 //              rate limited per key. Failed key attempts are rate limited per IP.
-//  /internal/* has its own credential (InternalAuthGuard); here it is only rate limited per IP.
+//  /internal/* has its own credential (InternalAccessGuard); here it is only rate limited per IP.
 //  anything else (health, ready, docs) is open.
 @Injectable()
 export class ApiAccessGuard implements CanActivate {

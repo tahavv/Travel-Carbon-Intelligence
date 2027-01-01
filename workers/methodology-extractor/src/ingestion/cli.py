@@ -3,6 +3,9 @@
       parse -> extract -> validate -> draft package + report, from a local file (no database).
   python -m ingestion.cli once
       claim one queued run from Postgres, fetch the original from object storage, run the pipeline, store artifacts.
+  python -m ingestion.cli loop
+      poll Postgres until Ctrl+C: heartbeat (worker_heartbeats), claim queued runs one at a time up to
+      pipeline_settings.max_parallel_runs, report stages and logs for the admin console. Sleeps 2 s when idle.
   python -m ingestion.cli blocks <file>
       print the numbered text blocks the model would receive. No LLM, no key: shows exactly what the parser sees.
   python -m ingestion.cli excerpt <xlsx> --sheet NAME --rows 20-36 --out small.xlsx
@@ -13,7 +16,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import socket
 import sys
+import threading
+import time
 import urllib.request
 from pathlib import Path
 
@@ -77,17 +83,71 @@ class _HttpPut:
         urllib.request.urlopen(req, timeout=60).close()  # noqa: S310 - operator-set endpoint
 
 
+def _env_pipeline(conn):
+    endpoint, bucket = os.environ.get("S3_ENDPOINT", "http://localhost:8333"), os.environ.get("S3_BUCKET", "source-documents")
+    storage = _HttpPut(endpoint, bucket)
+    # A run's settings snapshot picks the model; the provider and key still come from the environment.
+    primary = lambda s: client_from_env(model=s.get("model") or None)  # noqa: E731
+    second = (lambda _s: client_from_env(prefix="LLM_CROSSCHECK")) if os.environ.get("LLM_CROSSCHECK_PROVIDER") else None
+    return storage, make_pipeline(conn, http_fetch(endpoint, bucket), primary, second, put=storage.put)
+
+
 def cmd_once(_a) -> int:
     import psycopg
 
     from ingestion.pg_store import PgStore
     from ingestion.runner import run_once
 
-    endpoint, bucket = os.environ.get("S3_ENDPOINT", "http://localhost:8333"), os.environ.get("S3_BUCKET", "source-documents")
     with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
-        pipeline = make_pipeline(conn, http_fetch(endpoint, bucket), client_from_env(), _second())
-        did = run_once(PgStore(conn), _HttpPut(endpoint, bucket), pipeline)
+        storage, pipeline = _env_pipeline(conn)
+        did = run_once(PgStore(conn), storage, pipeline)
     print("processed one run" if did else "queue empty")
+    return 0
+
+
+def _heartbeat_thread(worker_id: str, stop: threading.Event, interval: float = 10.0) -> threading.Thread:
+    """Own connection, so a long model call does not make the worker look unavailable."""
+    import psycopg
+
+    from ingestion.pg_store import PgStore
+
+    def beat() -> None:
+        with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as c:
+            store = PgStore(c, worker_id)
+            while not stop.is_set():
+                try:
+                    store.heartbeat()
+                except Exception as e:  # noqa: BLE001 - keep beating; the poll loop reports real failures
+                    print(f"heartbeat failed: {e}", file=sys.stderr)
+                stop.wait(interval)
+
+    t = threading.Thread(target=beat, daemon=True)
+    t.start()
+    return t
+
+
+def cmd_loop(_a) -> int:
+    import psycopg
+
+    from ingestion.pg_store import PgStore
+    from ingestion.runner import run_once
+
+    worker_id = f"{socket.gethostname()}:{os.getpid()}"
+    stop = threading.Event()
+    print(f"worker {worker_id} polling (Ctrl+C to stop)")
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
+            _heartbeat_thread(worker_id, stop)
+            store = PgStore(conn, worker_id)
+            storage, pipeline = _env_pipeline(conn)
+            while True:
+                store.heartbeat()
+                if not run_once(store, storage, pipeline):
+                    time.sleep(2)
+    except KeyboardInterrupt:
+        print("stopped")
+    finally:
+        stop.set()
     return 0
 
 
@@ -106,6 +166,7 @@ def main(argv=None) -> int:
     x.add_argument("--out", required=True)
     x.set_defaults(fn=cmd_excerpt)
     sub.add_parser("once").set_defaults(fn=cmd_once)
+    sub.add_parser("loop").set_defaults(fn=cmd_loop)
     a = p.parse_args(argv)
     try:
         return a.fn(a)

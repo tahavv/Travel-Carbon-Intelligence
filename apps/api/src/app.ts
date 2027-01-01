@@ -3,6 +3,7 @@ import { apiReference } from '@scalar/nestjs-api-reference';
 import { requestLogger, type LogWriter } from './common/logging.js';
 import { ApiErrorFilter } from './common/errors.js';
 import { buildOpenApi } from './openapi.js';
+import { mountConsole } from './admin/static.js';
 
 export function configureApp(
   app: INestApplication,
@@ -10,6 +11,7 @@ export function configureApp(
 ): void {
   app.use(requestLogger(opts.log));
   app.useGlobalFilters(new ApiErrorFilter());
+  mountConsole(app);
   if (!opts.docs) return;
   // locked (production): public endpoints only, same-origin, no credential kept or prefilled.
   const document = buildOpenApi({ internal: !opts.locked });

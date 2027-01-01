@@ -121,6 +121,12 @@ describe('generated OpenAPI', () => {
         '/v1/methodologies',
       ]),
     );
+    // Internal and admin routes (spec 003) never appear in the public description.
+    expect(
+      Object.keys(doc.paths).filter(
+        (p) => p.startsWith('/internal') || p.startsWith('/admin'),
+      ),
+    ).toEqual([]);
     expect(Object.keys(doc.components.schemas)).toEqual(
       expect.arrayContaining([
         'Error',
