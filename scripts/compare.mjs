@@ -1,3 +1,4 @@
+/* global process, console, fetch */
 // Compares one route across every methodology variant in a single API call and prints a table.
 // usage: API_KEY=tci_... node scripts/compare.mjs CDG JFK [passengers] [--json]
 // env:   API_URL (default http://localhost:3000). API_KEY not needed when the API runs with API_AUTH=off.
