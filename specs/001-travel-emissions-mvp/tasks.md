@@ -256,18 +256,18 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: Controlled access, operational visibility, safe provider failure, documented recovery. Cross-cutting (no story label).
 
-- [ ] T123 [P10-01] Define API client/authentication model (key scope, tenant boundaries) in `docs/adr/0006-auth.md`; confirm research.md R-14 with the user
-- [ ] T124 [P10-02] Implement hashed API key authentication with revocation in `apps/api/src/common/auth/api-key.guard.ts` and migration for `api_clients`/`api_keys`
-- [ ] T125 [P10-03] Protect `/internal/*` source, extraction, review, publish endpoints in `apps/api/src/review/internal-auth.guard.ts`
-- [ ] T126 [P] [P10-04] Add rate limiting for public and internal endpoints in `apps/api/src/common/rate-limit.ts`
-- [ ] T127 [P10-05] Add upload validation (size, type, content) and safe object-storage handling in `apps/api/src/review/uploads.ts`
-- [ ] T128 [P] [P10-06] Externalize secrets and verify they are absent from logs/repo in `apps/api/src/common/config.ts` and CI secret scan
-- [ ] T129 [P] [P10-07] Add structured logging with request/calculation IDs and error codes in `apps/api/src/common/logging.ts`
-- [ ] T130 [P] [P10-08] Add metrics (latency, method usage, unsupported inputs, provider failures, extraction outcomes) in `apps/api/src/common/metrics.ts`
-- [ ] T131 [P10-09] Add provider monitoring separate from engine health in `apps/api/src/providers/health.ts`
-- [ ] T132 [P] [P10-10] Write backup/restore procedure for PostgreSQL and object storage in `docs/ops/backup-restore.md`
-- [ ] T133 [P] [P10-11] Add environment-specific deployment config without secrets in `infra/`
-- [ ] T134 [P10-12] Run production-readiness review (security, licensing, retention, observability, rollback) recorded in `docs/ops/readiness-review.md`
+- [x] T123 [P10-01] Define API client/authentication model (key scope, tenant boundaries) in `docs/adr/0006-auth.md`; confirm research.md R-14 with the user _(decided by the AI approver under the owner's delegation; R-14 not confirmed by a human)_
+- [x] T124 [P10-02] Implement hashed API key authentication with revocation in `apps/api/src/common/auth/api-key.guard.ts` and migration for `api_clients`/`api_keys`
+- [x] T125 [P10-03] Protect `/internal/*` source, extraction, review, publish endpoints in `apps/api/src/review/internal-auth.guard.ts` _(guard + rate limit existed and are tested in review.spec.ts and access.spec.ts)_
+- [x] T126 [P] [P10-04] Add rate limiting for public and internal endpoints in `apps/api/src/common/rate-limit.ts`
+- [x] T127 [P10-05] Add upload validation (size, type, content) and safe object-storage handling in `apps/api/src/review/uploads.ts`
+- [x] T128 [P] [P10-06] Externalize secrets and verify they are absent from logs/repo in `apps/api/src/common/config.ts` and CI secret scan
+- [x] T129 [P] [P10-07] Add structured logging with request/calculation IDs and error codes in `apps/api/src/common/logging.ts`
+- [x] T130 [P] [P10-08] Add metrics (latency, method usage, unsupported inputs, provider failures, extraction outcomes) in `apps/api/src/common/metrics.ts`
+- [x] T131 [P10-09] Add provider monitoring separate from engine health in `apps/api/src/providers/health.ts` _(passive tracking from real calls, no probe calls)_
+- [x] T132 [P] [P10-10] Write backup/restore procedure for PostgreSQL and object storage in `docs/ops/backup-restore.md` _(written, restore drill not run)_
+- [x] T133 [P] [P10-11] Add environment-specific deployment config without secrets in `infra/` _(no hosting provider chosen, so only env config and README, no deployment manifest)_
+- [x] T134 [P10-12] Run production-readiness review (security, licensing, retention, observability, rollback) recorded in `docs/ops/readiness-review.md` _(verdict: not ready for public production, see blockers B1-B6)_
 
 **Checkpoint (acceptance)**: access controlled, visibility in place, safe provider failure behavior, recovery documented.
 

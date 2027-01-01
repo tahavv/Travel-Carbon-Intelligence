@@ -20,8 +20,14 @@ export interface StoredRecord {
 }
 
 export interface RecordStore {
-  save(requestId: string, raw: unknown[], results: ItemResult[]): Promise<void>;
-  load(requestId: string): Promise<StoredRecord[]>;
+  save(
+    requestId: string,
+    raw: unknown[],
+    results: ItemResult[],
+    clientId?: string,
+  ): Promise<void>;
+  // With a clientId only that client's records are visible (tenant boundary, ADR 0006).
+  load(requestId: string, clientId?: string): Promise<StoredRecord[]>;
 }
 
 // "airports:<release>:sha256:<checksum>" (see airportProvenance) -> [dataset, release, checksum]
@@ -38,6 +44,7 @@ export class CalculationRecordRepository implements RecordStore {
     requestId: string,
     raw: unknown[],
     results: ItemResult[],
+    clientId?: string,
   ): Promise<void> {
     const client = await this.pool.connect();
     try {
@@ -79,8 +86,8 @@ export class CalculationRecordRepository implements RecordStore {
         await client.query(
           `INSERT INTO calculation_records
              (id, request_id, item_id, item_index, activity_type, methodology_release_id, implementation_version,
-              reference_release_ids, input_snapshot, result_snapshot, status, error_code)
-           VALUES (gen_random_uuid(), $1, $2, $11, $3, $4, $5, $6, $7, $8, $9, $10)`,
+              reference_release_ids, input_snapshot, result_snapshot, status, error_code, client_id)
+           VALUES (gen_random_uuid(), $1, $2, $11, $3, $4, $5, $6, $7, $8, $9, $10, $12)`,
           [
             requestId,
             n === 1 ? r.id : `${r.id}#${n}`,
@@ -93,6 +100,7 @@ export class CalculationRecordRepository implements RecordStore {
             r.status,
             r.error?.code ?? null,
             i,
+            clientId ?? null,
           ],
         );
       }
@@ -105,10 +113,11 @@ export class CalculationRecordRepository implements RecordStore {
     }
   }
 
-  async load(requestId: string): Promise<StoredRecord[]> {
+  async load(requestId: string, clientId?: string): Promise<StoredRecord[]> {
     const { rows } = await this.pool.query<StoredRecord>(
-      'SELECT * FROM calculation_records WHERE request_id = $1 ORDER BY item_index',
-      [requestId],
+      `SELECT * FROM calculation_records WHERE request_id = $1
+         AND ($2::text IS NULL OR client_id = $2) ORDER BY item_index`,
+      [requestId, clientId ?? null],
     );
     return rows;
   }

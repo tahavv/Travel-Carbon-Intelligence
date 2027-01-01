@@ -3,12 +3,18 @@ import pg from 'pg';
 import { ApprovalService } from './approval.service.js';
 import { ExtractionsController } from './extractions.controller.js';
 import { HttpObjectStorage, OBJECT_STORAGE } from './object-storage.js';
+import { MetricsController } from './metrics.controller.js';
 import { ReleasesController } from './releases.controller.js';
 import { PG_POOL } from './review.tokens.js';
 import { SourcesController } from './sources.controller.js';
 
 @Module({
-  controllers: [SourcesController, ExtractionsController, ReleasesController],
+  controllers: [
+    SourcesController,
+    ExtractionsController,
+    ReleasesController,
+    MetricsController,
+  ],
   providers: [
     {
       provide: PG_POOL, // pg.Pool connects lazily, so the app starts (and non-review tests run) without a database.

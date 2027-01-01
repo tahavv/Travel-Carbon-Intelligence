@@ -4,6 +4,7 @@ import { DispatcherService } from '../methodologies/dispatcher.service.js';
 import { MethodologiesModule } from '../methodologies/methodologies.module.js';
 import { AirportsModule } from '../reference-data/airports.module.js';
 import { PROVIDERS } from '../providers/provider-adapter.js';
+import { ProviderHealthController } from '../providers/health.js';
 import { TimAdapter } from '../providers/tim/tim.adapter.js';
 import { PG_POOL } from '../review/review.tokens.js';
 import {
@@ -20,7 +21,7 @@ const noStore: RecordStore = { save: async () => {}, load: async () => [] };
 
 @Module({
   imports: [MethodologiesModule, AirportsModule],
-  controllers: [CalculationsController],
+  controllers: [CalculationsController, ProviderHealthController],
   providers: [
     CalculationsService,
     ReplayService,

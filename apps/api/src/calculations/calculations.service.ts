@@ -10,6 +10,7 @@ import {
   type RecordStore,
 } from './calculation-record.repository.js';
 import { DispatcherService } from '../methodologies/dispatcher.service.js';
+import { metrics } from '../common/metrics.js';
 import { aggregate } from './aggregation.js';
 import { runItems } from './multi-item.js';
 
@@ -22,12 +23,20 @@ export class CalculationsService {
 
   async calculate(
     req: CalculationRequestEnvelope,
+    clientId?: string,
   ): Promise<CalculationResponse> {
     const opts = CalculationOptionsSchema.parse(req.options ?? {});
     const full = await runItems(req.items, this.dispatcher, opts.carbon_unit);
     const calculationId = randomUUID();
     // The full trace is always stored; include_audit only hides it in the response.
-    await this.store.save(calculationId, req.items, full);
+    await this.store.save(calculationId, req.items, full, clientId);
+    for (const i of full)
+      metrics.inc('calculation_items_total', {
+        activity: i.type,
+        methodology: i.methodology?.id ?? 'none',
+        status: i.status,
+        ...(i.error ? { error: i.error.code } : {}),
+      });
     const items = full.map((i) => {
       if (opts.include_audit) return i;
       const { audit: _audit, ...rest } = i;

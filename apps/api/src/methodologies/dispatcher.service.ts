@@ -19,6 +19,7 @@ import {
   PROVIDERS,
   type ProviderAdapter,
 } from '../providers/provider-adapter.js';
+import { providerHealth } from '../providers/health.js';
 import { providerProvenance } from '../providers/provenance.js';
 import { resolveRelease } from './release-resolver.js';
 
@@ -146,8 +147,10 @@ export class DispatcherService {
     const out = await provider.calculate(item);
     if (!out.ok) {
       const m = mapProviderError(out);
+      providerHealth.record(provider.providerKey, false, m.code);
       return this.failure(item, m.code, m.message, m.status);
     }
+    providerHealth.record(provider.providerKey, true);
     const conv = convertMass(out.emissionsGrams, 'g', unit);
     return {
       id: item.id,

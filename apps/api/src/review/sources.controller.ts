@@ -10,6 +10,7 @@ import {
 import type pg from 'pg';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../common/validation.js';
+import { decodeUpload } from './uploads.js';
 import { PG_POOL } from './review.tokens.js';
 import { InternalAuthGuard } from './internal-auth.guard.js';
 import { OBJECT_STORAGE, type ObjectStorage } from './object-storage.js';
@@ -43,7 +44,7 @@ export class SourcesController {
   @Post()
   @HttpCode(200)
   async register(@Body(new ZodValidationPipe(Body_)) b: Input) {
-    const data = Buffer.from(b.content_base64, 'base64');
+    const data = decodeUpload(b.media_type, b.content_base64);
     const checksum = createHash('sha256').update(data).digest('hex');
     const existing = await this.pool.query(
       'SELECT * FROM source_documents WHERE checksum_sha256 = $1',

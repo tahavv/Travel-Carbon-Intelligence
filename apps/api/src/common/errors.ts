@@ -49,6 +49,8 @@ export class ApiErrorFilter implements ExceptionFilter {
         message: exception.message,
       };
     }
-    host.switchToHttp().getResponse<Response>().status(status).json(body);
+    const res = host.switchToHttp().getResponse<Response>();
+    res.locals.errorCode = body.code;
+    res.status(status).json(body);
   }
 }

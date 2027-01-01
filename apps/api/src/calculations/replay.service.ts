@@ -40,8 +40,8 @@ export class ReplayService {
     @Inject(REGISTRY) private readonly registry: Registry,
   ) {}
 
-  async records(requestId: string): Promise<StoredRecord[]> {
-    const rows = await this.store.load(requestId);
+  async records(requestId: string, clientId?: string): Promise<StoredRecord[]> {
+    const rows = await this.store.load(requestId, clientId);
     if (!rows.length)
       throw new ApiError(404, 'NOT_FOUND', `No calculation "${requestId}"`);
     return rows;
@@ -49,9 +49,9 @@ export class ReplayService {
 
   // approved release: recompute with the release pinned to the stored version.
   // deprecated / withdrawn / unknown release / non-success: return the stored result, never recompute (D1).
-  async replay(requestId: string): Promise<ReplayItem[]> {
+  async replay(requestId: string, clientId?: string): Promise<ReplayItem[]> {
     const out: ReplayItem[] = [];
-    for (const row of await this.records(requestId)) {
+    for (const row of await this.records(requestId, clientId)) {
       const stored = row.result_snapshot;
       const m = stored.methodology;
       const rel =
