@@ -340,7 +340,7 @@ components:
       type: object
       required: [aggregation_status]
       properties:
-        aggregation_status: { type: string, enum: [compatible, partial, incompatible] }
+        aggregation_status: { type: string, enum: [compatible, partial, incompatible, none_summable] }
         value: { type: number }
         unit: { type: string, enum: [g, kg, t] }
         gas_basis: { type: string }

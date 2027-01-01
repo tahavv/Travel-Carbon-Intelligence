@@ -55,7 +55,12 @@ export const ItemResultSchema = z
 export type ItemResult = z.infer<typeof ItemResultSchema>;
 
 export const TotalSchema = z.strictObject({
-  aggregation_status: z.enum(['compatible', 'partial', 'incompatible']),
+  aggregation_status: z.enum([
+    'compatible',
+    'partial',
+    'incompatible',
+    'none_summable',
+  ]),
   value: z.number().optional(),
   unit: CarbonUnitSchema.optional(),
   gas_basis: z.string().optional(),

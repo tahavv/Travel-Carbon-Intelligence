@@ -26,7 +26,7 @@ pnpm --filter api start:dev
 | S4 | US1 | Unknown airport code | Item `failed`, `REFERENCE_DATA_NOT_FOUND`, no number |
 | S5 | US1 | Input unsupported by methodology (e.g. multi-leg in first milestone) | Item `unsupported`, `UNSUPPORTED_INPUT_COMBINATION`, no fallback |
 | S6 | US2 | Same request with `include_audit: true`, then GET `/v1/calculations/{id}` | Audit lists factor/source references; stored result identical |
-| S7 | US3 | Three items: supported, unsupported, incompatible boundary | Per-item outcomes; total `partial`/`incompatible` with excluded ids |
+| S7 | US3 | Three items: supported, unsupported, incompatible boundary | Per-item outcomes; total `partial`/`incompatible` (or `none_summable` when nothing can be added) with excluded ids |
 | S8 | US4 | GET `/v1/methodologies`, pin a release; request unknown and unapproved release | Pinned release used; errors `METHODOLOGY_VERSION_NOT_FOUND` / `METHODOLOGY_NOT_APPROVED` |
 | S9 | US5 | Provider adapter against mock: success, timeout, 5xx | Labelled provider result; `unavailable` on failure; no substitution |
 | S10 | US6 | Register a source, run extraction on gold-set pages, inspect draft + report | Every candidate has evidence; missing data = unknown; flags raised |

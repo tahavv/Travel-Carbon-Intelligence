@@ -1,7 +1,8 @@
 import type { ItemResult } from '@travel-emissions/contracts';
 
 export interface Total {
-  aggregation_status: 'compatible' | 'partial' | 'incompatible';
+  aggregation_status:
+    'compatible' | 'partial' | 'incompatible' | 'none_summable';
   value?: number;
   unit?: 'g' | 'kg' | 't';
   gas_basis?: string;
@@ -39,8 +40,11 @@ export function aggregate(items: ItemResult[]): Total {
   });
   const groups = new Map<string, ItemResult[]>();
   for (const i of known) groups.set(key(i), [...(groups.get(key(i)) ?? []), i]);
-  if (groups.size !== 1) {
-    for (const i of groups.size > 1 ? known : [])
+  // Nothing to add up (all items failed or have an unknown boundary): not a conflict.
+  if (groups.size === 0)
+    return { aggregation_status: 'none_summable', excluded_items: excluded };
+  if (groups.size > 1) {
+    for (const i of known)
       excluded.push({ id: i.id, reason: 'boundary differs from other items' });
     return { aggregation_status: 'incompatible', excluded_items: excluded };
   }
