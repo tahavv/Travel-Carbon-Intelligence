@@ -1,0 +1,40 @@
+S1 explicit methodology
+  {"calculation_id":"f8baff07-a03e-4717-8879-6c5e20d2f22a","status":"success","total":{"aggregation_status":"compatible","value":376.244061762031,"unit":"kg","gas_basis":"CO2e","lifecycle_scope":"TTW","included_item_ids":["a"]},"items":[{"id":"a","type":"flight","status":"success","methodology":{"id":"defra","version":"2026","implementation_version":"1.0.0"},"emissions":{"value":376.244061762031,"unit":"kg","gas_basis":"CO2e","lifecycle_scope":"TTW","non_co2_included":false},"distance":{"value":5834.145786354953,"unit":"km"},"warnings":[],"assumptions":[],"reference_data":["airports:2027-01-01:sha256:3d01d6ac5102e2e3691b9dcb11df1a021ba45022831c9db815965280ba171043","sha256:abaaab8bc40539637b1c
+  PASS  status success
+  PASS  methodology id + release + implementation_version
+  PASS  distance in km
+S3 missing methodology on one of two items; missing items array
+  {"calculation_id":"99e3b583-84e2-4caa-bb6c-993a8b4e279b","status":"partial","total":{"aggregation_status":"partial","value":376.244061762031,"unit":"kg","gas_basis":"CO2e","lifecycle_scope":"TTW","included_item_ids":["ok"],"excluded_items":[{"id":"x","reason":"item failed: INVALID_INPUT"}]},"items":[{"id":"x","type":"flight","status":"failed","error":{"code":"INVALID_INPUT","message":"Item failed validation"},"warnings":[],"assumptions":[]},{"id":"ok","type":"flight","status":"success","methodology":{"id":"defra","version":"2026","implementation_version":"1.0.0"},"emissions":{"value":376.244061762031,"unit":"kg","gas_basis":"CO2e","lifecycle_scope":"TTW","non_co2_included":false},"distance":
+  PASS  item x failed INVALID_INPUT
+  PASS  other item calculated
+  {"status":400,"body":{"code":"INVALID_INPUT","message":"Request validation failed","details":[{"path":"items","message":"Invalid input: expected array, received undefined"}]}}
+  PASS  missing items => 400 INVALID_INPUT
+S4 unknown airport
+  {"id":"u","type":"flight","status":"failed","error":{"code":"REFERENCE_DATA_NOT_FOUND","message":"Leg 1 origin: airport code NOT_FOUND"},"warnings":[],"assumptions":[]}
+  PASS  failed REFERENCE_DATA_NOT_FOUND, no number
+S5 unsupported input (multi-leg is now supported by DEFRA; ADEME 20-50 seat band on a >5000 km route has no published factor)
+  {"id":"m","type":"flight","status":"unsupported","error":{"code":"UNSUPPORTED_INPUT_COMBINATION","message":"Leg 1: ADEME V23.6 has no factor for seat_band 20-50 at 5834.1 km"},"warnings":[],"assumptions":[]}
+  PASS  unsupported UNSUPPORTED_INPUT_COMBINATION, no fallback
+S6 include_audit + GET by id
+  {"factor_references":[{"id":"defra-2026.air.international.economy.without-rf","value":0.06449,"unit":"kgCO2e/passenger.km","conditions":{"haul":"international","cabin_class":"economy","radiative_forcing":false}}],"source_references":[{"factor_id":"defra-2026.air.international.economy.without-rf","source_id":"defra-2026-full-set","sheet":"Business travel- air","row":33,"excerpt":"international / Economy class: Without RF kg CO2e per passenger.km = 0.06449"}],"calculation_steps":[{"leg":1,"haul":"international","cabin_class":"economy","distance_km":5834.145786354953,"factor_id":"defra-2026.air.international.economy.without-rf","factor_value":0.06449,"passengers":1,"emissions_kg":376.2440617620
+  PASS  audit lists factor and source references
+  PASS  stored result identical
+  [{"id":"a","mode":"recomputed","stored":{"id":"a","type":"flight","audit":{"raw_distance":{"unit":"km","basis":"sum of leg great-circle distances","value":5834.145786354953},"unit_conversions":[{"to":"kg","from":"kg","input":376.244061762031,"factor":1,"output":376.244061762031}],"calculation_steps":[{"leg":1,"haul":"international","formula":"distance_km x factor x passengers","factor_id":"defra-2026.air.international.economy.without-rf","passengers":1,"cabin_class":"economy","distance_km":5834.145786354953,"emissions_kg":376.244061762031,"factor_value":0.06449}],"factor_references":[{"id":"defra-2026.air.international.economy.without-rf","unit":"kgCO2e/passenger.km","value":0.06449,"conditi
+  PASS  replay returns 200
+S7 supported + unsupported + incompatible boundary
+  {"status":"partial","total":{"aggregation_status":"partial","value":376.244061762031,"unit":"kg","gas_basis":"CO2e","lifecycle_scope":"TTW","included_item_ids":["sup"],"excluded_items":[{"id":"uns","reason":"item unsupported: UNSUPPORTED_INPUT_COMBINATION"},{"id":"inc","reason":"boundary contains \"unknown\""}]},"items":[["sup","success"],["uns","unsupported"],["inc","success"]]}
+  PASS  per-item outcomes
+  PASS  total partial, ids excluded (unsupported item; ADEME boundary has "unknown", so not addable to DEFRA)
+S8 discovery, pin, unknown release
+  [["ademe",["V23.6:approved"]],["defra",["2026:approved"]]]
+  PASS  defra + ademe listed
+  PASS  pinned release used
+  {"id":"p","type":"flight","status":"unsupported","error":{"code":"METHODOLOGY_VERSION_NOT_FOUND","message":"No release \"9999\" for \"defra\""},"warnings":[],"assumptions":[]}
+  PASS  unknown release => METHODOLOGY_VERSION_NOT_FOUND
+S13 MCP (stdio, separate process) vs REST
+  PASS  tools discovered
+  {"rest":[{"value":376.244061762031,"unit":"kg","gas_basis":"CO2e","lifecycle_scope":"TTW","non_co2_included":false},{"value":86.05581336468227,"unit":"kg","gas_basis":"CO2e","lifecycle_scope":"other","non_co2_included":"unknown"}],"mcp":[{"value":376.244061762031,"unit":"kg","gas_basis":"CO2e","lifecycle_scope":"TTW","non_co2_included":false},{"value":86.05581336468227,"unit":"kg","gas_basis":"CO2e","lifecycle_scope":"other","non_co2_included":"unknown"}]}
+  PASS  identical result (ignoring calculation_id)
+  PASS  invalid envelope rejected
+
+ALL PASSED

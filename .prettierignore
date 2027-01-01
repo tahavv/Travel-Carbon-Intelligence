@@ -8,3 +8,5 @@ pnpm-lock.yaml
 docs
 specs
 dontTouch.md
+docs/methodologies/
+packages/sdk/src/operations.generated.ts

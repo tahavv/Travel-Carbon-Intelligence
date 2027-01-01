@@ -20,19 +20,19 @@ Only `approved` releases are calculated. `deprecated` and `withdrawn` releases a
 
 ## 2. What exists (by phase)
 
-| Phase    | Content                                                                                                                                       | Status                                                   |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 1–3      | Monorepo, contracts (Zod), registry schema + linter, airports reference data, `/health`, `/ready`, `/v1/airports/search`, `/v1/methodologies` | done                                                     |
-| 4        | DEFRA + ADEME registry releases, approved                                                                                                     | done                                                     |
-| 5        | `POST /v1/calculations`: dispatcher, calculators, multi-item, aggregation, audit trace                                                        | done (T069 idempotency deferred, see ADR 0003)           |
-| 6        | Google TIM provider adapter (retry, error mapping, provenance)                                                                                | done, **never called live** (no key)                     |
-| 7        | Python worker: PDF/XLSX parsers, source-located blocks                                                                                        | done (Docling and Tesseract paths never run)             |
-| 8        | LLM extraction, validation, cross-check, draft package, review endpoints, approval gate                                                       | done, **live LLM run not verified after the last fixes** |
-| 9        | Persistent `calculation_records` (append-only), GET by id, replay, audit export, license guard                                                | done                                                     |
-| 10       | API keys, rate limits, tenant boundary, upload checks, logs, metrics, provider health, ops docs                                               | done                                                     |
-| 11       | MCP server, SDK, generated methodology docs, quickstart (T135–T142)                                                                           | **not started**                                          |
-| Final    | Run scenarios S1–S13, release checklist, constitution check, SC-001..012 (T143–T146)                                                          | **not started**                                          |
-| Deferred | T069 idempotency, T071d activity-agnostic test                                                                                                | deferred on purpose                                      |
+| Phase    | Content                                                                                                                                       | Status                                                                   |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1–3      | Monorepo, contracts (Zod), registry schema + linter, airports reference data, `/health`, `/ready`, `/v1/airports/search`, `/v1/methodologies` | done                                                                     |
+| 4        | DEFRA + ADEME registry releases, approved                                                                                                     | done                                                                     |
+| 5        | `POST /v1/calculations`: dispatcher, calculators, multi-item, aggregation, audit trace                                                        | done (T069 idempotency deferred, see ADR 0003)                           |
+| 6        | Google TIM provider adapter (retry, error mapping, provenance)                                                                                | done, **never called live** (no key)                                     |
+| 7        | Python worker: PDF/XLSX parsers, source-located blocks                                                                                        | done (Docling and Tesseract paths never run)                             |
+| 8        | LLM extraction, validation, cross-check, draft package, review endpoints, approval gate                                                       | done, **live LLM run not verified after the last fixes**                 |
+| 9        | Persistent `calculation_records` (append-only), GET by id, replay, audit export, license guard                                                | done                                                                     |
+| 10       | API keys, rate limits, tenant boundary, upload checks, logs, metrics, provider health, ops docs                                               | done                                                                     |
+| 11       | MCP server (`apps/mcp`), TS SDK (`packages/sdk`), generated methodology docs (`docs/methodologies`), developer quickstart                     | done                                                                     |
+| Final    | Scenarios S1-S13 run, release checklists, constitution check, SC-001..012 (`specs/001-travel-emissions-mvp/validation-report.md`)             | done. SC-002 not verifiable (no published worked example), SC-012 partly |
+| Deferred | T069 idempotency (decision recorded in ADR 0003; nothing implemented)                                                                         | deferred by decision                                                     |
 
 Task list with notes on what is unverified: `specs/001-travel-emissions-mvp/tasks.md`.
 

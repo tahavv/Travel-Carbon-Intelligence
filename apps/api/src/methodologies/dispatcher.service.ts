@@ -42,6 +42,8 @@ export class DispatcherService {
     @Optional()
     @Inject(PROVIDERS)
     private readonly providers: ProviderAdapter[] = [],
+    // Additional activity types register here; existing implementations are not edited (FR-041).
+    @Optional() private readonly extra: ActivityCalculator[] = [],
   ) {}
 
   private failure(
@@ -61,7 +63,7 @@ export class DispatcherService {
   }
 
   calculate(item: CalculationItem, unit: MassUnit = 'kg'): ItemResult {
-    const calc = CALCULATORS.find(
+    const calc = [...CALCULATORS, ...this.extra].find(
       (c) =>
         c.activityType === item.type && c.methodologyId === item.methodology.id,
     );
@@ -89,7 +91,7 @@ export class DispatcherService {
         'CALCULATION_FAILED',
         `Release implementation "${loaded.release.implementation.key}" does not match calculator "${calc.implementationKey}"`,
       );
-    if (!this.airports.loaded)
+    if (item.type === 'flight' && !this.airports.loaded)
       return this.failure(
         item,
         'REFERENCE_DATA_NOT_FOUND',

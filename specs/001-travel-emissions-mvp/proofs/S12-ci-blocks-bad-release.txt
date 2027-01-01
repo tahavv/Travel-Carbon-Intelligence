@@ -1,0 +1,11 @@
+$ lint:registry on tampered copy
+flight/defra/2026.yaml: content changed after publication; create a new release
+undefined
+C:\Users\user\.t3\worktrees\Travel-Carbon-Intelligence\t3-eeb86f12-2d9879cd3460185e\packages\methodology-sdk:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx src/cli.ts check C:/Users/user/AppData/Local/Temp/tmp.XI2nWGf2Dh/registry
+exit=1
+
+$ golden test on tampered copy
+Error: Registry failed validation:
+     58|   if (problems.length) throw new RegistryLoadError(problems);
+      Tests  no tests

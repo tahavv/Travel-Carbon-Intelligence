@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 C:/Users/user/.t3/worktrees/Travel-Carbon-Intelligence/t3-eeb86f12-2d9879cd3460185e/apps/api
+
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  18:37:01
+   Duration  2.61s (import 66%, tests 27%, transform 8%)
+

@@ -148,13 +148,13 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 - [X] T066 [US4] [P5-07] Add release pinning that resolves the exact release in `apps/api/src/methodologies/release-resolver.ts`
 - [X] T067 [US4] [P5-08] Add and test default release resolution when version omitted (effective-date based, reported in result) in `apps/api/src/methodologies/release-resolver.ts`
 - [X] T068 [US2] [P5-09] Add audit opt-in (`include_audit`) without altering the calculation in `apps/api/src/calculations/calculations.service.ts`
-- [ ] T069 [US1] [P5-10] Define idempotency key scope and persistence behavior in `docs/adr/0003-idempotency.md`; implement only after T114-T116 exist (stop if product decision is "not required")
+- [X] T069 [US1] [P5-10] Define idempotency key scope and persistence behavior in `docs/adr/0003-idempotency.md`; implement only after T114-T116 exist (stop if product decision is "not required") _(decision: not required for the MVP, deferred by decision, not implemented; recorded in `docs/adr/0003-idempotency.md`)_
 - [X] T070 [US1] [P5-11] Add API contract examples using verified values only (from T054 fixtures) in `specs/001-travel-emissions-mvp/contracts/examples/`
 - [X] T071 [US1] [P5-12] Add end-to-end tests: success, invalid request, unsupported method, missing version, partial multi-item failure in `tests/integration/calculations.e2e.spec.ts`
 - [X] T071a [US1] [P5-12] Add determinism test: identical inputs and pinned versions give byte-identical results across repeated runs (FR-011, SC-006) in `tests/integration/determinism.spec.ts`
 - [X] T071b [US1] [P5-12] Add guard test that calculation-plane modules (`apps/api/src/calculations/`, `methodologies/`, `reference-data/`) import no LLM client or extraction code and need none at runtime (FR-010, FR-033, SC-011) in `tests/contract/no-llm-in-calc-path.spec.ts`
 - [X] T071c [US3] [P5-12] Add suite-level test that no item ever returns a numeric result from a methodology other than the one requested, internal or provider (SC-005) in `tests/integration/no-substitution.spec.ts` — covered by the DEFRA+ADEME mixed-request test in calculations.e2e.spec.ts
-- [ ] T071d [US1] [P5-12] Add activity-agnostic test: a test-only structural activity type registers and dispatches without edits to existing flight implementations and with no numeric values (FR-041, SC-008) in `tests/contract/activity-agnostic.spec.ts`
+- [X] T071d [US1] [P5-12] Add activity-agnostic test: a test-only structural activity type registers and dispatches without edits to existing flight implementations and with no numeric values (FR-041, SC-008) in `tests/contract/activity-agnostic.spec.ts` _(test is `apps/api/test/activity-agnostic.spec.ts`; dispatcher takes extra calculators)_
 
 **Checkpoint (acceptance)**: documented endpoint with single/multi items, explicit methods/versions, qualified totals, predictable errors.
 
@@ -277,14 +277,14 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 **Purpose**: REST and MCP expose identical calculation behavior; developers integrate using generated contracts.
 
-- [ ] T135 [US7] [P11-01] Define MCP tool contract for discovery and calculation in `apps/mcp/src/contract.ts`
-- [ ] T136 [US7] [P11-02] Implement MCP calculation tool calling the same application service as REST in `apps/mcp/src/tools/calculate.ts`
-- [ ] T137 [P] [US7] [P11-03] Implement MCP methodology discovery tool in `apps/mcp/src/tools/methodologies.ts`
-- [ ] T138 [US7] [P11-04] Add MCP contract tests including REST/MCP parity and rejection of missing methodology in `tests/contract/mcp.spec.ts`
-- [ ] T139 [P] [P11-05] (optional, not in spec) Generate TypeScript client from OpenAPI in `packages/sdk/`
-- [ ] T140 [P11-06] (optional, not in spec) Add SDK usage examples (one flight calculation, error handling) in `packages/sdk/examples/`
-- [ ] T141 [P] [US4] [P11-07] Generate methodology documentation pages from registry/schema data in `docs/methodologies/`
-- [ ] T142 [P11-08] Write end-to-end developer quickstart (API key, first request, audit response) in `docs/developer-quickstart.md`
+- [X] T135 [US7] [P11-01] Define MCP tool contract for discovery and calculation in `apps/mcp/src/contract.ts` _(MCP SDK, stdio; ADR 0007)_
+- [X] T136 [US7] [P11-02] Implement MCP calculation tool calling the same application service as REST in `apps/mcp/src/tools/calculate.ts`
+- [X] T137 [P] [US7] [P11-03] Implement MCP methodology discovery tool in `apps/mcp/src/tools/methodologies.ts`
+- [X] T138 [US7] [P11-04] Add MCP contract tests including REST/MCP parity and rejection of missing methodology in `tests/contract/mcp.spec.ts` _(tests live in `apps/mcp/test/mcp.spec.ts`)_
+- [X] T139 [P] [P11-05] (optional, not in spec) Generate TypeScript client from OpenAPI in `packages/sdk/`
+- [X] T140 [P11-06] (optional, not in spec) Add SDK usage examples (one flight calculation, error handling) in `packages/sdk/examples/`
+- [X] T141 [P] [US4] [P11-07] Generate methodology documentation pages from registry/schema data in `docs/methodologies/`
+- [X] T142 [P11-08] Write end-to-end developer quickstart (API key, first request, audit response) in `docs/developer-quickstart.md`
 
 **Checkpoint (acceptance)**: REST and MCP behave identically; developers can integrate from generated contracts and examples.
 
@@ -292,10 +292,10 @@ description: "Task list for Travel Emissions Intelligence MVP, aligned to docs/T
 
 ## Final Phase: Release checks and validation
 
-- [ ] T143 Run every scenario S1-S13 in `specs/001-travel-emissions-mvp/quickstart.md` and record results in `specs/001-travel-emissions-mvp/validation-report.md`
-- [ ] T144 Complete the `docs/TASKS.md` cross-phase release checklist for each methodology before marking it production-ready, recorded in `registry/flight/<methodology>/RELEASE_CHECKLIST.md`
-- [ ] T145 Verify constitution compliance (no invented data, no LLM in the calculation path, no silent substitution) and record in `specs/001-travel-emissions-mvp/constitution-check.md`
-- [ ] T146 Update generated API and registry documentation and confirm `spec.md` success criteria SC-001 to SC-012 are met
+- [X] T143 Run every scenario S1-S13 in `specs/001-travel-emissions-mvp/quickstart.md` and record results in `specs/001-travel-emissions-mvp/validation-report.md` _(S2 partial: no published worked example exists; see report)_
+- [X] T144 Complete the `docs/TASKS.md` cross-phase release checklist for each methodology before marking it production-ready, recorded in `registry/flight/<methodology>/RELEASE_CHECKLIST.md`
+- [X] T145 Verify constitution compliance (no invented data, no LLM in the calculation path, no silent substitution) and record in `specs/001-travel-emissions-mvp/constitution-check.md`
+- [X] T146 Update generated API and registry documentation and confirm `spec.md` success criteria SC-001 to SC-012 are met _(SC-002 not verifiable, SC-012 partly; see report)_
 
 ---
 
