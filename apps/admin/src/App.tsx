@@ -8,6 +8,7 @@ import {
   useNavigate,
 } from 'react-router';
 import { api } from './api';
+import { Calculate } from './pages/Calculate';
 import { Compare } from './pages/Compare';
 import { Login } from './pages/Login';
 import { Releases } from './pages/Releases';
@@ -63,6 +64,7 @@ export function App() {
           ['sources', 'Sources'],
           ['runs', 'Runs'],
           ['releases', 'Releases'],
+          ['calculate', 'Calculation test'],
           ['settings', 'Settings'],
         ].map(([p, l]) => (
           <NavLink
@@ -93,6 +95,7 @@ export function App() {
           <Route path="/runs/:id" element={<RunPipeline />} />
           <Route path="/runs/:id/review" element={<Review />} />
           <Route path="/compare" element={<Compare />} />
+          <Route path="/calculate" element={<Calculate />} />
           <Route path="/releases" element={<Releases />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<p>Not found.</p>} />

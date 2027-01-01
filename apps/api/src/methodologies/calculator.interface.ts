@@ -31,6 +31,8 @@ export interface ActivityCalculator {
   // Must equal the release's `implementation.key`.
   readonly implementationKey: string;
   readonly implementationVersion: string;
+  // Allowed values of inputs this implementation narrows (shown in forms). Others come from contracts.
+  readonly inputOptions?: Record<string, readonly string[]>;
   calculate(ctx: CalculationContext): CalculationOutcome;
 }
 

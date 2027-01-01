@@ -34,6 +34,15 @@ const toBase64 = (buf: ArrayBuffer) => {
   return btoa(s);
 };
 
+type StepState = 'todo' | 'active' | 'done' | 'failed';
+const STEPS = ['Uploading file', 'Stored in S3', 'Run started'] as const;
+interface Allowed {
+  models: string[];
+  prompt_versions: string[];
+}
+// Extraction reads pdf and xlsx only (spec 004).
+export const EXTRACTABLE = ['pdf', 'xlsx'];
+
 export function Sources() {
   const [items, setItems] = useState<Source[]>([]);
   const [file, setFile] = useState<File | null>(null);
@@ -46,6 +55,15 @@ export function Sources() {
     licenceUrl: '',
     status: 'pending',
   });
+  const [start, setStart] = useState(true);
+  const [allowed, setAllowed] = useState<Allowed>({
+    models: [],
+    prompt_versions: [],
+  });
+  const [model, setModel] = useState('');
+  const [prompt, setPrompt] = useState('');
+  const [steps, setSteps] = useState<StepState[] | null>(null);
+  const [runId, setRunId] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<{
     kind: 'err' | 'info';
@@ -58,6 +76,9 @@ export function Sources() {
     );
   useEffect(() => {
     load();
+    api<{ allowed: Allowed }>('GET', '/internal/settings')
+      .then((r) => setAllowed(r.allowed))
+      .catch(() => undefined);
   }, []);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) =>
     setF({ ...f, [k]: e.target.value });
@@ -65,16 +86,29 @@ export function Sources() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setMsg(null);
+    setSteps(null);
+    setRunId(null);
     const errs: Record<string, string> = {};
     if (!file) errs.file = 'Choose a file';
     else if (!mediaTypeOf(file.name))
       errs.file = 'Only pdf, xlsx, csv or html files';
+    else if (start && !EXTRACTABLE.includes(mediaTypeOf(file.name)))
+      errs.file =
+        'Extraction reads pdf or xlsx: pick one, or untick “Start extraction”';
     if (!f.publisher.trim()) errs.publisher = 'Publisher is required';
     if (!f.title.trim()) errs.title = 'Title is required';
     if (f.year && !/^\d{4}$/.test(f.year)) errs.year = 'Use a four-digit year';
     setErrors(errs);
     if (Object.keys(errs).length || !file) return;
+    const mark = (i: number, st: StepState) =>
+      setSteps((p) =>
+        (p ?? STEPS.map(() => 'todo' as StepState)).map((x, j) =>
+          j === i ? st : x,
+        ),
+      );
+    let step = 0;
     try {
+      setSteps(STEPS.map((_, i) => (i === 0 ? 'active' : 'todo')));
       const r = await api<Source & { created: boolean }>(
         'POST',
         '/internal/sources',
@@ -91,6 +125,25 @@ export function Sources() {
           content_base64: toBase64(await file.arrayBuffer()),
         },
       );
+      mark(0, 'done');
+      mark(1, 'done');
+      if (start) {
+        step = 2;
+        mark(2, 'active');
+        const run = await api<{ id: string }>('POST', '/internal/extractions', {
+          source_document_id: r.id,
+          ...(model || prompt
+            ? {
+                settings: {
+                  ...(model ? { model } : {}),
+                  ...(prompt ? { prompt_version: prompt } : {}),
+                },
+              }
+            : {}),
+        });
+        mark(2, 'done');
+        setRunId(run.id);
+      }
       if (r.created)
         setMsg({
           kind: 'info',
@@ -105,6 +158,7 @@ export function Sources() {
         });
       load();
     } catch (err) {
+      mark(step, 'failed');
       const a = err as ApiFailure;
       const fields = Object.fromEntries(
         (a.details ?? []).map((d) => [String(d.path), String(d.message)]),
@@ -182,7 +236,60 @@ export function Sources() {
             </select>
           </label>
         </div>
-        <button type="submit">Upload</button>
+        <fieldset className="row" style={{ border: 0, padding: 0 }}>
+          <label>
+            <input
+              type="checkbox"
+              checked={start}
+              onChange={(e) => setStart(e.target.checked)}
+            />
+            Start extraction right after upload
+          </label>
+          {start && allowed.models.length > 0 && (
+            <label>
+              Model
+              <select value={model} onChange={(e) => setModel(e.target.value)}>
+                <option value="">default</option>
+                {allowed.models.map((m) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {start && allowed.prompt_versions.length > 0 && (
+            <label>
+              Prompt version
+              <select
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+              >
+                <option value="">default</option>
+                {allowed.prompt_versions.map((m) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+            </label>
+          )}
+        </fieldset>
+        <button type="submit" disabled={steps?.includes('active')}>
+          {start ? 'Upload and start extraction' : 'Upload'}
+        </button>
+        {steps && (
+          <ol className="progress" aria-label="Upload progress">
+            {STEPS.map((l, i) =>
+              i < 2 || start ? (
+                <li key={l} className={steps[i]}>
+                  {l} <span className="muted">{steps[i]}</span>
+                </li>
+              ) : null,
+            )}
+            {runId && (
+              <li className="done">
+                <Link to={`/runs/${runId}`}>Open the live run and stages</Link>
+              </li>
+            )}
+          </ol>
+        )}
       </form>
       <div className="panel">
         <table>

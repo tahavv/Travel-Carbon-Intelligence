@@ -6,3 +6,4 @@ export * from './calculation-request.js';
 export * from './calculation-result.js';
 export * from './methodology.js';
 export * from './airport.js';
+export * from './input-fields.js';

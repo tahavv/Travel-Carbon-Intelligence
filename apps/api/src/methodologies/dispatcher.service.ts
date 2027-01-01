@@ -10,8 +10,7 @@ import type { AirportResolver } from '../reference-data/airport-resolver.js';
 import { AIRPORTS } from '../reference-data/airports.controller.js';
 import { airportProvenance } from '../reference-data/provenance.js';
 import type { ActivityCalculator } from './calculator.interface.js';
-import { ademeCalculator } from './implementations/flight/ademe/calculator.js';
-import { defraCalculator } from './implementations/flight/defra/calculator.js';
+import { CALCULATORS } from './implementations/index.js';
 import { REGISTRY } from './methodologies.controller.js';
 import type { LoadedRelease, Registry } from './registry-loader.js';
 import { mapProviderError } from '../providers/error-mapper.js';
@@ -22,8 +21,6 @@ import {
 import { providerHealth } from '../providers/health.js';
 import { providerProvenance } from '../providers/provenance.js';
 import { resolveRelease } from './release-resolver.js';
-
-const CALCULATORS: ActivityCalculator[] = [defraCalculator, ademeCalculator];
 
 const UNSUPPORTED: ErrorCode[] = [
   'UNKNOWN_METHODOLOGY',

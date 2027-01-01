@@ -1,0 +1,9 @@
+{
+ "id": "8654006d-9f46-44b2-842a-b98622c9f46e",
+ "status": "review",
+ "model": "stub",
+ "prompt": "v1",
+ "flags": [],
+ "out": "extractions/8654006d-9f46-44b2-842a-b98622c9f46e/draft.json"
+}
+{"id":"8654006d-9f46-44b2-842a-b98622c9f46e","source":{"id":"839efe30-0caa-4ce7-b2ae-dd1e2e0846e4","title":"Synthetic DEFRA-shaped excerpt (spec 004 proof)","publisher":"Synthetic","license_review_status":"approved"},"status":"review","settings":{"model":"stub","ocr_enabled":false,"prompt_version":"v1"},"parent_run_id":null,"created_by":"service","created_at":"2027-01-01T18:23:25.812Z","started_at":"2027-01-01T18:23:32.436Z","completed_at":"2027-01-01T18:23:32.810Z","queued_for_s":null,"error_summary":null,"cancel_requested":false,"stages":[{"stage":"upload","status":"succeeded","started_at":"2027-01-01T18:23:32.436Z","ended_at":"2027-01-01T18:23:32.436Z","duration_ms":0,"details":{"checksum

@@ -54,6 +54,21 @@ export const TIM_ATTRIBUTION = 'Google Travel Impact Model (CC BY-SA 4.0)';
 export class TimAdapter implements ProviderAdapter {
   readonly methodologyId = 'tim';
   readonly providerKey = 'google-tim';
+  readonly name = 'Google Travel Impact Model';
+  readonly publisher = 'Google';
+  readonly inputs = {
+    required: [
+      'origin',
+      'destination',
+      'operating_carrier',
+      'flight_number',
+      'passengers',
+      'cabin_class',
+      'travel_date',
+    ],
+    optional: [],
+  };
+  readonly inputOptions = { cabin_class: Object.keys(CABIN) };
 
   constructor(
     private readonly apiKey: string | undefined = process.env.TIM_API_KEY,
