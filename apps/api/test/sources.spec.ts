@@ -122,5 +122,19 @@ describe.skipIf(!process.env.DATABASE_URL)(
       await get('/internal/sources?cursor=garbage').expect(400);
       await get('/internal/sources', {}).expect(401);
     });
+
+    it('accepts a real-size upload (over the 100 kB JSON default) on /internal/sources only', async () => {
+      const big = csvSource(key, 'big', {
+        content_base64: Buffer.from('x'.repeat(600_000)).toString('base64'),
+      });
+      const ok = await post('/internal/sources', big);
+      expect(ok.status).toBe(200);
+      expect(ok.body.created).toBe(true);
+      const other = await post('/internal/extractions', {
+        source_document_id: randomUUID(),
+        pad: 'x'.repeat(200_000),
+      });
+      expect(other.status).toBe(413); // the default limit still applies everywhere else
+    });
   },
 );

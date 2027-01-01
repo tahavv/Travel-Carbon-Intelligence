@@ -31,6 +31,13 @@ describe('redact', () => {
     expect(out).toBe('a [redacted] b [redacted] c [redacted]');
   });
 
+  it('keeps Date values (timestamps from the database) intact', () => {
+    const d = new Date('2027-01-01T10:00:00Z');
+    expect(JSON.stringify(redactJson({ at: d }))).toBe(
+      '{"at":"2027-01-01T10:00:00.000Z"}',
+    );
+  });
+
   it('leaves ordinary text alone', () => {
     expect(redact('parsed 42 blocks on page 3')).toBe(
       'parsed 42 blocks on page 3',

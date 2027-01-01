@@ -45,7 +45,7 @@ export class ApiAccessGuard implements CanActivate {
       guarded(() =>
         this.limiter.enforce(
           `internal:${req.ip}`,
-          num('INTERNAL_RATE_LIMIT_PER_MIN', 60),
+          num('INTERNAL_RATE_LIMIT_PER_MIN', 600),
         ),
       );
       return true;

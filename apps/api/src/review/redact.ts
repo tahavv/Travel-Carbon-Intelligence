@@ -31,6 +31,7 @@ export function redact(text: string): string {
 export function redactJson<T>(value: T): T {
   if (typeof value === 'string') return redact(value) as T;
   if (Array.isArray(value)) return value.map(redactJson) as T;
+  if (value instanceof Date) return value; // keep timestamps intact (JSON-serialised later)
   if (value && typeof value === 'object')
     return Object.fromEntries(
       Object.entries(value).map(([k, v]) => [

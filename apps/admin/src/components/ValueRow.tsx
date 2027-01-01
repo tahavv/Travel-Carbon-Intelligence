@@ -59,6 +59,7 @@ export function ValueRow({
             <span className="muted">
               {d.approver} ({d.approver_type}) {fmtTime(d.decided_at)}
             </span>
+            <div className="muted">checks: {d.checks.join(', ') || '—'}</div>
             {d.note && <div className="muted">{d.note}</div>}
           </div>
         )}

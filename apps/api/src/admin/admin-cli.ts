@@ -6,9 +6,11 @@ import { hashPassword } from './admin-session.js';
 // pnpm --filter @travel-emissions/api run admin -- create --email you@example.test --name "Your Name"
 // pnpm --filter @travel-emissions/api run admin -- disable --email you@example.test
 // The password is read from stdin (not echoed on a terminal) and never stored in clear.
+// pnpm forwards a literal `--`; drop it.
+const args = process.argv.slice(2).filter((a) => a !== '--');
 const arg = (n: string) => {
-  const i = process.argv.indexOf(`--${n}`);
-  return i > 0 ? process.argv[i + 1] : undefined;
+  const i = args.indexOf(`--${n}`);
+  return i >= 0 ? args[i + 1] : undefined;
 };
 
 function readPassword(): Promise<string> {
@@ -39,7 +41,7 @@ function readPassword(): Promise<string> {
   });
 }
 
-const [cmd] = process.argv.slice(2);
+const [cmd] = args;
 const email = arg('email')?.trim().toLowerCase();
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 try {

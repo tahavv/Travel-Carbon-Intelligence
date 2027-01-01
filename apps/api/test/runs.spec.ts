@@ -289,6 +289,9 @@ describe.skipIf(!process.env.DATABASE_URL)(
           publish: 'skipped',
         });
         expect(d.stages[1].duration_ms).toBeGreaterThan(0);
+        // timestamps survive redaction as ISO strings (not {})
+        expect(typeof d.stages[1].started_at).toBe('string');
+        expect(typeof d.created_at).toBe('string');
         expect(d.stages[2].details.error).toBe('boom');
         expect(d.source).toMatchObject({
           title: key,
