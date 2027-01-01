@@ -1,12 +1,3 @@
-<!--
-SYNC IMPACT REPORT (temporary; remove before commit)
-Version change: 1.0.0 -> 2.0.0 (Principle III redefined: AI may approve under owner delegation, 2026-12-31)
-Modified principles: none renamed (all template placeholders replaced)
-Added sections: Core Principles I-VII, Technology & Data Constraints, Development Workflow & Quality Gates, Governance
-Removed sections: none
-Deferred TODOs: none. Open product decisions (ADEME/DEFRA releases, TIM terms, auth/tenant model,
-  hosting) are tracked in docs/PRD.md section 11 and are deliberately NOT decided here.
--->
 # Travel Carbon Intelligence Constitution
 
 Source documents: `docs/PRD.md` and `docs/ARCHITECTURE.md`. This constitution distills their
@@ -83,17 +74,43 @@ MUST have timeouts, bounded retries, explicit failure states, and mocked integra
 libraries and services SHOULD be reused over reimplementation, but code and data licenses MUST be
 reviewed separately and recorded before any dataset is redistributed.
 
+### VIII. Operable Surfaces: Admin Console and API Sandbox
+
+The admin console is a TypeScript web client over the API, not a third runtime for domain logic
+(Principle I unchanged). It MUST hold no calculation, extraction, or approval logic: every action
+(document upload, worker trigger, review, approval, configuration) MUST go through authenticated
+API endpoints that enforce the rules, and approvals made in the console MUST produce the same
+recorded approval as any other path (Principle III). Worker runs MUST be observable as a pipeline:
+each stage persists server-side its status, timestamps, logs, and for LLM calls the model, prompt
+version, and input/output references, so the console renders stored run state rather than
+inferring it. Logs and traces shown in any UI MUST redact secrets, keys, and tokens. Console
+configuration changes MUST be recorded (who, when, old and new value) and MUST NOT alter published
+releases or the calculation path.
+
+The public API reference (Scalar) MAY be exposed in production as a sandbox only if calls require
+authentication, internal extraction/approval endpoints are absent from the production spec,
+sandbox credentials are scoped and rate-limited, and user customization is locked (no arbitrary
+server URLs, no persisted credentials). Developer conveniences such as a prefilled or persisted
+token MUST be enabled only outside production, sourced from an uncommitted environment variable,
+and rejected by production configuration checks.
+
+Rationale: admins need to operate and audit the document pipeline without weakening the approval
+and provenance guarantees, and a public sandbox must not become an unauthenticated entry point.
+
 ## Technology & Data Constraints
 
 - Stack: NestJS/TypeScript API, Python worker, PostgreSQL (metadata, calculation records, review
   state), Git-versioned YAML/JSON registry (initial source of truth), S3-compatible object storage
-  for source documents, Docker Compose locally, GitHub Actions CI, OpenAPI documentation.
+  for source documents, Docker Compose locally, GitHub Actions CI, OpenAPI documentation, and a
+  TypeScript admin console consuming the API (Principle VIII).
 - REST and MCP MUST share one application calculation service; MCP MUST NOT calculate or reinterpret
   emissions independently.
 - Registry: stable identifiers, units on every numeric factor, separate effective and publication
   dates, license review status recorded, `null`/missing/default never used interchangeably.
 - Security: no secrets in source control or logs; API keys stored as hashes; internal extraction and
-  approval endpoints private and authenticated; uploads validated by type, size, and content.
+  approval endpoints private and authenticated; uploads validated by type, size, and content;
+  production API sandbox authenticated and locked; dev-only credential conveniences rejected in
+  production.
 - Source documents MUST NOT be committed unless license and repository visibility permit.
 
 ## Development Workflow & Quality Gates
@@ -105,7 +122,9 @@ reviewed separately and recorded before any dataset is redistributed.
   principles they touch and confirm no invented data.
 - A feature is done only when behavior is documented, validation and error paths are tested, tests
   pass, provenance/version info is preserved, no hidden methodology substitution exists, and
-  generated OpenAPI/registry documentation is updated.
+  generated OpenAPI/registry documentation is updated. Console features additionally require
+  their API endpoints to be tested for authorization and error paths, and worker-pipeline
+  features MUST persist the stage/log data the console displays.
 - When a task requires missing source evidence, the implementer MUST stop and ask instead of
   proceeding with assumptions.
 
@@ -119,4 +138,4 @@ explicit product-owner approval recorded in the amendment. Every PR and spec/pla
 verify compliance; any deviation MUST be justified in writing in the plan's complexity/exception
 section. `docs/PRD.md` and `docs/ARCHITECTURE.md` provide supporting guidance and open decisions.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 2.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01
