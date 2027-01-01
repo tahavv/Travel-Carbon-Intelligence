@@ -35,12 +35,13 @@ def test_prefilter_keeps_air_rows_fr_and_en_and_drops_the_rest_with_reasons():
         row("A: Air comprimé | S: kgCO2e/m3 | E: 0.01", "FR"),               # "air" alone is not air travel
         row("A: Repair of chairs | S: kg | E: 2", "FR"),                      # no substring match on "air"
         row("A: Diesel | D: litres | E: 2.5", "Fuels"),
+        row("A: Avion cargo | S: kgCO2e/t.km | E: 1.2", "FR"),               # air freight is another topic
     ]
     sel = select_blocks(blocks)
     assert sel.kept == [0, 1]
-    assert sel.stats["kept"] == 2 and sel.stats["dropped"] == 4 and sel.stats["total"] == 6
-    assert sel.stats["by_sheet"]["FR"] == {"kept": 1, "dropped": 3} and sel.stats["by_sheet"]["Fuels"]["dropped"] == 1
-    assert sel.stats["by_rule"]["dropped:no-topic-match"] == 4 and "kept:keyword:flights" in sel.stats["by_rule"]
+    assert sel.stats["kept"] == 2 and sel.stats["dropped"] == 5 and sel.stats["total"] == 7
+    assert sel.stats["by_sheet"]["FR"] == {"kept": 1, "dropped": 4} and sel.stats["by_sheet"]["Fuels"]["dropped"] == 1
+    assert sel.stats["by_rule"]["dropped:no-topic-match"] == 4 and sel.stats["by_rule"]["dropped:excluded:cargo"] == 1 and "kept:keyword:flights" in sel.stats["by_rule"]
 
 
 def test_prefilter_unit_with_cabin_term_and_topic_sheet_numbers():

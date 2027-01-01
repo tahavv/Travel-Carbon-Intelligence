@@ -40,8 +40,14 @@ interface Allowed {
   models: string[];
   prompt_versions: string[];
 }
-// Extraction reads pdf and xlsx only (spec 004).
-export const EXTRACTABLE = ['pdf', 'xlsx'];
+// Extraction reads pdf, xlsx and csv (specs 004, 005); html is stored only.
+// "flight, avion" -> ['flight', 'avion']: replaces the default air-travel keywords for this run.
+export const keywords = (s: string) =>
+  s
+    .split(',')
+    .map((k) => k.trim())
+    .filter(Boolean);
+export const EXTRACTABLE = ['pdf', 'xlsx', 'csv'];
 
 export function Sources() {
   const [items, setItems] = useState<Source[]>([]);
@@ -62,6 +68,7 @@ export function Sources() {
   });
   const [model, setModel] = useState('');
   const [prompt, setPrompt] = useState('');
+  const [topic, setTopic] = useState('');
   const [steps, setSteps] = useState<StepState[] | null>(null);
   const [runId, setRunId] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -94,7 +101,7 @@ export function Sources() {
       errs.file = 'Only pdf, xlsx, csv or html files';
     else if (start && !EXTRACTABLE.includes(mediaTypeOf(file.name)))
       errs.file =
-        'Extraction reads pdf or xlsx: pick one, or untick “Start extraction”';
+        'Extraction reads pdf, xlsx or csv: pick one, or untick “Start extraction”';
     if (!f.publisher.trim()) errs.publisher = 'Publisher is required';
     if (!f.title.trim()) errs.title = 'Title is required';
     if (f.year && !/^\d{4}$/.test(f.year)) errs.year = 'Use a four-digit year';
@@ -132,11 +139,14 @@ export function Sources() {
         mark(2, 'active');
         const run = await api<{ id: string }>('POST', '/internal/extractions', {
           source_document_id: r.id,
-          ...(model || prompt
+          ...(model || prompt || keywords(topic).length
             ? {
                 settings: {
                   ...(model ? { model } : {}),
                   ...(prompt ? { prompt_version: prompt } : {}),
+                  ...(keywords(topic).length
+                    ? { topic_keywords: keywords(topic) }
+                    : {}),
                 },
               }
             : {}),
@@ -268,6 +278,19 @@ export function Sources() {
                   <option key={m}>{m}</option>
                 ))}
               </select>
+            </label>
+          )}
+          {start && (
+            <label>
+              Topic keywords (optional)
+              <input
+                value={topic}
+                placeholder="default: air travel (flight, avion, aérien, haul…)"
+                onChange={(e) => setTopic(e.target.value)}
+              />
+              <span className="muted">
+                Comma-separated. Only matching rows are sent to the model.
+              </span>
             </label>
           )}
         </fieldset>

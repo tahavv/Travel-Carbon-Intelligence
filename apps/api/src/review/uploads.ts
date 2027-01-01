@@ -23,9 +23,16 @@ export function decodeUpload(
       : mediaType === 'xlsx'
         ? data.subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 3, 4])) &&
           data.includes('xl/workbook.xml')
-        : isUtf8Text(data);
+        : mediaType === 'csv'
+          ? isCsvText(data)
+          : isUtf8Text(data);
   if (!ok) throw bad(`Content does not look like a ${mediaType} file`);
   return data;
+}
+
+// CSV exports are often Windows-1252 (ADEME Base Carbone), so not UTF-8: text means no NUL bytes.
+function isCsvText(data: Buffer): boolean {
+  return !data.includes(0);
 }
 
 function isUtf8Text(data: Buffer): boolean {

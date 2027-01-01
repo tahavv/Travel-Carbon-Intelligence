@@ -26,6 +26,9 @@ export const RunSettingsBody = z.strictObject({
   model: z.string().optional(),
   prompt_version: z.string().optional(),
   ocr_enabled: z.boolean().optional(),
+  topic_keywords: z.array(z.string().trim().min(1).max(60)).max(50).optional(),
+  max_chunks: z.number().int().min(1).max(500).optional(),
+  max_estimated_tokens: z.number().int().min(1000).max(5_000_000).optional(),
 });
 const Create = z.strictObject({
   source_document_id: z.uuid(),
